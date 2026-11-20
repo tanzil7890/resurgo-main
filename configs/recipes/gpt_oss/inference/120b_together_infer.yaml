@@ -1,0 +1,15 @@
+# Inference config for gpt-oss-120b (MoE model with 5.1B active parameters).
+#
+# Usage:
+#   resurgo infer -i -c resurgo://configs/recipes/gpt_oss/inference/120b_together_infer.yaml
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Config class: resurgo.core.configs.InferenceConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Other inference configs: configs/**/inference/
+
+model:
+  model_name: "openai/gpt-oss-120b"
+
+engine: TOGETHER

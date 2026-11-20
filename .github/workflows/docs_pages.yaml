@@ -1,0 +1,80 @@
+name: "Docs (GitHub Pages)"
+
+# Builds the Sphinx docs and publishes them to GitHub Pages at
+# https://tanzil7890.github.io/orbit-ai/ (the URL the codebase links to).
+# One-time setup: repository Settings -> Pages -> Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "src/**"
+      - "README.md"
+      - ".github/workflows/docs_pages.yaml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+env:
+  DO_NOT_TRACK: "1"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: "pyproject.toml"
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils
+
+      - name: Install Dependencies
+        run: |
+          uv pip install --system -e '.[ci_cpu]'
+
+      - name: Build documentation
+        run: |
+          python docs/_manage_doclinks.py copy docs/_doclinks.config
+          bash docs/_docsummaries.sh
+          sphinx-apidoc src/resurgo --output-dir docs/api --remove-old --force --module-first --implicit-namespaces --maxdepth 2 --templatedir docs/_templates/apidoc
+          sphinx-build -M html docs docs/_build -v
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/_build/html
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

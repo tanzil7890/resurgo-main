@@ -1,0 +1,18 @@
+# Inference config for Qwen3 235B A22B with Fireworks AI.
+#
+# Requirements:
+#   - Set the `FIREWORKS_API_KEY` env var to your Fireworks API key.
+#
+# Usage:
+#   resurgo infer -i -c configs/recipes/qwen3/inference/235b_a22b_fireworks_infer.yaml
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Config class: resurgo.core.configs.InferenceConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Other inference configs: configs/**/inference/
+
+model:
+  model_name: "accounts/fireworks/models/qwen3-235b-a22b"
+
+engine: FIREWORKS

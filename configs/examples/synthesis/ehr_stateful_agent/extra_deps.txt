@@ -1,0 +1,4 @@
+# Modules Resurgo imports at startup so their @register_tool_executor decorators
+# run. Point RESURGO_EXTRA_DEPS_FILE at this file (paths are relative to the
+# directory you run `resurgo` from — the repo root for this example).
+configs/examples/synthesis/ehr_stateful_agent/executors.py

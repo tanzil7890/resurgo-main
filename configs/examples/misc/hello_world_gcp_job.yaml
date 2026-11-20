@@ -1,0 +1,29 @@
+# GCP Hello World job config.
+#
+# Usage:
+#   resurgo launch up -c configs/examples/misc/hello_world_gcp_job.yaml --cluster hello-world-gcp
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html
+#   - Config class: resurgo.core.configs.JobConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+#   - Other job configs: configs/**/*job.yaml
+
+name: hello-world
+resources:
+  cloud: gcp
+  accelerators: "A100:1"
+
+working_dir: .
+
+envs:
+  TEST_ENV_VARIABLE: '"Hello, World!"'
+
+# For GCP, setup is only run once at cluster creation.
+setup: |
+  echo "Running setup..."
+
+run: |
+  set -e  # Exit if any command failed.
+
+  echo "$TEST_ENV_VARIABLE"

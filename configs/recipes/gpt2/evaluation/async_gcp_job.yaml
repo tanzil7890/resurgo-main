@@ -1,0 +1,55 @@
+# Async eval GCP job config for GPT2.
+#
+# Requirements:
+#   - Set up SkyPilot GCP: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html#setup
+#   - Log into WandB (`wandb login`) or disable `enable_wandb`
+#   - (optional) Mount a cloud bucket to evaluate checkpoints saved to it.
+#
+# Usage:
+#   resurgo launch up -c configs/recipes/gpt2/evaluation/async_gcp_job.yaml --cluster gpt2-async-eval
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html
+#   - Config class: resurgo.core.configs.JobConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+#   - Other job configs: configs/**/*job.yaml
+
+name: gpt2-eval
+
+resources:
+  cloud: gcp
+  accelerators: "A100:1"
+  use_spot: false
+  disk_size: 200  # Disk size in GB
+
+working_dir: .
+
+file_mounts:
+  ~/.netrc: ~/.netrc  # WandB credentials
+
+# NOTE: Uncomment the following lines to mount a cloud bucket to your VM.
+# For more details, see https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html.
+# This is needed to do asynchronous evaluation for a training job writing checkpoints
+# to a cloud bucket.
+# storage_mounts:
+#   /gcs_dir:
+#     source: gs://<your-bucket>
+#     store: gcs
+
+envs:
+  WANDB_PROJECT: resurgo-eval
+  RESURGO_RUN_NAME: gpt2.eval
+  # The HellaSwag dataset requires trusted code to be enabled.
+  HF_DATASETS_TRUST_REMOTE_CODE: 1
+
+setup: |
+  set -e
+  pip install uv && uv pip install --system resurgo[gpu,evaluation]
+
+run: |
+  set -e  # Exit if any command failed.
+  source ./configs/examples/misc/sky_init.sh
+
+  python -m resurgo.evaluate_async \
+    -c configs/recipes/gpt2/evaluation/async_eval.yaml \
+    "evaluation.run_name='${RESURGO_RUN_NAME}.${SKYPILOT_TASK_ID}'"

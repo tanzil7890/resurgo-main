@@ -1,0 +1,13 @@
+Resurgo
+Copyright 2026 Resurgo contributors
+
+This product is derived from Oumi (https://github.com/oumi-ai/oumi),
+Copyright 2025 - Oumi, licensed under the Apache License, Version 2.0.
+
+Changes from the original Oumi source include: renaming the project and
+package to Resurgo, removing Oumi-hosted telemetry and analytics, and
+pointing configuration downloads and documentation at this repository.
+
+Source files that carry a "Copyright 20xx - Oumi" header contain code
+originally authored by the Oumi project and are redistributed under the
+terms of the Apache License, Version 2.0 (see LICENSE).

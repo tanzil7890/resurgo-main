@@ -1,0 +1,48 @@
+# verl GRPO job config for Countdown.
+#
+# Requirements:
+#   - Set up SkyPilot GCP: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html#setup
+#   - Log into WandB (`wandb login`) or disable `enable_wandb`
+#   - Log into HF: `hf auth login`
+#
+# Usage:
+#   resurgo launch up -c configs/examples/grpo_verl_countdown/gcp_job.yaml --cluster grpo-verl-countdown
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html
+#   - Config class: resurgo.core.configs.JobConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+#   - Other job configs: configs/**/*job.yaml
+
+name: grpo-verl-countdown
+
+resources:
+  cloud: gcp
+  accelerators: "A100-80GB:2"
+  use_spot: false
+
+working_dir: .
+
+file_mounts:
+  ~/.netrc: ~/.netrc # WandB credentials
+  ~/.cache/huggingface/token: ~/.cache/huggingface/token # HF credentials
+
+envs:
+  WANDB_PROJECT: resurgo-train
+  RESURGO_RUN_NAME: verl-countdown.grpo
+
+setup: |
+  set -e
+  pip install uv && uv pip install --system resurgo[gpu]
+  pip install -U flash-attn --no-build-isolation
+
+run: |
+  set -e  # Exit if any command failed.
+  source ./configs/examples/misc/sky_init.sh
+
+  set -x
+  resurgo train \
+      -c configs/examples/grpo_verl_countdown/train.yaml \
+      --training.run_name "${RESURGO_RUN_NAME}.${SKYPILOT_TASK_ID}"
+
+  echo "Node ${SKYPILOT_NODE_RANK} is all done!"

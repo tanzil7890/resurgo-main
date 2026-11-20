@@ -1,0 +1,22 @@
+# OpenAI Inference config for o3-mini.
+#
+# Requirements:
+#   - Set environment variable: export OPENAI_API_KEY=your_key_here
+#
+# Usage:
+#   resurgo infer -i -c configs/apis/openai/infer_o3_mini.yaml
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Config class: resurgo.core.configs.InferenceConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Other inference configs: configs/**/inference/
+
+model:
+  model_name: "o3-mini"
+
+engine: OPENAI
+
+generation:
+  max_new_tokens: 65536
+  temperature: 1.0

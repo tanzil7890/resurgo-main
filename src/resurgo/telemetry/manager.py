@@ -1,0 +1,264 @@
+# Copyright 2025 - Oumi
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Telemetry manager for Resurgo usage analytics using PostHog."""
+
+from __future__ import annotations
+
+import atexit
+import json
+import os
+import time
+import uuid
+from collections.abc import Generator
+from contextlib import contextmanager
+from dataclasses import asdict, dataclass
+from pathlib import Path
+from typing import Any
+
+import posthog
+
+from resurgo.utils.logging import get_logger
+from resurgo.utils.version_utils import get_resurgo_version
+
+OPT_OUT_MESSAGE = (
+    "Anonymous analytics are enabled to help improve Resurgo. "
+    "Set DO_NOT_TRACK=1 to disable. "
+    "See https://tanzil7890.github.io/orbit-ai/about/telemetry.html for details."
+)
+
+# Telemetry is only sent when a PostHog project key is configured. No key ships
+# with the package, so analytics are off unless the operator opts in.
+_POSTHOG_API_KEY_ENV = "RESURGO_POSTHOG_API_KEY"
+_POSTHOG_HOST_ENV = "RESURGO_POSTHOG_HOST"
+
+
+@dataclass
+class _TelemetryConfig:
+    """Configuration stored in ~/.resurgo/telemetry.json."""
+
+    analytics_enabled: bool = True
+    install_id: str | None = None
+
+
+class TelemetryManager:
+    """Singleton manager for telemetry collection via PostHog.
+
+    Analytics is disabled unless a PostHog project key is provided via the
+    RESURGO_POSTHOG_API_KEY environment variable. It can always be disabled by
+    setting DO_NOT_TRACK=1.
+
+    Example::
+
+        telemetry = TelemetryManager.get_instance()
+        with telemetry.capture_operation("my-event"):
+            do_work()  # Timing, success/failure, and exceptions captured automatically
+    """
+
+    _instance: TelemetryManager | None = None
+    _POSTHOG_HOST = "https://us.i.posthog.com"
+    _POSTHOG_API_KEY: str | None = None
+    _RESURGO_DIR = Path("~/.resurgo").expanduser()
+    _TELEMETRY_CONFIG_FILE = _RESURGO_DIR / "telemetry.json"
+
+    def __init__(self) -> None:
+        """Initialize the telemetry manager. Use get_instance() instead."""
+        self._logger = get_logger("resurgo.telemetry")
+        self._client: posthog.Posthog | None = None
+        self._distinct_id: str | None = None
+        self._system_info_sent: bool = False
+
+        enabled, install_id = self._init_telemetry()
+        if not enabled:
+            return
+
+        self._distinct_id = install_id
+        self._client = posthog.Posthog(
+            project_api_key=self._api_key(),
+            host=os.getenv(_POSTHOG_HOST_ENV) or self._POSTHOG_HOST,
+            enable_exception_autocapture=True,
+            disable_geoip=True,
+            super_properties={
+                "resurgo_version": get_resurgo_version(),
+                "run_id": str(uuid.uuid4()),
+            },
+        )
+        atexit.register(self._shutdown)
+
+    @classmethod
+    def get_instance(cls) -> TelemetryManager:
+        """Get the singleton instance of TelemetryManager."""
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+
+    @property
+    def enabled(self) -> bool:
+        """Check if telemetry is enabled."""
+        return self._client is not None
+
+    @classmethod
+    def _api_key(cls) -> str | None:
+        """Return the configured PostHog project key, if any."""
+        return os.getenv(_POSTHOG_API_KEY_ENV) or cls._POSTHOG_API_KEY
+
+    def _init_telemetry(self) -> tuple[bool, str | None]:
+        """Initialize telemetry settings and return (enabled, install_id)."""
+        # No project key configured: nothing to report to.
+        if not self._api_key():
+            return False, None
+
+        # Only enable telemetry on rank 0 (check env vars to avoid heavy torch import)
+        rank = int(os.getenv("RANK", os.getenv("LOCAL_RANK", 0)))
+        if rank != 0:
+            return False, None
+
+        # Check opt-out environment variable
+        if os.getenv("DO_NOT_TRACK", "").lower() in ("1", "true"):
+            return False, None
+
+        config = self._read_config()
+
+        # First run - show message, create install_id, and save
+        if config.install_id is None:
+            print(OPT_OUT_MESSAGE)
+            config.install_id = str(uuid.uuid4())
+            config.analytics_enabled = True
+            self._write_config(config)
+
+        return config.analytics_enabled, config.install_id
+
+    @classmethod
+    def _read_config(cls) -> _TelemetryConfig:
+        """Read telemetry config from ~/.resurgo/telemetry.json."""
+        if not cls._TELEMETRY_CONFIG_FILE.exists():
+            return _TelemetryConfig()
+        try:
+            with open(cls._TELEMETRY_CONFIG_FILE) as f:
+                data = json.load(f)
+                return _TelemetryConfig(
+                    analytics_enabled=data.get("analytics_enabled", True),
+                    install_id=data.get("install_id"),
+                )
+        except Exception:
+            return _TelemetryConfig()
+
+    @classmethod
+    def _write_config(cls, config: _TelemetryConfig) -> None:
+        """Write telemetry config to ~/.resurgo/telemetry.json."""
+        try:
+            cls._RESURGO_DIR.mkdir(parents=True, exist_ok=True)
+            with open(cls._TELEMETRY_CONFIG_FILE, "w") as f:
+                json.dump(asdict(config), f, indent=2)
+        except OSError:
+            pass
+
+    @contextmanager
+    def _context(self) -> Generator[None]:
+        """Create a PostHog context for automatic exception capture."""
+        if not self._client or not self._distinct_id:
+            yield
+            return
+
+        with posthog.new_context(capture_exceptions=True, client=self._client):
+            posthog.identify_context(self._distinct_id)
+            yield
+
+    def tags(self, **kwargs: Any) -> None:
+        """Add multiple tags to the current context."""
+        for key, value in kwargs.items():
+            posthog.tag(key, value)
+
+    def _capture(self, event: str, properties: dict[str, Any] | None = None) -> None:
+        """Capture a telemetry event."""
+        if not self._client or not self._distinct_id:
+            return
+
+        try:
+            props = dict(properties or {})
+
+            # Attach system info as person properties on first event
+            if not self._system_info_sent:
+                try:
+                    from resurgo.utils.system_info import get_system_info
+
+                    props["$set"] = get_system_info()
+                    self._system_info_sent = True
+                except Exception as e:
+                    self._logger.debug(f"Failed to collect system info: {e}")
+
+            self._client.capture(
+                distinct_id=self._distinct_id,
+                event=event,
+                properties=props,
+            )
+        except Exception as e:
+            self._logger.debug(f"Failed to capture event: {e}")
+
+    @contextmanager
+    def capture_operation(
+        self, event: str, properties: dict[str, Any] | None = None
+    ) -> Generator[None]:
+        """Context manager that captures timing, success/failure, and exceptions.
+
+        No-op when telemetry is disabled.
+
+        Args:
+            event: The event name
+            properties: Initial properties to include with the event.
+
+        Example:
+            with telemetry.capture_operation("cli-train"):
+                telemetry.tags(trainer_type="TRL_SFT")
+                run_training()
+        """
+        if not self._client:
+            yield
+            return
+
+        start_time = time.time()
+        success = True
+        exit_code: int | None = None
+        error_type: str | None = None
+
+        with self._context():
+            try:
+                yield
+            except SystemExit as e:
+                exit_code = e.code if isinstance(e.code, int) else None
+                success = exit_code is None or exit_code == 0
+                raise
+            except BaseException as e:
+                success = False
+                error_type = type(e).__name__
+                raise
+            finally:
+                props = {
+                    **(properties or {}),
+                    "success": success,
+                    "duration_seconds": round(time.time() - start_time, 2),
+                }
+                if exit_code is not None:
+                    props["exit_code"] = exit_code
+                if error_type:
+                    props["error_type"] = error_type
+                    props["error_subcommand"] = event
+                self._capture(event, props)
+
+    def _shutdown(self) -> None:
+        if self._client:
+            try:
+                self._client.shutdown()
+            except Exception as e:
+                self._logger.debug(f"Failed to shutdown PostHog: {e}")

@@ -1,0 +1,26 @@
+# Copyright 2025 - Oumi
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+"""Backward-compatibility shim.
+
+The canonical location for Resurgo exceptions is :mod:`resurgo.exceptions`. This
+module is kept only so that existing callers importing
+``HardwareException`` from ``resurgo.core.types.exceptions`` continue to work.
+New code should import from :mod:`resurgo.exceptions` (or, for convenience,
+from :mod:`resurgo.core.types`) instead.
+"""
+
+from resurgo.exceptions import HardwareException
+
+__all__ = ["HardwareException"]

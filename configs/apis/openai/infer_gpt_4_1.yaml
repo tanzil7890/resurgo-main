@@ -1,0 +1,22 @@
+# OpenAI Inference config for GPT-4.1.
+#
+# Requirements:
+#   - Set environment variable: export OPENAI_API_KEY=your_key_here
+#
+# Usage:
+#   resurgo infer -i -c configs/apis/openai/infer_gpt_4_1.yaml
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Config class: resurgo.core.configs.InferenceConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Other inference configs: configs/**/inference/
+
+model:
+  model_name: "gpt-4.1"
+
+engine: OPENAI
+
+generation:
+  max_new_tokens: 8192
+  temperature: 1.0

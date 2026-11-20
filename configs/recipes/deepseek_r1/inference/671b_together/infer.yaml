@@ -1,0 +1,21 @@
+# Inference config for Deepseek R1 671B.
+#
+# Requirements:
+#   - Set the `TOGETHER_API_KEY` env var to your Together API key.
+#
+# Usage:
+#   resurgo infer -i -c configs/recipes/deepseek_r1/inference/671b_together/infer.yaml
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Config class: resurgo.core.configs.InferenceConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Other inference configs: configs/**/inference/
+
+model:
+  model_name: "deepseek-ai/DeepSeek-R1"
+
+generation:
+  max_new_tokens: 2048
+
+engine: TOGETHER

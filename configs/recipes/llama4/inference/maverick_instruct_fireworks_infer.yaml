@@ -1,0 +1,21 @@
+# Inference config for Llama 4 Maverick-17B-128E Instruct with Fireworks AI.
+#
+# Requirements:
+#   - Set the `FIREWORKS_API_KEY` env var to your Fireworks API key.
+#
+# Usage:
+#   resurgo infer -i -c configs/recipes/llama4/inference/maverick_instruct_fireworks_infer.yaml
+#
+# See Also:
+#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Config class: resurgo.core.configs.InferenceConfig
+#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Other inference configs: configs/**/inference/
+
+model:
+  model_name: "accounts/fireworks/models/llama4-maverick-instruct-basic"
+
+generation:
+  max_new_tokens: 2048
+
+engine: FIREWORKS
