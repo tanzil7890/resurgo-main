@@ -20,6 +20,7 @@ import re
 from dataclasses import dataclass, field
 
 from resurgo.core.configs.base_config import BaseConfig
+from resurgo.core.configs.params.backtest_params import ExamBuildParams
 from resurgo.core.configs.params.work_spec_params import (
     INSTRUCTIONS_PLACEHOLDER,
     DecisionParams,
@@ -95,6 +96,9 @@ class WorkSpecConfig(BaseConfig):
 
     privacy: PrivacyParams = field(default_factory=PrivacyParams)
     """Pseudonymization and redaction."""
+
+    exam: ExamBuildParams = field(default_factory=ExamBuildParams)
+    """How exams are built from the records."""
 
     workspace: WorkspaceParams = field(default_factory=WorkspaceParams)
     """Where imported records and exams are stored. The project defaults to the

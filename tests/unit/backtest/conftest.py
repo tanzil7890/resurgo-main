@@ -1,5 +1,6 @@
 """Shared fixtures for backtest tests."""
 
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -83,7 +84,7 @@ def make_row(index: int, **overrides) -> dict:
     """Builds one source row for :func:`make_work_spec`."""
     row = {
         "id": f"R{index:04d}",
-        "at": f"2025-01-{(index % 28) + 1:02d}T10:00:00",
+        "at": (datetime(2025, 1, 1, 10) + timedelta(days=index)).isoformat(),
         "text": f"Claim number {index}",
         "amount": str(100 + index),
         "worker": f"worker-{index % 3}",

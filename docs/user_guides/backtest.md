@@ -88,3 +88,46 @@ rarely or never be checked, cases handled more than once, and the rejections of
 the last import. On the example data it reports the three planted problems: an
 adjuster note added after the decision, a record without a decision time, and
 `escalate` decisions that never get an outcome.
+
+## Build an exam
+
+```bash
+resurgo backtest exam build -c configs/examples/backtest_claims/work_spec.yaml --exam-id claims-2025
+resurgo backtest exam show -c configs/examples/backtest_claims/work_spec.yaml --exam-id claims-2025
+```
+
+An exam is a frozen set of tasks, one per usable record. Each task holds the
+prompt a candidate will answer, the human decision, and a reference to compare
+with. The reference depends on the outcome rules of the work spec:
+
+| Reference quality | When | Reference |
+|---|---|---|
+| `validated` | The outcome confirmed the human decision | The human decision |
+| `corrected` | The outcome overturned it and a corrected decision is recorded | The corrected decision |
+| `overturned` | The outcome overturned it and no corrected decision is recorded | None; counts only toward agreement with the team |
+| `unvalidated` | No confirming or overturning outcome | The human decision |
+
+Tasks are split by time into four consecutive periods: `train` (oldest),
+`calibration`, `open` and `sealed` (newest). The default shares are 60, 10, 15
+and 15 percent; set `exam.split` to change them or to cut at fixed dates. All
+records of one case go into the same split. Use `open` while improving a
+candidate; the final verdict comes from `sealed`, whose tasks `exam show` does
+not print unless you pass `--allow-sealed`.
+
+The build protects the results:
+
+- a scored task whose inputs are identical to a training task's is removed from
+  the scored splits (`exam.duplicate_inputs: drop`, or `fail` to stop instead),
+  and near duplicates are reported;
+- a prompt that contains its own decision or outcome text stops the build
+  (`exam.prompt_leak: fail`), because a free-text input probably records the
+  answer; `drop` and `warn` are also available;
+- strata with fewer tasks than `exam.split.min_tasks_per_stratum` are reported,
+  and later reports show their counts without rates.
+
+The exam is written atomically under `output/workspace/<project>/exams/<exam id>/`
+and its files are read-only. The manifest records how the exam was built and a
+hash of every task file; loading an exam whose files changed fails. To change an
+exam, build a new one: an exam id can be used only once, and the new exam names
+the previous one as its parent. The same records and work spec always produce
+the same content hash.

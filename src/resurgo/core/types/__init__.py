@@ -42,6 +42,12 @@ from resurgo.core.types.conversation import (
     TemplatedMessage,
     Type,
 )
+from resurgo.core.types.exam import (
+    ExamManifest,
+    ExamSplit,
+    ExamTask,
+    ReferenceQuality,
+)
 from resurgo.core.types.tool_call import (
     FunctionCall,
     FunctionDefinition,
@@ -58,6 +64,9 @@ __all__ = [
     "ContentItem",
     "ContentItemCounts",
     "Conversation",
+    "ExamManifest",
+    "ExamSplit",
+    "ExamTask",
     "FinishReason",
     "FunctionCall",
     "FunctionDefinition",
@@ -65,6 +74,7 @@ __all__ = [
     "JSONSchema",
     "Message",
     "RecordedToolCall",
+    "ReferenceQuality",
     "Role",
     "TemplatedMessage",
     "ToolCall",

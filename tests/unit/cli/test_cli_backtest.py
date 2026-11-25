@@ -68,3 +68,50 @@ def test_invalid_override_fails(example_env):
         ["records", "import", "-c", EXAMPLE, "--decision.type", "vote", *example_env],
     )
     assert result.exit_code != 0
+
+
+def test_exam_build_and_show(example_env):
+    assert (
+        runner.invoke(
+            backtest_app, ["records", "import", "-c", EXAMPLE, *example_env]
+        ).exit_code
+        == 0
+    )
+    built = runner.invoke(
+        backtest_app,
+        ["exam", "build", "-c", EXAMPLE, "--exam-id", "cli-exam", *example_env],
+    )
+    assert built.exit_code == 0, built.output
+    assert "Content hash" in built.output
+
+    shown = runner.invoke(
+        backtest_app,
+        ["exam", "show", "-c", EXAMPLE, "--exam-id", "cli-exam", *example_env],
+    )
+    assert shown.exit_code == 0, shown.output
+    assert (
+        "reference:" in shown.output and "Sealed split scored 0 times" in shown.output
+    )
+
+    sealed = runner.invoke(
+        backtest_app,
+        [
+            "exam",
+            "show",
+            "-c",
+            EXAMPLE,
+            "--exam-id",
+            "cli-exam",
+            "--split",
+            "sealed",
+            *example_env,
+        ],
+    )
+    assert sealed.exit_code != 0
+    assert "--allow-sealed" in sealed.output
+
+    again = runner.invoke(
+        backtest_app,
+        ["exam", "build", "-c", EXAMPLE, "--exam-id", "cli-exam", *example_env],
+    )
+    assert again.exit_code != 0
