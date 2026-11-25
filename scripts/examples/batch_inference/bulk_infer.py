@@ -58,7 +58,11 @@ def _read_line(file_path: str, idx: int) -> str:
 ######################## Batch Prediction ########################
 import time  # noqa: E402
 
-from resurgo.core.configs import InferenceConfig, ModelParams, RemoteParams  # noqa: E402
+from resurgo.core.configs import (  # noqa: E402
+    InferenceConfig,
+    ModelParams,
+    RemoteParams,
+)
 from resurgo.core.types.conversation import Conversation  # noqa: E402
 from resurgo.inference import OpenAIInferenceEngine  # noqa: E402
 

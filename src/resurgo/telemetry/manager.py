@@ -80,12 +80,13 @@ class TelemetryManager:
         self._system_info_sent: bool = False
 
         enabled, install_id = self._init_telemetry()
-        if not enabled:
+        api_key = self._api_key()
+        if not enabled or not api_key:
             return
 
         self._distinct_id = install_id
         self._client = posthog.Posthog(
-            project_api_key=self._api_key(),
+            project_api_key=api_key,
             host=os.getenv(_POSTHOG_HOST_ENV) or self._POSTHOG_HOST,
             enable_exception_autocapture=True,
             disable_geoip=True,
