@@ -23,6 +23,7 @@ from resurgo.core.registry.registry import (
     register_dataset,
     register_environment,
     register_evaluation_function,
+    register_grader,
     register_sample_analyzer,
     register_tool_executor,
 )
@@ -36,6 +37,7 @@ __all__ = [
     "register_dataset",
     "register_environment",
     "register_evaluation_function",
+    "register_grader",
     "register_sample_analyzer",
     "register_tool_executor",
 ]

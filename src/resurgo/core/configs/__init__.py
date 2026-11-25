@@ -88,6 +88,7 @@ from resurgo.core.configs.async_evaluation_config import AsyncEvaluationConfig
 from resurgo.core.configs.base_config import BaseConfig
 from resurgo.core.configs.environment_config import EnvironmentConfig
 from resurgo.core.configs.evaluation_config import EvaluationConfig
+from resurgo.core.configs.grader_config import GraderConfig
 from resurgo.core.configs.inference_config import InferenceConfig
 from resurgo.core.configs.inference_engine_type import InferenceEngineType
 from resurgo.core.configs.job_config import JobConfig, JobResources, StorageMount
@@ -190,6 +191,7 @@ __all__ = [
     "EvaluationTaskParams",
     "FSDPParams",
     "GenerationParams",
+    "GraderConfig",
     "GrpoParams",
     "GuidedDecodingParams",
     "InferenceConfig",

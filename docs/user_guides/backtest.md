@@ -131,3 +131,40 @@ hash of every task file; loading an exam whose files changed fails. To change an
 exam, build a new one: an exam id can be used only once, and the new exam names
 the previous one as its parent. The same records and work spec always produce
 the same content hash.
+
+## Grade answers
+
+A grader turns an answer into a score between 0 and 1 and decides whether it
+passes. Graders are described in a small YAML file, such as
+`configs/examples/backtest_claims/grader.yaml`:
+
+```yaml
+grader:
+  id: claims_exact
+  type: exact_match
+  version: "1"
+```
+
+| Type | Use it for | Score |
+|---|---|---|
+| `exact_match` | `choice` decisions | 1 if the decision equals the reference, else 0 |
+| `field_match` | `json` decisions | Weighted share of fields equal to the reference; numbers can match within a tolerance |
+| `reward_function` | Anything a registered reward function checks, such as `sql_execution_match` for SQL | The function's output, rescaled with `score_min` and `score_max` |
+| `judge` | `text` decisions | The judgment of a Resurgo judge config (simple, rubric or rule-based) |
+| `composite` | Several checks at once | Weighted mean of its `components` |
+
+Before grading, an answer is parsed into a decision of the work spec's type:
+reasoning blocks are removed, then a `choice` answer must name exactly one label,
+a `json` answer must contain a JSON value that satisfies the schema, and a `sql`
+answer's query is taken from its last code block. An answer that cannot be parsed
+scores 0 and is counted as a parse failure, separately from wrong answers.
+
+A grader that cannot grade an item, for example because a judge model is
+unavailable or the item has no reference, returns a failed result rather than a
+score of 0, so an outage never looks like a bad answer. Change a grader's
+`version` whenever its settings change, so grades made under different settings
+are never mixed.
+
+To check a grader against expert judgment, compare its pass decisions with
+expert labels using `resurgo.graders.calibrate`, which reports accuracy and
+Cohen's kappa.

@@ -33,6 +33,7 @@ from resurgo.builders.data import (
     build_dataset_mixture,
 )
 from resurgo.builders.environments import build_environment
+from resurgo.builders.graders import build_grader
 from resurgo.builders.metrics import build_metrics_function
 from resurgo.builders.models import (
     build_chat_template,
@@ -55,6 +56,7 @@ __all__ = [
     "build_dataset",
     "build_data_collator",
     "build_environment",
+    "build_grader",
     "build_metrics_function",
     "build_model",
     "build_optimizer",

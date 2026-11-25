@@ -1,0 +1,13 @@
+# Grader for the synthetic claims backtest: the decision must equal the
+# reference label exactly (case-insensitive).
+#
+# See Also:
+#   - Guide: BACKTEST_GUIDE.md
+#   - Config class: resurgo.core.configs.GraderConfig
+
+grader:
+  id: claims_exact
+  type: exact_match
+  version: "1"
+  kwargs:
+    case_sensitive: false

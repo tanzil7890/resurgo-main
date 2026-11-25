@@ -39,6 +39,7 @@ class RegistryType(Enum):
     RULE = auto()
     ENVIRONMENT = auto()
     TOOL_EXECUTOR = auto()
+    GRADER = auto()
 
 
 class RegistryKey(namedtuple("RegistryKey", ["name", "registry_type"])):
@@ -397,6 +398,25 @@ def register_tool_executor(registry_name: str) -> Callable:
         REGISTRY.register(
             name=registry_name, type=RegistryType.TOOL_EXECUTOR, value=obj
         )
+        return obj
+
+    return decorator_register
+
+
+def register_grader(registry_name: str) -> Callable:
+    """Returns function to register a grader class in the Resurgo global registry.
+
+    Args:
+        registry_name: The name to register the grader under. Grader configs
+            name it in their ``type`` field.
+
+    Returns:
+        Decorator function to register the target grader class.
+    """
+
+    def decorator_register(obj):
+        """Decorator to register its target `obj`."""
+        REGISTRY.register(name=registry_name, type=RegistryType.GRADER, value=obj)
         return obj
 
     return decorator_register
