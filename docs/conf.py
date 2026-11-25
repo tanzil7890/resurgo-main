@@ -37,6 +37,17 @@ sphinx_logger.addFilter(DuplicateObjectFilter())
 #
 
 
+# -- Import order ------------------------------------------------------------
+
+# Load the component registry's dependencies before autodoc starts. Registering
+# a component (an environment, a grader) imports them on first use, which pulls
+# in mlflow and FastAPI. FastAPI's pydantic models fail to build once autodoc has
+# begun rewriting class annotations, and the module being documented then fails
+# to import.
+from resurgo.core.registry import REGISTRY, RegistryType  # noqa: E402
+
+REGISTRY.get_all(RegistryType.GRADER)
+
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
