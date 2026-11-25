@@ -51,6 +51,7 @@ from resurgo.core.types.tool_call import (
     ToolResult,
     ToolType,
 )
+from resurgo.core.types.work_record import RecordedToolCall, WorkRecord
 from resurgo.exceptions import HardwareException
 
 __all__ = [
@@ -63,6 +64,7 @@ __all__ = [
     "HardwareException",
     "JSONSchema",
     "Message",
+    "RecordedToolCall",
     "Role",
     "TemplatedMessage",
     "ToolCall",
@@ -70,4 +72,5 @@ __all__ = [
     "ToolResult",
     "ToolType",
     "Type",
+    "WorkRecord",
 ]

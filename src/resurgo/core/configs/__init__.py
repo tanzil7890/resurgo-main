@@ -167,6 +167,7 @@ from resurgo.core.configs.quantization_config import QuantizationConfig
 from resurgo.core.configs.synthesis_config import SynthesisConfig
 from resurgo.core.configs.training_config import TrainingConfig
 from resurgo.core.configs.tuning_config import TuningConfig
+from resurgo.core.configs.work_spec_config import WorkSpecConfig
 from resurgo.exceptions import ResurgoConfigError
 
 __all__ = [
@@ -225,6 +226,7 @@ __all__ = [
     "TunerType",
     "TuningConfig",
     "TuningParams",
+    "WorkSpecConfig",
     "DatasetSourceParam",
     "DocumentSegmentationParams",
     "DocumentSource",

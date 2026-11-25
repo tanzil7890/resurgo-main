@@ -14,6 +14,7 @@ from resurgo.core.configs import (
     SynthesisConfig,
     TrainingConfig,
     TuningConfig,
+    WorkSpecConfig,
 )
 from resurgo.core.types import HardwareException
 
@@ -69,6 +70,7 @@ def test_parse_configs(config_path: str):
         SynthesisConfig,
         TrainingConfig,
         TuningConfig,
+        WorkSpecConfig,
     ]
     error_messages = []
     for config_class in valid_config_classes:
@@ -107,6 +109,7 @@ def test_parse_configs_from_yaml_and_arg_list(config_path: str):
         SynthesisConfig,
         TrainingConfig,
         TuningConfig,
+        WorkSpecConfig,
     ]
     error_messages = []
     for config_class in valid_config_classes:

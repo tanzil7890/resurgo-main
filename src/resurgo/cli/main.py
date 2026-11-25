@@ -21,6 +21,7 @@ import typer
 
 from resurgo.cli.alias import AliasType
 from resurgo.cli.analyze import analyze
+from resurgo.cli.backtest import backtest_app
 from resurgo.cli.cache import card as cache_card
 from resurgo.cli.cache import get as cache_get
 from resurgo.cli.cache import ls as cache_ls
@@ -328,6 +329,15 @@ def get_app() -> typer.Typer:
         help="Manage locally cached models and datasets.",
         rich_help_panel="Tools",
     )
+
+    # Experimental command groups, hidden until they are declared stable.
+    if experimental_features_enabled():
+        app.add_typer(
+            backtest_app,
+            name="backtest",
+            help="Backtest AI on a company's finished human work.",
+            rich_help_panel="Backtest",
+        )
 
     return app
 

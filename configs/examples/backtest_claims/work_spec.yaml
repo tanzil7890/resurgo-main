@@ -1,0 +1,65 @@
+# Backtest work spec for synthetic insurance-claim triage.
+#
+# The records are synthetic and contain three planted data problems that the
+# profile must report: an adjuster note added after the decision, a record
+# without a decision time, and 'escalate' decisions that never get an outcome.
+#
+# Usage:
+#   export RESURGO_ENABLE_EXPERIMENTAL_FEATURES=1
+#   export RESURGO_PSEUDONYM_KEY="$(openssl rand -hex 32)"
+#   resurgo backtest records import -c configs/examples/backtest_claims/work_spec.yaml
+#   resurgo backtest records profile -c configs/examples/backtest_claims/work_spec.yaml
+#
+# See Also:
+#   - Guide: BACKTEST_GUIDE.md
+#   - Config class: resurgo.core.configs.WorkSpecConfig
+
+work_spec_id: claims_triage_example
+description: Decide whether an insurance claim is approved, denied or escalated.
+instructions_path: configs/examples/backtest_claims/claims_procedure.md
+
+records:
+  path: data/dataset_examples/work_records_example.csv
+  timezone: UTC
+  fields:
+    claim_id: {role: id}
+    case_ref: {role: case}
+    decided_at: {role: time}
+    claim_text: {role: input}
+    amount: {role: input}
+    adjuster_notes: {role: input, available_at_field: notes_added_at}
+    notes_added_at: {role: ignore}
+    policy_type: {role: stratum}
+    adjuster: {role: worker}
+    decision: {role: decision}
+    appeal_result: {role: outcome}
+    appeal_date: {role: outcome_time}
+    corrected_decision: {role: outcome}
+
+decision:
+  type: choice
+  choices: [approve, deny, escalate]
+
+outcome:
+  # "none" is the literal value the source uses for "no appeal was filed".
+  confirms_when: {appeal_result: [none, upheld]}
+  overturns_when: {appeal_result: [overturned]}
+  corrected_decision_field: corrected_decision
+
+prompt:
+  system_template: |
+    You triage insurance claims. Follow this procedure exactly.
+
+    {instructions}
+  user_template: |
+    Claim: {claim_text}
+    Amount claimed: {amount}
+    Adjuster notes: {adjuster_notes}
+  missing_value_text: "(none)"
+
+human_cost:
+  minutes_per_task: 12
+  hourly_cost: 45
+
+workspace:
+  workspace_dir: output/workspace
