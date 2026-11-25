@@ -48,6 +48,7 @@ from resurgo.core.types.exam import (
     ExamTask,
     ReferenceQuality,
 )
+from resurgo.core.types.grade import GradeInput, GradeResult
 from resurgo.core.types.tool_call import (
     FunctionCall,
     FunctionDefinition,
@@ -70,6 +71,8 @@ __all__ = [
     "FinishReason",
     "FunctionCall",
     "FunctionDefinition",
+    "GradeInput",
+    "GradeResult",
     "HardwareException",
     "JSONSchema",
     "Message",
