@@ -82,7 +82,7 @@ See the [Resurgo Style Guide](STYLE_GUIDE.md) for guidelines on how to structure
 To maintain proper copyright and license notices, please include the header at the top of each source code file.
 
 ```python
-# Copyright 2025 - Oumi
+# Copyright 2026 - Resurgo
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
