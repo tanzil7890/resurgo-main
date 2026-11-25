@@ -3,7 +3,8 @@
 # EXPERIMENTAL: This config is not yet fully tested.
 #
 # Note: the original model is not compatible with the latest version of transformers and resurgo
-# We use a patched copy of the model (training fixes for label masking and the
+# We use a patched copy of the model, tanzilidrisi/Molmo-7B-*-0924 (same weights;
+# training fixes for label masking and the
 # attention mask) until the original model is updated.
 #
 # Requirements:
@@ -20,7 +21,7 @@
 
 model:
   # model_name: "allenai/Molmo-7B-O-0924"  # original model is not compatible with the latest version of transformers
-  model_name: "oumi-ai/Molmo-7B-O-0924"
+  model_name: "tanzilidrisi/Molmo-7B-O-0924"
   torch_dtype_str: "float32"
   trust_remote_code: True
 
@@ -33,7 +34,7 @@ data:
         seed: 42
         transform_num_workers: "auto"
         dataset_kwargs:
-          processor_name: "oumi-ai/Molmo-7B-O-0924"
+          processor_name: "tanzilidrisi/Molmo-7B-O-0924"
           # processor_name: "allenai/Molmo-7B-O-0924"
           return_conversations: True
 
@@ -45,7 +46,7 @@ data:
         seed: 42
         transform_num_workers: "auto"
         dataset_kwargs:
-          processor_name: "oumi-ai/Molmo-7B-O-0924"
+          processor_name: "tanzilidrisi/Molmo-7B-O-0924"
           # processor_name: "allenai/Molmo-7B-O-0924"
           return_conversations: True
 

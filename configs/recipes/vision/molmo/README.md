@@ -40,5 +40,5 @@ resurgo train -c configs/recipes/vision/molmo/sft/molmo_d_full/train.yaml
 ## Notes
 
 - Both models require `trust_remote_code=True` due to custom modeling code
-- The recipes use patched copies of `Molmo-7B-D-0924` and `Molmo-7B-O-0924` for compatibility with latest transformers and training
+- The recipes use patched copies, [tanzilidrisi/Molmo-7B-D-0924](https://huggingface.co/tanzilidrisi/Molmo-7B-D-0924) and [tanzilidrisi/Molmo-7B-O-0924](https://huggingface.co/tanzilidrisi/Molmo-7B-O-0924), for compatibility with latest transformers and training. Weights are unchanged from the `allenai` originals; see each model card for the modified files
 - Gradient checkpointing is not supported by these models

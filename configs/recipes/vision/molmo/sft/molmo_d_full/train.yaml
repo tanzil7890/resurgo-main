@@ -1,7 +1,8 @@
 # Full fine-tune config for Molmo-7B-D.
 #
 # Note: the original model is not compatible with the latest version of transformers and resurgo
-# We use a patched copy of the model (training fixes for label masking and the
+# We use a patched copy of the model, tanzilidrisi/Molmo-7B-*-0924 (same weights;
+# training fixes for label masking and the
 # attention mask) until the original model is updated.
 #
 # Requirements:
@@ -18,7 +19,7 @@
 
 model:
   # model_name: "allenai/Molmo-7B-D-0924"
-  model_name: "oumi-ai/Molmo-7B-D-0924"
+  model_name: "tanzilidrisi/Molmo-7B-D-0924"
   torch_dtype_str: "float32"
   model_max_length: 2048
   trust_remote_code: True
@@ -37,7 +38,7 @@ data:
         transform_num_workers: "auto"
         dataset_kwargs:
           # processor_name: "allenai/Molmo-7B-D-0924"
-          processor_name: "oumi-ai/Molmo-7B-D-0924"
+          processor_name: "tanzilidrisi/Molmo-7B-D-0924"
           return_conversation: True
 
 training:

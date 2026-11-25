@@ -1,4 +1,7 @@
-![Resurgo Logo](https://github.com/tanzil7890/orbit-ai/raw/main/docs/_static/logo/header_readme.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/tanzil7890/orbit-ai/raw/main/docs/_static/logo/header_readme_dark.svg">
+  <img alt="Resurgo Logo" src="https://github.com/tanzil7890/orbit-ai/raw/main/docs/_static/logo/header_readme.svg" width="420">
+</picture>
 
 [![Documentation](https://img.shields.io/badge/Documentation-resurgo-blue.svg)](https://tanzil7890.github.io/orbit-ai/index.html)
 [![PyPI version](https://badge.fury.io/py/resurgo.svg)](https://badge.fury.io/py/resurgo)
