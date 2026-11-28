@@ -17,6 +17,10 @@ updates:
 
     ignore:
       - dependency-name: "torchdata" # compatibility issues
+      # trl 1.7+ removed DPOTrainer._tokenize, which the DPO trainer overrides
+      # for tool-call data. Remove this rule once trl_dpo_trainer.py is ported.
+      - dependency-name: "trl"
+        versions: [">=1.7"]
 
     # Keep major updates separate as they may need more attention
     open-pull-requests-limit: 5

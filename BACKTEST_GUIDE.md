@@ -790,6 +790,15 @@ Each phase lists its goal, dependencies, files added, existing files touched, or
 
 **Depends on.** Phases 5 and 6. Phase 7 for tool work.
 
+**Prerequisite (added 2026-11-27).** `trl` is held below 1.7 (`pyproject.toml` and the ignore rule in [.github/dependabot.yml](.github/dependabot.yml)). `trl` 1.7 and later removed `DPOTrainer._tokenize`, which [trl_dpo_trainer.py](src/resurgo/core/trainers/trl_dpo_trainer.py) overrides for tool-call data. The FSDP reference-precompute override is verified only for `trl<1.7`. To use a newer `trl` for the preference data of P8.2:
+
+1. Port both overrides to the new `trl` internals.
+2. Get `tests/unit/core/trainers/test_trl_dpo_trainer.py` passing with the new version; on `trl` 1.14 seven of its tests fail.
+3. Run one DPO training job with FSDP on a GPU.
+4. Raise the bound in `pyproject.toml` and remove the Dependabot ignore rule.
+
+Dependabot PR #5 proposed this bump and was closed for this reason.
+
 **Adds.** `src/resurgo/backtest/training/dataset_builders.py`; an example training config under `configs/examples/backtest_nl2sql/`.
 
 **Touches.** `cli/backtest.py` (`train-data`).
