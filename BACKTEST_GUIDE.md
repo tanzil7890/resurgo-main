@@ -973,7 +973,7 @@ Two rules keep these honest. Stage code reads and writes through `utils/workspac
 
 **D3. Product name.** "Backtest" is the working name for the command and the package. Decide the public name before the first release.
 
-**D4. Repository and license.** Decided. Phase 0 restored the license files, and every repository URL in the README, docs, notebooks, configs and code now points at `tanzil7890/resurgo-main`. Links to numbered upstream issues point at `oumi-ai/oumi`. Still open: publishing the package on PyPI as `resurgo`, which the job configs, `install.sh` and the `Dockerfile` assume.
+**D4. Repository and license.** Decided. Phase 0 restored the license files, and every repository URL in the README, docs, notebooks, configs and code now points at `tanzil7890/resurgo-main`. Code comments that linked to numbered upstream issues now state the reason instead. Still open: publishing the package on PyPI as `resurgo`, which the job configs, `install.sh` and the `Dockerfile` assume.
 
 ### 10.2 Risks
 

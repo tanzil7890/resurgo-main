@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>Prove an AI can do the work before it does the work.<br>Then keep it learning without forgetting.</b>
+  <b>Train, evaluate and deploy AI models, end to end.<br>Then prove they can do the work.</b>
 </p>
 
 <p align="center">
@@ -21,56 +21,38 @@
   <a href="#-what-is-resurgo">What it is</a> ·
   <a href="#-install">Install</a> ·
   <a href="#-quick-start">Quick start</a> ·
-  <a href="docs/user_guides/backtest.md">Backtesting guide</a> ·
   <a href="docs/index.md">Documentation</a> ·
+  <a href="#-examples--recipes">Recipes</a> ·
   <a href="#-roadmap">Roadmap</a>
 </p>
 
 ## 🐚 What is Resurgo?
 
-Before a team hands work to an AI, it needs to know one thing: **can the AI do this job as well as the people who do it today?** Resurgo answers that with evidence, and then helps you build a model that passes.
+Resurgo is an open-source platform for the whole life of a foundation model: preparing data, training, evaluating, serving and deploying it. Every workflow is a YAML config and a `resurgo` CLI command, and runs the same on a laptop, a cluster or a cloud.
 
-Resurgo has two parts.
+With Resurgo you can:
 
-**1. Backtesting (experimental).** Resurgo turns work your team has already finished, such as insurance claims, support tickets or code reviews, into a frozen exam. Each task holds what the person saw, what they decided and, where it is known, what happened afterwards. Candidate models answer the same tasks, and graders compare their answers with the human decisions and the real outcomes. The exam is built so the score can be trusted:
-
-- the model only sees what the person could see when they decided; later information is dropped;
-- the exam is split by time, so models are tested on cases newer than anything they learned from;
-- a sealed split is scored only for the final verdict, and every use of it is logged;
-- duplicates of training cases and prompts that leak the answer are removed;
-- identities are replaced by keyed pseudonyms, and e-mail addresses, card numbers and keys are redacted;
-- exam files are read-only and hashed, so a changed exam fails to load.
-
-**2. The model platform.** Everything needed to make a model pass that exam, in one consistent set of YAML configs and CLI commands:
-
-- 🚀 Fine-tune models from 10M to 400B+ parameters: SFT, LoRA, QLoRA, DPO, GRPO and more
+- 🚀 Train and fine-tune models from 10M to 400B+ parameters: SFT, LoRA, QLoRA, DPO, GRPO and more, with FSDP, DeepSpeed and DDP for distributed training
 - 🛠️ Train tool-using agents: tool-calling SFT, executable tool environments (database, HTTP endpoint, lookup, simulated) and reinforcement learning over them with verl GRPO
-- 🤖 Work with text and multimodal models (Llama, Gemma, Qwen, DeepSeek, GLM, Phi, OLMo and others)
-- 🔄 Synthesize and curate training data, including multi-turn tool-use conversations, with LLM judges
-- 📊 Evaluate on standard benchmarks and with multi-criteria rubric judges
-- ⚡️ Run inference on 20 engines and APIs: vLLM, SGLang, llama.cpp, OpenAI, Anthropic, Gemini, Bedrock, Together, Fireworks and more
-- 🌎 Launch the same job on your laptop, a Slurm or Kubernetes cluster, or AWS, Azure, GCP, Lambda, RunPod and Modal
-- 🔌 Deploy models to dedicated endpoints with `resurgo deploy`, and drive Resurgo from Claude or Cursor with the `resurgo-mcp` MCP server
+- 🤖 Work with text and multimodal models (Llama, Gemma, Qwen, DeepSeek, GLM, Phi, OLMo and others), and most models on the Hugging Face Hub
+- 🔄 Synthesize and curate training data, including multi-turn tool-use conversations, and filter it with LLM judges
+- 📊 Evaluate on standard benchmarks (LM Evaluation Harness, AlpacaEval, MT-Bench) and with multi-criteria rubric judges
+- ⚡️ Run inference on 20 engines and APIs: vLLM, SGLang, llama.cpp, Transformers, OpenAI, Anthropic, Gemini, Bedrock, Together, Fireworks and more
+- 🌎 Launch the same job on your machine, a Slurm or Kubernetes cluster, or AWS, Azure, GCP, Lambda, RunPod and Modal, with `resurgo launch`
+- 🔌 Deploy models to dedicated endpoints with `resurgo deploy`, tune hyperparameters with `resurgo tune`, and drive Resurgo from Claude or Cursor with the `resurgo-mcp` MCP server
+- 📚 Start from [350+ ready-to-use recipes](configs/recipes) for popular models and workflows
+
+### New: backtesting (experimental, in progress)
+
+Resurgo is adding a way to check, with evidence, whether a model can do a specific job as well as the people who do it today. It turns work a team has already finished, such as insurance claims or support tickets, into a frozen exam, and grades a model's answers against the human decisions and the real outcomes.
+
+The first part is built: importing and profiling work records, building exams (split by time, checked for leaks, with a sealed final split) and graders. Running models on an exam and the backtest report come next. The commands are hidden behind `RESURGO_ENABLE_EXPERIMENTAL_FEATURES=1`; see the [backtesting guide](docs/user_guides/backtest.md) and the [roadmap](#-roadmap).
 
 ### Why "Resurgo"?
 
-The mathematician Jacob Bernoulli asked for a logarithmic spiral on his tombstone, with the words *Eadem mutata resurgo*: "Though changed, I rise again the same." A logarithmic spiral grows without changing its shape. That is the goal for the models built here: learn new work and keep old skills.
+The mathematician Jacob Bernoulli asked for a logarithmic spiral on his tombstone, with the words *Eadem mutata resurgo*: "Though changed, I rise again the same." A logarithmic spiral grows without changing its shape. That is the long-term goal for models built with Resurgo: learn new work and keep old skills.
 
-The logo is that spiral, drawn as a nautilus shell. Each chamber is an exact scaled copy of the one before; the dark chambers are what the model already knows, and the newest chamber, in orange, is the task it is learning now.
-
-## 🧭 Roadmap
-
-| Area | Status |
-|---|---|
-| Model platform: train, evaluate, infer, judge, synthesize, tune, launch, deploy, MCP | ✅ Available (beta) |
-| Backtesting: import and profile work records | ✅ Available (experimental) |
-| Backtesting: build and inspect exams | ✅ Available (experimental) |
-| Backtesting: graders (exact match, field match, reward function, judge, composite) and grader calibration | ✅ Available (experimental) |
-| Backtesting: run candidates on an exam, and the backtest report | 🔜 Next |
-| Backtesting: human baseline, tasks with tools, train-to-pass, forward test | 🗺️ Planned |
-| Continual learning: learn from new work without forgetting | 🗺️ Planned |
-
-The plans are in [BACKTEST_GUIDE.md](BACKTEST_GUIDE.md), [CONTINUAL_LEARNING_GUIDE.md](CONTINUAL_LEARNING_GUIDE.md) and [TWO_SPEED_LEARNING_GUIDE.md](TWO_SPEED_LEARNING_GUIDE.md).
+The logo is that spiral, drawn as a nautilus shell. Each chamber is an exact scaled copy of the one before; the dark chambers are what a model already knows, and the newest chamber, in orange, is the task it is learning now.
 
 ## 📦 Install
 
@@ -104,7 +86,20 @@ resurgo infer -c configs/recipes/smollm/inference/135m_infer.yaml --interactive
 
 See the guides for [training](docs/user_guides/train/train.md), [evaluation](docs/user_guides/evaluate/evaluate.md), [inference](docs/user_guides/infer/infer.md) and [LLM judges](docs/user_guides/judge/judge.md).
 
-### Backtest on past work (experimental)
+### Run jobs on a cloud
+
+`resurgo launch` starts the same job on a cloud or cluster:
+
+```shell
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml                          # GCP
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud aws     # AWS
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud azure   # Azure
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud lambda  # Lambda
+```
+
+The job configs install Resurgo on the remote machine with `pip install resurgo`, which needs the PyPI release. Until then, run `export RESURGO_FORCE_EDITABLE_INSTALL=true` before `resurgo launch up`: the job then installs your local clone, which `working_dir: .` copies to the machine. See the [launch guide](docs/user_guides/launch/launch.md).
+
+### Try backtesting (experimental)
 
 The repository includes a synthetic insurance-claims example: [a work spec](configs/examples/backtest_claims/work_spec.yaml), [the claims procedure](configs/examples/backtest_claims/claims_procedure.md) and [36 finished claims](data/dataset_examples/work_records_example.csv) with three planted data problems.
 
@@ -125,18 +120,20 @@ resurgo backtest exam show  -c configs/examples/backtest_claims/work_spec.yaml -
 
 Records and exams are written under `output/workspace/`, which git ignores. The [backtesting guide](docs/user_guides/backtest.md) explains work specs, exams and graders.
 
-### Run jobs on a cloud
+## 🧭 Roadmap
 
-`resurgo launch` starts the same job on a cloud or cluster:
+| Area | Status |
+|---|---|
+| Training: SFT, LoRA, QLoRA, DPO, GRPO, pre-training, distillation, tool-using agents | ✅ Available (beta) |
+| Evaluation, LLM judges, data synthesis, hyperparameter tuning | ✅ Available (beta) |
+| Inference on 20 engines and APIs, `resurgo launch`, `resurgo deploy`, MCP server | ✅ Available (beta) |
+| Backtesting: import and profile work records, build exams, graders | 🧪 Experimental |
+| Backtesting: run models on an exam, and the backtest report | 🔜 Next |
+| Backtesting: human baseline, tasks with tools, train-to-pass, forward test | 🗺️ Planned |
+| Continual learning: learn from new work without forgetting | 🗺️ Planned |
+| PyPI package and container image | 🗺️ Planned |
 
-```shell
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml                          # GCP
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud aws     # AWS
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud azure   # Azure
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud lambda  # Lambda
-```
-
-The job configs install Resurgo on the remote machine with `pip install resurgo`, which needs the PyPI release. Until then, run `export RESURGO_FORCE_EDITABLE_INSTALL=true` before `resurgo launch up`: the job then installs your local clone, which `working_dir: .` copies to the machine. See the [launch guide](docs/user_guides/launch/launch.md).
+The plans are in [BACKTEST_GUIDE.md](BACKTEST_GUIDE.md), [CONTINUAL_LEARNING_GUIDE.md](CONTINUAL_LEARNING_GUIDE.md) and [TWO_SPEED_LEARNING_GUIDE.md](TWO_SPEED_LEARNING_GUIDE.md).
 
 ## 📓 Notebooks
 
@@ -370,7 +367,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change, and [AGENTS.md]
 
 ## 🙏 Acknowledgements
 
-Resurgo began as a fork of [Oumi](https://github.com/oumi-ai/oumi), an open platform for building foundation models, and builds on its training, evaluation and inference stack. Files that came from Oumi keep their original copyright headers; [NOTICE](NOTICE) lists what changed. Resurgo also relies on [many other open-source libraries](docs/about/acknowledgements.md). Thank you to everyone who builds them.
+Resurgo relies on [many open-source libraries](docs/about/acknowledgements.md). Thank you to everyone who builds them.
 
 ## 📝 Citation
 
@@ -379,7 +376,7 @@ If you use Resurgo in your research, please cite it:
 ```bibtex
 @software{resurgo2026,
   author = {{Resurgo contributors}},
-  title = {Resurgo: Backtesting AI Workers on Past Work, and a Platform for Training Them},
+  title = {Resurgo: An End-to-End Platform for Training, Evaluating and Deploying Foundation Models},
   year = {2026},
   url = {https://github.com/tanzil7890/resurgo-main}
 }
@@ -387,6 +384,6 @@ If you use Resurgo in your research, please cite it:
 
 ## 📜 License
 
-Resurgo is licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+Resurgo is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
 [^1]: Open models are defined as models with fully open weights, training code, and data, and a permissive license. See [Open Source Definitions](https://opensource.org/ai) for more information.

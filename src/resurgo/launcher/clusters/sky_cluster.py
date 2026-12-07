@@ -24,7 +24,7 @@ class SkyCluster(BaseCluster):
 
     def __init__(self, name: str, client: SkyClient) -> None:
         """Initializes a new instance of the SkyCluster class."""
-        # Delay sky import: https://github.com/oumi-ai/oumi/issues/1605
+        # Delay sky import; an eager import causes DB contention in multinode jobs.
         import sky.exceptions
 
         self._sky_exceptions = sky.exceptions

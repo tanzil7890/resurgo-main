@@ -1,6 +1,6 @@
 <div class="resurgo-hero-stats">
   <h1 class="resurgo-hero-title">Resurgo</h1>
-  <p class="resurgo-hero-tagline">Prove an AI can do the work before it does the work. Then keep it learning without forgetting.</p>
+  <p class="resurgo-hero-tagline">Train, evaluate and deploy AI models, end to end. Then prove they can do the work.</p>
   <div class="resurgo-stats-bar">
     <a href="about/license.html" class="resurgo-stat">
       <span class="resurgo-stat-value">Apache 2.0</span>
@@ -22,16 +22,25 @@
 
 ## What is Resurgo?
 
-Before a team hands work to an AI, it needs to know one thing: can the AI do this job as well as the people who do it today? Resurgo answers that with evidence, and then helps you build a model that passes.
+Resurgo is an open-source platform for the whole life of a foundation model: preparing data, training, evaluating, serving and deploying it. Whether you fine-tune a small model on one GPU or train a 405B model across a cluster, every workflow is a YAML config that runs the same on a laptop, a cluster or a cloud.
 
-Resurgo has two parts:
+**What you can do with it**
 
-- **Backtesting** (experimental). Resurgo turns work your team has already finished, such as claims, tickets or reviews, into a frozen exam. Each task holds what the person saw, what they decided and, where it is known, what happened afterwards. Candidate models answer the same tasks, and graders compare their answers with the human decisions and the real outcomes. The exam is split by time, checked for leaks, and has a sealed split that is scored only for the final verdict. See {doc}`user_guides/backtest`.
-- **The model platform.** Everything needed to make a model pass that exam: fine-tuning (SFT, LoRA, QLoRA, DPO, GRPO), tool-using agents trained with reinforcement learning, data synthesis, LLM judges, evaluation, inference on 20 engines and APIs, and jobs launched on your own machine or any major cloud. Every workflow is a YAML config that runs the same on a laptop and on a cluster.
+- **Train**: SFT, LoRA, QLoRA, DPO, GRPO, pre-training and distillation, with FSDP, DeepSpeed and DDP; tool-using agents trained with reinforcement learning over executable tool environments
+- **Evaluate**: standard benchmarks, custom evaluations and multi-criteria LLM judges
+- **Create data**: synthesize and curate training data, including multi-turn tool-use conversations
+- **Serve**: inference on 20 engines and APIs, from vLLM and llama.cpp locally to OpenAI and Anthropic remotely
+- **Run anywhere**: launch jobs on your machine, Slurm, Kubernetes or major clouds, deploy models to dedicated endpoints, and drive it all from an MCP client
 
-Next on the roadmap is a continual-learning loop: a model that keeps learning from new work without forgetting what it already knows.
+**Who is it for?**
 
-**Why "Resurgo"?** The mathematician Jacob Bernoulli asked for a logarithmic spiral on his tombstone, with the words *Eadem mutata resurgo*: "Though changed, I rise again the same." A logarithmic spiral grows without changing its shape. That is the goal for the models built here: learn new work and keep old skills. The logo is that spiral, drawn as a nautilus shell; the newest chamber, in orange, is the task being learned.
+- **ML engineers** who need reliable training pipelines and deployment options
+- **Researchers** experimenting with training methods, architectures or datasets
+- **Teams** who want one workflow from local development to cloud-scale training
+
+**New and experimental: backtesting.** Resurgo is adding a way to check, with evidence, whether a model can do a specific job as well as the people who do it today. It turns work a team has already finished into a frozen exam and grades a model's answers against the human decisions and the real outcomes. Importing records, building exams and grading are built; running models on an exam and the report come next. See {doc}`user_guides/backtest`.
+
+**Why "Resurgo"?** The mathematician Jacob Bernoulli asked for a logarithmic spiral on his tombstone, with the words *Eadem mutata resurgo*: "Though changed, I rise again the same." A logarithmic spiral grows without changing its shape. That is the long-term goal for models built with Resurgo: learn new work and keep old skills. The logo is that spiral, drawn as a nautilus shell; the newest chamber, in orange, is the task being learned.
 
 ```{toctree}
 :maxdepth: 2
@@ -135,7 +144,7 @@ resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml
 resurgo infer -c configs/recipes/smollm/inference/135m_infer.yaml --interactive
 ```
 
-To try backtesting on the synthetic insurance-claims example:
+To try the experimental backtesting on the synthetic insurance-claims example:
 
 ```bash
 export RESURGO_ENABLE_EXPERIMENTAL_FEATURES=1
@@ -149,17 +158,11 @@ For virtual environments, extras and cloud setup, see the {doc}`installation gui
 
 ## What will you build?
 
-The workflows below cover backtesting, training, evaluation, inference, data synthesis, hyperparameter tuning and cloud jobs. All of them are driven by YAML configs that work the same on your laptop or a multi-node cluster.
+The workflows below cover training, evaluation, inference, data synthesis, hyperparameter tuning, cloud jobs and the experimental backtesting. All of them are driven by YAML configs that work the same on your laptop or a multi-node cluster.
 
 ::::{grid} 1 2 3 3
 :gutter: 2
 
-:::{grid-item-card} Backtest an AI on past work
-:link: user_guides/backtest
-:link-type: doc
-
-Turn finished cases into a frozen exam and grade candidate models against the human decisions and the real outcomes.
-:::
 
 :::{grid-item-card} Fine-tune a model on my data
 :link: user_guides/train/train
@@ -201,6 +204,13 @@ Find the best learning rate, batch size, and other settings automatically using 
 :link-type: doc
 
 Launch jobs on AWS, GCP, Azure, or Lambda Labs with a single command.
+:::
+
+:::{grid-item-card} Backtest a model on past work (experimental)
+:link: user_guides/backtest
+:link-type: doc
+
+Turn finished cases into a frozen exam and grade models against the human decisions and the real outcomes.
 :::
 
 ::::
@@ -263,7 +273,7 @@ Filter and curate training data with built-in judges
 - Open an issue on [GitHub](https://github.com/tanzil7890/resurgo-main/issues) for bug reports or feature requests.
 - Read [`CONTRIBUTING.md`](https://github.com/tanzil7890/resurgo-main/blob/main/CONTRIBUTING.md) before sending a change.
 
-Resurgo began as a fork of [Oumi](https://github.com/oumi-ai/oumi) and is licensed under Apache 2.0. See {doc}`about/acknowledgements`.
+Resurgo is licensed under Apache 2.0. See {doc}`about/acknowledgements` for the open-source projects it builds on.
 
 ```{raw} html
 <script>

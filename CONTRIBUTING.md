@@ -1,6 +1,6 @@
 # Contributing
 
-Resurgo welcomes contributions. Resurgo helps teams prove that an AI can do a piece of work as well as the people who do it today, by backtesting it on work they have already finished, and then train a model that passes. It is built on an open model platform for training, evaluation and inference.
+Resurgo welcomes contributions. Resurgo is an open platform for training, evaluating and deploying foundation models, and it is adding experimental backtesting: checking whether a model can do a job as well as the people who do it today, using work they have already finished.
 
 Possible contributions include:
 
