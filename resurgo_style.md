@@ -1,6 +1,6 @@
-# Resurgo-Inspired Style Guide
+# Resurgo Interface Style Guide
 
-A comprehensive design system reference for building modern, tech-forward dark-mode interfaces.
+The design reference for Resurgo's web surfaces: the report viewer, review queues and dashboard. It uses the Resurgo brand: the nautilus spiral mark, Ink `#101828`, Ember `#FF5A1F` and Shell `#F4EFE6`, with Sora for headings. Logo files are in `docs/_static/logo/`.
 
 ---
 
@@ -8,7 +8,7 @@ A comprehensive design system reference for building modern, tech-forward dark-m
 
 **Aesthetic Direction**: Professional Innovation
 - Dark-first design that signals cutting-edge technology
-- Gradient accents that create dynamism and forward momentum
+- One warm accent, Ember, used sparingly: it marks what is new or needs attention, like the newest chamber of the logo
 - Clean, confident typography that builds trust
 - Generous whitespace balanced with information density
 
@@ -26,21 +26,26 @@ A comprehensive design system reference for building modern, tech-forward dark-m
 
 ```css
 :root {
-  /* Core Blues */
-  --color-primary-deep: #062c82;
-  --color-primary-accent: #3763ff;
-  --color-primary-light: #5b7fff;
+  /* Brand */
+  --color-ink: #101828;     /* the mark's retained chambers; text on light and on Ember */
+  --color-ember: #ff5a1f;   /* the newest chamber; the single accent */
+  --color-shell: #f4efe6;   /* ivory; replaces Ink on dark backgrounds */
 
-  /* Backgrounds */
-  --color-bg-base: #0a0a0f;
-  --color-bg-elevated: #12121a;
-  --color-bg-card: #1a1a24;
-  --color-bg-hover: #22222e;
+  /* Accent (Ember) */
+  --color-primary-deep: #c2410c;
+  --color-primary-accent: #ff5a1f;
+  --color-primary-light: #ff8a5c;
+
+  /* Backgrounds (Ink family) */
+  --color-bg-base: #0b111e;
+  --color-bg-elevated: #101828;
+  --color-bg-card: #1a253a;
+  --color-bg-hover: #212d45;
 
   /* Text */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #73738c;
-  --color-text-muted: #4a4a5c;
+  --color-text-primary: #f4efe6;
+  --color-text-secondary: #9aa0ac;
+  --color-text-muted: #5f6776;
 
   /* Status */
   --color-success: #22c55e;
@@ -49,9 +54,9 @@ A comprehensive design system reference for building modern, tech-forward dark-m
   --color-error-light: #f87171;
 
   /* Borders & Overlays */
-  --color-border: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(255, 255, 255, 0.15);
-  --color-overlay: rgba(10, 10, 15, 0.8);
+  --color-border: rgba(244, 239, 230, 0.08);
+  --color-border-hover: rgba(244, 239, 230, 0.15);
+  --color-overlay: rgba(11, 17, 30, 0.8);
 }
 ```
 
@@ -60,16 +65,16 @@ A comprehensive design system reference for building modern, tech-forward dark-m
 ```css
 :root {
   /* Hero/Feature Gradient */
-  --gradient-primary: linear-gradient(100.89deg, #062c82 0%, #3763ff 100%);
+  --gradient-primary: linear-gradient(100.89deg, #c2410c 0%, #ff5a1f 100%);
 
   /* Subtle Background Gradient */
-  --gradient-bg: linear-gradient(180deg, #0a0a0f 0%, #12121a 100%);
+  --gradient-bg: linear-gradient(180deg, #0b111e 0%, #101828 100%);
 
   /* Card Highlight */
-  --gradient-card-border: linear-gradient(135deg, rgba(55, 99, 255, 0.3) 0%, rgba(6, 44, 130, 0.1) 100%);
+  --gradient-card-border: linear-gradient(135deg, rgba(255, 90, 31, 0.3) 0%, rgba(194, 65, 12, 0.1) 100%);
 
   /* Text Gradient (for special headings) */
-  --gradient-text: linear-gradient(90deg, #3763ff 0%, #5b7fff 100%);
+  --gradient-text: linear-gradient(90deg, #ff5a1f 0%, #ff8a5c 100%);
 }
 ```
 
@@ -81,8 +86,8 @@ A comprehensive design system reference for building modern, tech-forward dark-m
 
 ```css
 :root {
-  /* Headings: Geometric, confident */
-  --font-heading: 'Plus Jakarta Sans', 'Satoshi', system-ui, sans-serif;
+  /* Headings: Sora, the face of the wordmark (lowercase "resurgo", SemiBold 600) */
+  --font-heading: 'Sora', system-ui, sans-serif;
 
   /* Body: Clean, readable */
   --font-body: 'Inter', 'SF Pro Text', system-ui, sans-serif;
@@ -268,14 +273,14 @@ A comprehensive design system reference for building modern, tech-forward dark-m
 
 .btn-primary {
   background: var(--color-primary-accent);
-  color: var(--color-text-primary);
+  color: var(--color-ink);  /* Ink on Ember: 5.7:1 contrast; Shell on Ember is too low */
   border: none;
 }
 
 .btn-primary:hover {
   background: var(--color-primary-light);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(55, 99, 255, 0.4);
+  box-shadow: 0 4px 12px rgba(255, 90, 31, 0.4);
 }
 
 .btn-secondary {
@@ -349,7 +354,7 @@ A comprehensive design system reference for building modern, tech-forward dark-m
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 50%;
-  background: rgba(55, 99, 255, 0.15);
+  background: rgba(255, 90, 31, 0.15);
   color: var(--color-primary-accent);
 }
 
@@ -374,7 +379,7 @@ A comprehensive design system reference for building modern, tech-forward dark-m
   font-size: var(--text-xs);
   font-weight: var(--font-medium);
   border-radius: 9999px;
-  background: rgba(55, 99, 255, 0.15);
+  background: rgba(255, 90, 31, 0.15);
   color: var(--color-primary-accent);
 }
 ```
@@ -391,7 +396,7 @@ A comprehensive design system reference for building modern, tech-forward dark-m
   --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.2), 0 2px 4px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.25), 0 6px 6px rgba(0, 0, 0, 0.15);
   --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.3), 0 10px 10px rgba(0, 0, 0, 0.2);
-  --shadow-glow: 0 0 40px rgba(55, 99, 255, 0.3);
+  --shadow-glow: 0 0 40px rgba(255, 90, 31, 0.3);
 }
 ```
 
@@ -561,11 +566,12 @@ When building a new website with this style, use this prompt:
 
 > **Build a [type of website] using the Resurgo design aesthetic:**
 >
-> - **Theme**: Dark-mode first with deep navy (#062c82) and bright blue (#3763ff) accents
-> - **Background**: Near-black (#0a0a0f) with subtle elevation layers
-> - **Typography**: Geometric sans-serif headings (Plus Jakarta Sans/Satoshi), clean body text (Inter), semibold weights for emphasis
+> - **Theme**: Dark-mode first on Ink (#101828) with a single Ember (#FF5A1F) accent; Shell (#F4EFE6) for text on dark
+> - **Background**: Deep ink (#0b111e) with subtle elevation layers
+> - **Typography**: Sora headings (the wordmark's face), clean body text (Inter), semibold weights for emphasis
+> - **Logo**: the nautilus spiral mark with the lowercase "resurgo" wordmark, from `docs/_static/logo/`
 > - **Cards**: Rounded corners (1rem), semi-transparent borders, elevated shadows on hover
-> - **Buttons**: Solid blue primary with glow on hover, outlined secondary
+> - **Buttons**: Solid Ember primary with Ink text and a soft glow on hover, outlined secondary
 > - **Effects**: Linear gradients (100deg angle), grayscale-to-color logo hovers, staggered fade-in animations
 > - **Layout**: Max-width 1440px, generous padding, 2-column responsive grids
 > - **Mood**: Professional, innovative, tech-forward, trustworthy

@@ -1,33 +1,33 @@
-/* Resurgo Documentation Theme */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Resurgo documentation theme. Brand: Ink #101828, Ember #FF5A1F, Shell #F4EFE6; Sora headings. */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 :root {
     /* Override theme variables */
-    --pst-color-background: #0a0a0f;
+    --pst-color-background: #0b111e;
 
-    --resurgo-primary-deep: #062c82;
-    --resurgo-primary-accent: #3763ff;
-    --resurgo-primary-light: #5b7fff;
-    --resurgo-primary-glow: rgba(55, 99, 255, 0.25);
-    --resurgo-primary-subtle: rgba(55, 99, 255, 0.08);
+    --resurgo-primary-deep: #c2410c;
+    --resurgo-primary-accent: #ff5a1f;
+    --resurgo-primary-light: #ff8a5c;
+    --resurgo-primary-glow: rgba(255, 90, 31, 0.25);
+    --resurgo-primary-subtle: rgba(255, 90, 31, 0.08);
 
-    --resurgo-gradient-primary: linear-gradient(100.89deg, #062c82 0%, #3763ff 100%);
-    --resurgo-gradient-hover: linear-gradient(100.89deg, #0a3a9d 0%, #4a75ff 100%);
-    --resurgo-gradient-subtle: linear-gradient(135deg, rgba(55, 99, 255, 0.15) 0%, rgba(6, 44, 130, 0.05) 100%);
+    --resurgo-gradient-primary: linear-gradient(100.89deg, #c2410c 0%, #ff5a1f 100%);
+    --resurgo-gradient-hover: linear-gradient(100.89deg, #d9480f 0%, #ff7040 100%);
+    --resurgo-gradient-subtle: linear-gradient(135deg, rgba(255, 90, 31, 0.15) 0%, rgba(194, 65, 12, 0.05) 100%);
 
-    --resurgo-bg-base: #0a0a0f;
-    --resurgo-bg-primary: #0e0e14;
-    --resurgo-bg-secondary: #12121a;
-    --resurgo-bg-elevated: #1a1a24;
-    --resurgo-bg-card: #1e1e2a;
-    --resurgo-bg-hover: #262633;
+    --resurgo-bg-base: #0b111e;
+    --resurgo-bg-primary: #0e1524;
+    --resurgo-bg-secondary: #101828;
+    --resurgo-bg-elevated: #162033;
+    --resurgo-bg-card: #1a253a;
+    --resurgo-bg-hover: #212d45;
 
-    --resurgo-text-primary: #ffffff;
-    --resurgo-text-secondary: #73738c;
-    --resurgo-text-muted: #4a4a5c;
+    --resurgo-text-primary: #f4efe6;
+    --resurgo-text-secondary: #9aa0ac;
+    --resurgo-text-muted: #5f6776;
 
-    --resurgo-border: rgba(255, 255, 255, 0.08);
-    --resurgo-border-hover: rgba(255, 255, 255, 0.15);
-    --resurgo-border-accent: rgba(55, 99, 255, 0.3);
+    --resurgo-border: rgba(244, 239, 230, 0.08);
+    --resurgo-border-hover: rgba(244, 239, 230, 0.15);
+    --resurgo-border-accent: rgba(255, 90, 31, 0.3);
 
     --resurgo-success: #22c55e;
     --resurgo-success-bg: rgba(34, 197, 94, 0.12);
@@ -38,8 +38,8 @@
     --resurgo-info: #3b82f6;
     --resurgo-info-bg: rgba(59, 130, 246, 0.12);
 
-    --resurgo-code-bg: #13131a;
-    --resurgo-code-border: rgba(55, 99, 255, 0.25);
+    --resurgo-code-bg: #0e1524;
+    --resurgo-code-border: rgba(255, 90, 31, 0.25);
 
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -53,7 +53,7 @@
     --space-16: 4rem;
     --space-20: 5rem;
 
-    --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: 'Sora', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
 
@@ -77,8 +77,8 @@
     --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.25), 0 2px 4px rgba(0, 0, 0, 0.15);
     --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.3), 0 6px 6px rgba(0, 0, 0, 0.2);
     --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.35), 0 10px 10px rgba(0, 0, 0, 0.25);
-    --shadow-glow: 0 0 30px rgba(55, 99, 255, 0.3);
-    --shadow-glow-lg: 0 0 50px rgba(55, 99, 255, 0.4);
+    --shadow-glow: 0 0 30px rgba(255, 90, 31, 0.3);
+    --shadow-glow-lg: 0 0 50px rgba(255, 90, 31, 0.4);
 
     --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
     --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
@@ -89,35 +89,35 @@
 html:not([data-theme="dark"]) {
     --resurgo-bg-base: #ffffff;
     --resurgo-bg-primary: #ffffff;
-    --resurgo-bg-secondary: #f8f9fa;
+    --resurgo-bg-secondary: #faf7f2;
     --resurgo-bg-elevated: #ffffff;
     --resurgo-bg-card: #ffffff;
-    --resurgo-bg-hover: #f1f3f5;
+    --resurgo-bg-hover: #f4efe6;
 
-    --resurgo-text-primary: #111111;
-    --resurgo-text-secondary: #6b7280;
-    --resurgo-text-muted: #9ca3af;
+    --resurgo-text-primary: #101828;
+    --resurgo-text-secondary: #4b5565;
+    --resurgo-text-muted: #8a93a3;
 
-    --resurgo-border: rgba(0, 0, 0, 0.08);
-    --resurgo-border-hover: rgba(0, 0, 0, 0.15);
+    --resurgo-border: rgba(16, 24, 40, 0.08);
+    --resurgo-border-hover: rgba(16, 24, 40, 0.15);
 
-    --resurgo-code-bg: #f4f5f7;
-    --resurgo-code-border: rgba(55, 99, 255, 0.2);
+    --resurgo-code-bg: #f7f3ec;
+    --resurgo-code-border: rgba(194, 65, 12, 0.2);
 
-    --resurgo-primary-deep: #062c82;
-    --resurgo-primary-accent: #3763ff;
-    --resurgo-primary-light: #5b7fff;
-    --resurgo-primary-glow: rgba(55, 99, 255, 0.2);
-    --resurgo-primary-subtle: rgba(55, 99, 255, 0.08);
+    --resurgo-primary-deep: #9a3412;
+    --resurgo-primary-accent: #c2410c;
+    --resurgo-primary-light: #ff5a1f;
+    --resurgo-primary-glow: rgba(255, 90, 31, 0.2);
+    --resurgo-primary-subtle: rgba(255, 90, 31, 0.08);
 
-    --resurgo-gradient-primary: linear-gradient(100.89deg, #062c82 0%, #3763ff 100%);
-    --resurgo-gradient-subtle: linear-gradient(135deg, rgba(55, 99, 255, 0.1) 0%, rgba(6, 44, 130, 0.03) 100%);
+    --resurgo-gradient-primary: linear-gradient(100.89deg, #c2410c 0%, #ff5a1f 100%);
+    --resurgo-gradient-subtle: linear-gradient(135deg, rgba(255, 90, 31, 0.1) 0%, rgba(194, 65, 12, 0.03) 100%);
 
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04);
-    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1), 0 6px 10px rgba(0, 0, 0, 0.06);
-    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.12), 0 10px 15px rgba(0, 0, 0, 0.08);
-    --shadow-glow: 0 0 30px rgba(55, 99, 255, 0.2);
+    --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.08);
+    --shadow-md: 0 4px 8px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+    --shadow-lg: 0 10px 25px rgba(16, 24, 40, 0.1), 0 6px 10px rgba(16, 24, 40, 0.06);
+    --shadow-xl: 0 20px 40px rgba(16, 24, 40, 0.12), 0 10px 15px rgba(16, 24, 40, 0.08);
+    --shadow-glow: 0 0 30px rgba(255, 90, 31, 0.2);
 }
 
 html {
@@ -1305,7 +1305,7 @@ article::after,
     }
 
     a {
-        color: #062c82 !important;
+        color: #c2410c !important;
         text-decoration: underline;
     }
 

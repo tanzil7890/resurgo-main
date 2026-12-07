@@ -114,7 +114,7 @@
 
             if (activeSection) {
                 activeSection.classList.add('toc-active');
-                activeSection.style.color = 'var(--resurgo-accent, #00D4AA)';
+                activeSection.style.color = 'var(--resurgo-primary-accent, #FF5A1F)';
                 activeSection.style.fontWeight = '600';
             }
         }
