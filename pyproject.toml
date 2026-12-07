@@ -63,7 +63,7 @@ dependencies = [
     "numpy>=1.26,<2.4",           # verl==0.5.0 depends on numpy<2.0.0
     # The latest stable version, 2.3.0, is two years old and is causing dependency
     # conflicts. We use a pre-release until a new stable version is released.
-    # See https://github.com/tanzil7890/orbit-ai/issues/1377
+    # See https://github.com/oumi-ai/oumi/issues/1377
     # We pin the exact pre-release so that the --pre flag isn't needed for uv pip install.
     "omegaconf==2.4.1rc2",
     "packaging",
@@ -96,8 +96,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/tanzil7890/orbit-ai"
-Issues = "https://github.com/tanzil7890/orbit-ai/issues"
+Homepage = "https://github.com/tanzil7890/resurgo-main"
+Issues = "https://github.com/tanzil7890/resurgo-main/issues"
 
 [project.optional-dependencies]
 dev = [

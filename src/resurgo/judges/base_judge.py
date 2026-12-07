@@ -205,7 +205,7 @@ class JudgeOutput(pydantic.BaseModel):
         return {field_name: field_value.strip() for field_name, field_value in matches}
 
     # TODO: Consider leveraging structured-outputs for better JSON parsing
-    # https://tanzil7890.github.io/orbit-ai/user_guides/infer/common_workflows.html#structured-outputs
+    # https://tanzil7890.github.io/resurgo-main/user_guides/infer/common_workflows.html#structured-outputs
     @classmethod
     def _parse_json_output(cls, json_output: str | None) -> dict[str, str]:
         """Parse judgment data from JSON format.

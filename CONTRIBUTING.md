@@ -11,28 +11,28 @@ Possible contributions include:
 * Documentation and code readability improvements
 * Code review of pull requests
 * Tutorials, blog posts, talks, and social media posts that promote Resurgo
-* Community participation in [issues](https://github.com/tanzil7890/orbit-ai/issues) to share knowledge and help each other.
+* Community participation in [issues](https://github.com/tanzil7890/resurgo-main/issues) to share knowledge and help each other.
 
-If you want to contribute but you are short of ideas or have any questions, open an issue at <https://github.com/tanzil7890/orbit-ai/issues> and we can help.
+If you want to contribute but you are short of ideas or have any questions, open an issue at <https://github.com/tanzil7890/resurgo-main/issues> and we can help.
 
 ## Prerequisites
 
-To set up the development environment on your local machine, please follow the steps outlined in the [development setup documentation](https://tanzil7890.github.io/orbit-ai/development/dev_setup.html).
+To set up the development environment on your local machine, please follow the steps outlined in the [development setup documentation](https://tanzil7890.github.io/resurgo-main/development/dev_setup.html).
 
 ## Submitting a Contribution
 
 To submit a contribution:
 
 1. [Fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo)
-a copy of the [Resurgo](https://github.com/tanzil7890/orbit-ai) repository into your own account.
+a copy of the [Resurgo](https://github.com/tanzil7890/resurgo-main) repository into your own account.
 See [Forking a repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo#forking-a-repository)
 for detailed steps.
 2. Clone your fork locally, and add the Resurgo repo as a remote repository:
 
     ```shell
-    git clone git@github.com:<github_id>/orbit-ai.git
-    cd orbit-ai
-    git remote add upstream https://github.com/tanzil7890/orbit-ai.git
+    git clone git@github.com:<github_id>/resurgo-main.git
+    cd resurgo-main
+    git remote add upstream https://github.com/tanzil7890/resurgo-main.git
     ```
 
 3. Create a branch, and make your proposed changes.
@@ -99,7 +99,7 @@ To maintain proper copyright and license notices, please include the header at t
 
 ## Becoming a Code Reviewer or Maintainer
 
-Open an issue at <https://github.com/tanzil7890/orbit-ai/issues> if you would like to become a code reviewer, maintainer or contribute in any other way!
+Open an issue at <https://github.com/tanzil7890/resurgo-main/issues> if you would like to become a code reviewer, maintainer or contribute in any other way!
 
 ## Recognition
 

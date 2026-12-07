@@ -1,13 +1,13 @@
 # Custom Models
 
-This guide explains how to create custom models in Resurgo OSS. We'll use the `MLPEncoder` as a concrete example to demonstrate best practices and requirements.
+This guide explains how to create custom models in Resurgo. We'll use the `MLPEncoder` as a concrete example to demonstrate best practices and requirements.
 
 ## Core Concepts
 
 Before diving into the implementation, let's understand the key concepts and components:
 
 1. **Base Model Interface**
-   - All Resurgo OSS models inherit from {py:class}`resurgo.core.models.BaseModel`
+   - All Resurgo models inherit from {py:class}`resurgo.core.models.BaseModel`
    - This provides a consistent interface and enforces implementation of required methods
    - The base class extends {external:class}`torch.nn.Module` for PyTorch compatibility
 
@@ -59,7 +59,7 @@ Key points about configuration:
 ## Implementing a Custom Model
 ### Overview
 
-At a high level, a Resurgo OSS model:
+At a high level, a Resurgo model:
 
 1. Inherits from {py:class}`resurgo.core.models.BaseModel` (which extends {external:class}`torch.nn.Module`)
 2. Implements a forward pass that returns a dictionary of tensors
@@ -210,7 +210,7 @@ See {doc}`/user_guides/customization` to quickly enable your model when using th
 
 ## Testing Models
 
-Resurgo OSS uses pytest for testing models. Here's an example test for the MLPEncoder:
+Resurgo uses pytest for testing models. Here's an example test for the MLPEncoder:
 
 ```python
 import pytest
@@ -240,7 +240,7 @@ def test_mlp_encoder_forward():
 
 ## Using the Model
 
-There are two main ways to use custom models in Resurgo OSS:
+There are two main ways to use custom models in Resurgo:
 
 ### 1. Using `build_model`
 
@@ -306,7 +306,7 @@ config = TrainingConfig.from_yaml("train_config.yaml")
 train(config)
 ```
 
-The key points about using models in Resurgo OSS:
+The key points about using models in Resurgo:
 - Models are instantiated through the {py:func}`resurgo.builders.build_model` function
 - All constructor parameters go in `model_kwargs`
 - Models can be configured through YAML for training
@@ -332,7 +332,7 @@ for batch in dataloader:
 
 ## See Also
 
-- {py:class}`resurgo.core.models.BaseModel` - Base class for all Resurgo OSS models
+- {py:class}`resurgo.core.models.BaseModel` - Base class for all Resurgo models
 - {py:class}`resurgo.core.registry.Registry` - Model registration system
 - {py:class}`resurgo.core.configs.params.model_params.ModelParams` - Base parameters class for models
 - {gh}`➿ Training CNN on Custom Dataset <notebooks/Resurgo - Training CNN on Custom Dataset.ipynb>` - Sample Jupyter notebook using {py:class}`resurgo.models.CNNClassifier` and [Custom Numpy Dataset](sample-custom-numpy-dataset).

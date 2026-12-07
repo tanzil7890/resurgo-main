@@ -1351,7 +1351,7 @@ def _verify_no_extra_import(extra_module: str):
 
 def test_launcher_no_sky_dependency():
     # Ensure that sky is lazy loaded so it doesn't cause DB contention in multinode
-    # jobs: https://github.com/tanzil7890/orbit-ai/issues/1605
+    # jobs: https://github.com/oumi-ai/oumi/issues/1605
 
     set_start_method("spawn", force=True)
     process = Process(target=_verify_no_extra_import, args=["sky"])

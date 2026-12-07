@@ -1,5 +1,5 @@
 # Class: resurgo.core.configs.JobConfig
-# https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+# https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/job_config.py
 
 # Sample command:
 # resurgo launch up --config tests/scripts/e2e_tests_job.yaml --cluster resurgo-e2e-tests-cluster

@@ -1,6 +1,6 @@
 # Citations
 
-## Citing Resurgo OSS
+## Citing Resurgo
 
 If you find Resurgo useful in your research, please consider citing it using the following entry:
 
@@ -9,7 +9,7 @@ If you find Resurgo useful in your research, please consider citing it using the
   author = {Resurgo Contributors},
   title = {Resurgo: an Open, End-to-end Platform for Building Large Foundation Models},
   year = {2026},
-  url = {https://github.com/tanzil7890/orbit-ai}
+  url = {https://github.com/tanzil7890/resurgo-main}
 }
 ```
 

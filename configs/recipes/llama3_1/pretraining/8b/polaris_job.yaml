@@ -11,9 +11,9 @@
 #   resurgo launch up --cluster preemptable.$ALCF_USER --detach --user $ALCF_USER -c configs/recipes/llama3_1/pretraining/8b/polaris_job.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html
 #   - Config class: resurgo.core.configs.JobConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/job_config.py
 #   - Other job configs: configs/**/*job.yaml
 
 name: llama8b-pretrain

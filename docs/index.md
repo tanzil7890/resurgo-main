@@ -20,19 +20,19 @@
   <a href="get_started/quickstart.html" class="resurgo-hero-cta">Get Started →</a>
 </div>
 
-## What is Resurgo OSS (Open Source Stack)?
+## What is Resurgo?
 
-Resurgo OSS is an open-source platform designed for ML engineers and researchers who want to train, fine-tune, evaluate, and deploy foundation models. Whether you're fine-tuning a small language model on a single GPU or training a 405B parameter model across a cluster, Resurgo OSS provides a unified interface that scales with your needs.
+Resurgo is an open-source platform designed for ML engineers and researchers who want to train, fine-tune, evaluate, and deploy foundation models. Whether you're fine-tuning a small language model on a single GPU or training a 405B parameter model across a cluster, Resurgo provides a unified interface that scales with your needs.
 
-**Who is Resurgo OSS for?**
+**Who is Resurgo for?**
 
 - **ML Engineers** building production AI systems who need reliable training pipelines and deployment options
 - **Researchers** experimenting with new training methods, architectures, or datasets
 - **Teams** who want a consistent workflow from local development to cloud-scale training
 
-**What problems does Resurgo OSS solve?**
+**What problems does Resurgo solve?**
 
-- **Fragmented tooling**: Instead of stitching together different libraries for training, evaluation, and deployment, Resurgo OSS provides one cohesive platform
+- **Fragmented tooling**: Instead of stitching together different libraries for training, evaluation, and deployment, Resurgo provides one cohesive platform
 - **Scaling complexity**: The same configuration works locally and on cloud infrastructure (AWS, GCP, Azure, Lambda Labs)
 - **Reproducibility**: YAML-based configs make experiments easy to track, share, and reproduce
 
@@ -124,7 +124,7 @@ about/telemetry
 
 **Prerequisites:** Python 3.10+, pip. GPU recommended for larger models (CPU works for small models like SmolLM-135M).
 
-Install Resurgo OSS and start training in minutes:
+Install Resurgo and start training in minutes:
 
 ```bash
 # Install with GPU support (or use `pip install resurgo` for CPU-only)
@@ -141,7 +141,7 @@ For detailed setup instructions including virtual environments and cloud setup, 
 
 ## What will you build?
 
-Resurgo OSS provides a unified interface across the entire model development lifecycle. The workflows below cover training, evaluation, inference, data synthesis, hyperparameter tuning, and cloud deployment—all driven by YAML configs that work identically on your laptop or a multi-node cluster.
+Resurgo provides a unified interface across the entire model development lifecycle. The workflows below cover training, evaluation, inference, data synthesis, hyperparameter tuning, and cloud deployment—all driven by YAML configs that work identically on your laptop or a multi-node cluster.
 
 ::::{grid} 1 2 3 3
 :gutter: 2
@@ -192,49 +192,49 @@ Launch jobs on AWS, GCP, Azure, or Lambda Labs with a single command.
 
 ## Hands-on Notebooks
 
-Explore the most common Resurgo OSS workflows hands-on. These notebooks run in Google Colab with pre-configured environments—just click and start experimenting. Try "A Tour" for a high-level overview, or dive straight into a specific topic.
+Explore the most common Resurgo workflows hands-on. These notebooks run in Google Colab with pre-configured environments—just click and start experimenting. Try "A Tour" for a high-level overview, or dive straight into a specific topic.
 
 ::::{grid} 1 2 3 3
 :gutter: 2
 :class-container: notebooks-grid
 
 :::{grid-item-card} Getting Started: A Tour
-:link: https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20A%20Tour.ipynb
+:link: https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20A%20Tour.ipynb
 :link-type: url
 
 Quick tour of core features: training, evaluation, inference, and job management
 :::
 
 :::{grid-item-card} Model Finetuning Guide
-:link: https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb
+:link: https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb
 :link-type: url
 
 End-to-end guide to LoRA tuning with data prep, training, and evaluation
 :::
 
 :::{grid-item-card} Model Distillation
-:link: https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Distill%20a%20Large%20Model.ipynb
+:link: https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Distill%20a%20Large%20Model.ipynb
 :link-type: url
 
 Guide to distilling large models into smaller, efficient ones
 :::
 
 :::{grid-item-card} Model Evaluation
-:link: https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Evaluation%20with%20Resurgo.ipynb
+:link: https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Evaluation%20with%20Resurgo.ipynb
 :link-type: url
 
-Comprehensive model evaluation using Resurgo OSS's evaluation framework
+Comprehensive model evaluation using Resurgo's evaluation framework
 :::
 
 :::{grid-item-card} Remote Training
-:link: https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Running%20Jobs%20Remotely.ipynb
+:link: https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Running%20Jobs%20Remotely.ipynb
 :link-type: url
 
 Launch and monitor training jobs on cloud platforms (AWS, Azure, GCP, Lambda)
 :::
 
 :::{grid-item-card} LLM-as-a-Judge
-:link: https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Simple%20Judge.ipynb
+:link: https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Simple%20Judge.ipynb
 :link-type: url
 
 Filter and curate training data with built-in judges
@@ -244,11 +244,11 @@ Filter and curate training data with built-in judges
 
 ## Community & Support
 
-Resurgo OSS is a community-first effort. Whether you are a developer, a researcher, or a non-technical user, all contributions are very welcome!
+Resurgo is a community-first effort. Whether you are a developer, a researcher, or a non-technical user, all contributions are very welcome!
 
 - Check the {doc}`FAQ <faq/troubleshooting>` for common questions and troubleshooting
-- Open an issue on [GitHub](https://github.com/tanzil7890/orbit-ai/issues) for bug reports or feature requests
-- Read [`CONTRIBUTING.md`](https://github.com/tanzil7890/orbit-ai/blob/main/CONTRIBUTING.md) to send your first Pull Request
+- Open an issue on [GitHub](https://github.com/tanzil7890/resurgo-main/issues) for bug reports or feature requests
+- Read [`CONTRIBUTING.md`](https://github.com/tanzil7890/resurgo-main/blob/main/CONTRIBUTING.md) to send your first Pull Request
 
 ```{raw} html
 <script>

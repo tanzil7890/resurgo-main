@@ -17,7 +17,7 @@
 #
 # See Also:
 #   - HuggingFace Inference Providers: https://huggingface.co/docs/inference-providers/index
-#   - Resurgo infer docs: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Resurgo infer docs: https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html
 
 model:
   model_name: "meta-llama/Llama-3.1-8B-Instruct"

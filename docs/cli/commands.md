@@ -1,12 +1,12 @@
 # CLI Reference
 
-This page contains a complete reference of all CLI commands available in Resurgo OSS.
+This page contains a complete reference of all CLI commands available in Resurgo.
 
 For detailed guides and examples of specific areas (training, inference, evaluation, etc.), please refer to the corresponding user guides in the documentation.
 
 ## CLI Overrides
 
-Any Resurgo OSS command which takes a config path as an argument (`train`, `evaluate`, `infer`, etc.) can override parameters from the command line. For example:
+Any Resurgo command which takes a config path as an argument (`train`, `evaluate`, `infer`, etc.) can override parameters from the command line. For example:
 
 ```bash
 resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml \
@@ -16,7 +16,7 @@ resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml \
   --training.output_dir output/smollm-135m-sft
 ```
 
-Resurgo OSS uses [OmegaConf](https://omegaconf.readthedocs.io/) to parse the configs from YAML files, and to parse the command line overrides. OmegaConf allows a Pythonic specification of parameters to override with dot-separated syntax, as seen above. Note that for lists (ex. `data.train.datasets`), you can specify the index either with brackets (`[0]`) or dot notation (`.0`).
+Resurgo uses [OmegaConf](https://omegaconf.readthedocs.io/) to parse the configs from YAML files, and to parse the command line overrides. OmegaConf allows a Pythonic specification of parameters to override with dot-separated syntax, as seen above. Note that for lists (ex. `data.train.datasets`), you can specify the index either with brackets (`[0]`) or dot notation (`.0`).
 
 With OmegaConf, you can set the value of an entire dictionary or list, in addition to overriding individual primitive values. For example:
 

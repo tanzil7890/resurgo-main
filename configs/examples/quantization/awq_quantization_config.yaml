@@ -4,9 +4,9 @@
 #   resurgo quantize -c configs/examples/quantization/awq_quantization_config.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/quantization.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/quantization.html
 #   - Config class: resurgo.core.configs.QuantizationConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/quantization_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/quantization_config.py
 #   - Other quantization configs: configs/examples/quantization/*quantization_config.yaml
 
 # Model configuration

@@ -51,9 +51,9 @@ REGISTRY.get_all(RegistryType.GRADER)
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
-project = "Resurgo OSS"
+project = "Resurgo"
 copyright = "2025-2026 - Resurgo"
-author = "Resurgo OSS Community"
+author = "Resurgo"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -126,7 +126,7 @@ autodoc_mock_imports = ["resurgo.models.experimental"]
 html_theme = "sphinx_book_theme"
 html_show_sourcelink = True
 html_show_sphinx = False
-html_title = "Resurgo OSS"
+html_title = "Resurgo"
 html_favicon = "_static/logo/favicon.png"
 html_static_path = ["_static"]
 html_css_files = ["custom.css"]
@@ -142,7 +142,7 @@ html_theme_options = {
     "launch_buttons": {"colab_url": "https://colab.research.google.com"},
     "path_to_docs": "docs",
     "repository_branch": "main",
-    "repository_url": "https://github.com/tanzil7890/orbit-ai",
+    "repository_url": "https://github.com/tanzil7890/resurgo-main",
     "show_toc_level": 3,
     "use_download_button": True,
     "use_edit_page_button": True,
@@ -154,7 +154,7 @@ html_theme_options = {
         # Note: the light logo is intentionally used for the dark theme
         "image_light": "_static/logo/resurgo_logo_dark.png",
         "image_dark": "_static/logo/resurgo_logo_light.png",
-        "alt_text": "Resurgo OSS Documentation - Home",
+        "alt_text": "Resurgo Documentation - Home",
     },
     "footer_start": [],
     "footer_end": ["resurgo-footer-links"],
@@ -204,7 +204,7 @@ suppress_warnings = [
 ]
 
 extlinks = {
-    "gh": ("https://github.com/tanzil7890/orbit-ai/blob/main/%s", None),
+    "gh": ("https://github.com/tanzil7890/resurgo-main/blob/main/%s", None),
 }
 
 # -- SEO ---------------------------------------------------------------------
@@ -213,13 +213,13 @@ extlinks = {
 
 # Emits <link rel="canonical"> on every page and is the base URL for the sitemap.
 html_baseurl = os.environ.get(
-    "RESURGO_DOCS_BASEURL", "https://tanzil7890.github.io/orbit-ai/"
+    "RESURGO_DOCS_BASEURL", "https://tanzil7890.github.io/resurgo-main/"
 )
 
 # sphinxext-opengraph: og:* tags, plus a <meta name="description"> built from
 # each page's first paragraph (ogp_enable_meta_description, on by default).
 ogp_site_url = html_baseurl
-ogp_site_name = "Resurgo OSS"
+ogp_site_name = "Resurgo"
 # Lives in the docs build, so previews never depend on another repo's files.
 # Relative paths resolve against ogp_site_url.
 ogp_image = "_static/og-card.png"  # 1200x630, the size link previews expect

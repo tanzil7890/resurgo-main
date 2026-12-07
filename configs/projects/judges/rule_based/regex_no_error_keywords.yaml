@@ -9,9 +9,9 @@
 #   resurgo judge dataset -c regex-no-error-keywords --input data/dataset_examples/judge_input.jsonl
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/judge/judge.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/judge/judge.html
 #   - Config class: resurgo.core.configs.JudgeConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/judge_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/judge_config.py
 #   - Other judge configs: configs/projects/judges/**/*.yaml
 
 judge_params:

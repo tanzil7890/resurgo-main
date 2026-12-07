@@ -7,7 +7,7 @@
 #   resurgo infer -i -c configs/apis/openrouter/infer_claude_4_5_sonnet.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html
 #   - OpenRouter docs: https://openrouter.ai/docs
 #   - Config class: resurgo.core.configs.InferenceConfig
 

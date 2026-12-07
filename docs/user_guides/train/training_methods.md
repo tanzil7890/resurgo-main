@@ -4,7 +4,7 @@
 
 ## Introduction
 
-Resurgo OSS supports several training methods to accommodate different use cases.
+Resurgo supports several training methods to accommodate different use cases.
 
 Here's a quick comparison:
 
@@ -17,7 +17,7 @@ Here's a quick comparison:
 | [Group Relative Policy Optimization (GRPO)](#group-relative-policy-optimization-grpo) | Reasoning | Input-output pairs | Moderate | Trains a model to improve reasoning skills by providing training examples with concrete answers. |
 
 ```{tip}
-Resurgo OSS supports GRPO on Vision-Language Models with the `VERL_GRPO` trainer.
+Resurgo supports GRPO on Vision-Language Models with the `VERL_GRPO` trainer.
 ```
 
 (supervised-fine-tuning-sft)=
@@ -343,7 +343,7 @@ The `VERL_GRPO` trainer has a specific format required for its input dataset. Re
 ```
 
 ```{tip}
-verl requires paths to Parquet files for the training and validation data. Resurgo OSS allows you to use HuggingFace Datasets instead by automatically creating the necessary Parquet files before training.
+verl requires paths to Parquet files for the training and validation data. Resurgo allows you to use HuggingFace Datasets instead by automatically creating the necessary Parquet files before training.
 ```
 
 ### Reward function
@@ -402,7 +402,7 @@ This is particularly useful with rubric-based reward functions (see {gh}`RaR dat
 
 #### TRL_GRPO
 
-Configuring the `TRL_GRPO` trainer is similar to most other trl-based trainers in Resurgo OSS, like `TRL_SFT`. Most Resurgo OSS config fields will be used, as trl's [GRPO config](https://huggingface.co/docs/trl/main/en/grpo_trainer#trl.GRPOConfig) is built on top of HF's config. The following configuration highlights some relevant fields for GRPO:
+Configuring the `TRL_GRPO` trainer is similar to most other trl-based trainers in Resurgo, like `TRL_SFT`. Most Resurgo config fields will be used, as trl's [GRPO config](https://huggingface.co/docs/trl/main/en/grpo_trainer#trl.GRPOConfig) is built on top of HF's config. The following configuration highlights some relevant fields for GRPO:
 
 ```yaml
 model:
@@ -426,9 +426,9 @@ training:
 
 #### VERL_GRPO
 
-verl is an RL training framework created by Alibaba. Many Resurgo OSS config fields, which generally correspond to HF config fields, thus are not consumed by verl. The following table shows all Resurgo OSS config fields used by the verl trainer, and what fields they map to. An overview of fields in the verl config can be found in their [documentation](https://verl.readthedocs.io/en/latest/examples/config.html).
+verl is an RL training framework created by Alibaba. Many Resurgo config fields, which generally correspond to HF config fields, thus are not consumed by verl. The following table shows all Resurgo config fields used by the verl trainer, and what fields they map to. An overview of fields in the verl config can be found in their [documentation](https://verl.readthedocs.io/en/latest/examples/config.html).
 
-| Resurgo OSS                                        | verl                                                  |
+| Resurgo                                        | verl                                                  |
 |-------------------------------------------------|-------------------------------------------------------|
 | model.model_name                                | actor_rollout_ref.model.path                          |
 | data.train.datasets                             | data.train_files                                      |
@@ -450,10 +450,10 @@ verl is an RL training framework created by Alibaba. Many Resurgo OSS config fie
 | training.output_dir                             | trainer.default_local_dir                             |
 
 ```{tip}
-The `training.verl_config_overrides` field can be used to specify any field in the verl config. The values specified in this field will override any values set by the Resurgo OSS -> verl mapping above. For example, if you already have your own training/validation Parquet files you want to use, you can directly set `data.train_files` in the override.
+The `training.verl_config_overrides` field can be used to specify any field in the verl config. The values specified in this field will override any values set by the Resurgo -> verl mapping above. For example, if you already have your own training/validation Parquet files you want to use, you can directly set `data.train_files` in the override.
 ```
 
-The following shows a bare-bones Resurgo OSS `VERL_GRPO` config.
+The following shows a bare-bones Resurgo `VERL_GRPO` config.
 
 ```yaml
 model:

@@ -263,7 +263,7 @@ def config_sync(force: bool = False) -> ConfigSyncResponse:
 
     try:
         logger.info(
-            "Starting config sync from tanzil7890/orbit-ai (%s, resurgo=%s)",
+            "Starting config sync from tanzil7890/resurgo-main (%s, resurgo=%s)",
             source_label,
             resurgo_ver,
         )

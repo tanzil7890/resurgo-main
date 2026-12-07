@@ -1,26 +1,26 @@
 # Dev Environment Setup
 
-This guide will help you set up a development environment for contributing to Resurgo OSS.
+This guide will help you set up a development environment for contributing to Resurgo.
 
-## 1. Set up Resurgo OSS
+## 1. Set up Resurgo
 
-### 1.1 Fork the Resurgo OSS repository
+### 1.1 Fork the Resurgo repository
 
-You can create a fork of Resurgo OSS by clicking the [Fork button](https://github.com/tanzil7890/orbit-ai/fork) in the upper right of the repository. This will create a fork of Resurgo OSS associated with your GitHub account.
+You can create a fork of Resurgo by clicking the [Fork button](https://github.com/tanzil7890/resurgo-main/fork) in the upper right of the repository. This will create a fork of Resurgo associated with your GitHub account.
 
-### 1.2 Clone your fork of the Resurgo OSS repository
+### 1.2 Clone your fork of the Resurgo repository
 
 Now you're ready to clone your fork to your local disk and set up the original repository as a remote:
 
 ```shell
-git clone git@github.com:<your Github handle>/orbit-ai.git
-cd orbit-ai
-git remote add upstream https://github.com/tanzil7890/orbit-ai.git
+git clone git@github.com:<your Github handle>/resurgo-main.git
+cd resurgo-main
+git remote add upstream https://github.com/tanzil7890/resurgo-main.git
 ```
 
 ### 1.3 Install Miniconda (if not done already)
 
-The simplest way to install Miniconda is to run the following code after cloning the Resurgo OSS repository:
+The simplest way to install Miniconda is to run the following code after cloning the Resurgo repository:
 
 ```shell
 make install-miniconda
@@ -40,7 +40,7 @@ Your changes should live on a development branch so you can later create a Pull 
 git checkout -b the-name-of-your-branch
 ```
 
-### 1.5 Install Resurgo OSS package and its dependencies
+### 1.5 Install Resurgo package and its dependencies
 
 This command creates a new Conda env, installs relevant packages, and installs pre-commit.
 
@@ -74,7 +74,7 @@ pre-commit install --install-hooks --hook-type pre-push
 
 Follow [these instructions](../get_started/installation.md#optional-dependencies) to install optional dependencies you may want depending on your use case.
 
-### 1.6 [optional] Add a Resurgo OSS alias to your shell
+### 1.6 [optional] Add a Resurgo alias to your shell
 
 Add the following alias to {.zshrc or .bashrc}:
 
@@ -82,7 +82,7 @@ Add the following alias to {.zshrc or .bashrc}:
 alias resurgo-conda="cd ~/<YOUR_PATH>/resurgo && conda activate resurgo"
 ```
 
-This will change your directory into the Resurgo OSS repo and activate the Resurgo Conda
+This will change your directory into the Resurgo repo and activate the Resurgo Conda
 environment. Test that this works with:
 
 ```shell
@@ -92,11 +92,11 @@ resurgo-conda
 
 ## 2. [optional] Set up SkyPilot
 
-The Resurgo OSS launcher can be used to launch jobs on remote clusters. Our launcher integrates with SkyPilot to launch jobs on popular cloud providers (GCP, Lambda, etc.). To enable the Resurgo OSS launcher to run on your preferred cloud, make sure to follow the setup instructions in our [launch guide](../user_guides/launch/launch.md).
+The Resurgo launcher can be used to launch jobs on remote clusters. Our launcher integrates with SkyPilot to launch jobs on popular cloud providers (GCP, Lambda, etc.). To enable the Resurgo launcher to run on your preferred cloud, make sure to follow the setup instructions in our [launch guide](../user_guides/launch/launch.md).
 
-### 2.1 [optional] Force all job configs to do Resurgo OSS editable install
+### 2.1 [optional] Force all job configs to do Resurgo editable install
 
-If you're making changes to the Resurgo OSS codebase which you can't test locally (ex. training of large 8B+ models), you can use the Resurgo OSS launcher to launch remote jobs on GPU clusters and test your changes there. By default, most Resurgo OSS configs in the [`configs` directory](https://github.com/tanzil7890/orbit-ai/tree/main/configs) install resurgo from PyPI (i.e. `pip install resurgo`). However, for the remote job to pick up your local changes, you need to install from your local copy of the repo (i.e. `pip install -e .`).
+If you're making changes to the Resurgo codebase which you can't test locally (ex. training of large 8B+ models), you can use the Resurgo launcher to launch remote jobs on GPU clusters and test your changes there. By default, most Resurgo configs in the [`configs` directory](https://github.com/tanzil7890/resurgo-main/tree/main/configs) install resurgo from PyPI (i.e. `pip install resurgo`). However, for the remote job to pick up your local changes, you need to install from your local copy of the repo (i.e. `pip install -e .`).
 
 To automate this process, you can set the `RESURGO_FORCE_EDITABLE_INSTALL` environment variable to `"true"`. This experimental feature will automatically detect and modify resurgo PyPI installs to instead install in editable mode from source using regex.
 
@@ -104,7 +104,7 @@ To automate this process, you can set the `RESURGO_FORCE_EDITABLE_INSTALL` envir
 
 ## 3. [optional] Set up HuggingFace
 
-Resurgo OSS integrates with HuggingFace (HF) Hub for access to models and datasets. While most models and datasets are publicly accessible, some like Llama are gated, requiring you to be logged in and be approved for access.
+Resurgo integrates with HuggingFace (HF) Hub for access to models and datasets. While most models and datasets are publicly accessible, some like Llama are gated, requiring you to be logged in and be approved for access.
 
 1. [Sign up for HuggingFace](https://huggingface.co/join) if you haven't done so already.
 2. Create a [user access token](https://huggingface.co/docs/hub/en/security-tokens). If you only need to read content from the Hub, create a `read` token. If you also plan to push datasets or models to the Hub, create a `write` token.
@@ -114,7 +114,7 @@ Resurgo OSS integrates with HuggingFace (HF) Hub for access to models and datase
    hf auth login
    ```
 
-   This will save your token in the HF cache directory at `~/.cache/huggingface/token`. Resurgo OSS jobs mount this file to remote clusters to access gated content there. See [this config](https://github.com/tanzil7890/orbit-ai/blob/535f28b3c93a6423abc247e921a00d2b27de14df/configs/recipes/llama3_1/sft/8b_full/gcp_job.yaml#L19) for an example.
+   This will save your token in the HF cache directory at `~/.cache/huggingface/token`. Resurgo jobs mount this file to remote clusters to access gated content there. See [this config](https://github.com/tanzil7890/resurgo-main/blob/main/configs/recipes/llama3_1/sft/8b_full/gcp_job.yaml#L31) for an example.
 
 ### 3.1 Getting access to Llama
 
@@ -131,19 +131,19 @@ Llama models are gated on HF Hub. To gain access, sign the agreement on your des
 
 ## 4. [optional] Set up Weights and Biases
 
-Resurgo OSS integrates with Weights and Biases (WandB) to track the results of training and evaluation runs. Run the following to log in on your machine:
+Resurgo integrates with Weights and Biases (WandB) to track the results of training and evaluation runs. Run the following to log in on your machine:
 
 ```shell
 wandb login
 ```
 
-This will save your login info at `~/.netrc`. Resurgo OSS jobs mount this file to remote clusters to allow them to log to WandB. See [this config](https://github.com/tanzil7890/orbit-ai/blob/535f28b3c93a6423abc247e921a00d2b27de14df/configs/recipes/llama3_1/sft/8b_full/gcp_job.yaml#L16) for an example.
+This will save your login info at `~/.netrc`. Resurgo jobs mount this file to remote clusters to allow them to log to WandB. See [this config](https://github.com/tanzil7890/resurgo-main/blob/main/configs/recipes/llama3_1/sft/8b_full/gcp_job.yaml#L30) for an example.
 
 ## 5. [optional] Set up VSCode
 
 We recommend using [VSCode](https://code.visualstudio.com/) as the IDE. See our {doc}`/user_guides/train/environments/vscode` guide for recommended setup instructions.
 
-You can also use VSCode to run Jupyter notebooks in the Resurgo OSS repository. See our {doc}`/user_guides/train/environments/notebooks` guide for more information.
+You can also use VSCode to run Jupyter notebooks in the Resurgo repository. See our {doc}`/user_guides/train/environments/notebooks` guide for more information.
 
 ## 6. [optional] Test your setup
 

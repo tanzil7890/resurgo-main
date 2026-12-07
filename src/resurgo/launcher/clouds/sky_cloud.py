@@ -30,7 +30,7 @@ class SkyCloud(BaseCloud):
     def _client(self) -> SkyClient:
         """Returns the SkyClient instance."""
         # Instantiating a SkyClient imports sky.
-        # Delay sky import: https://github.com/tanzil7890/orbit-ai/issues/1605
+        # Delay sky import: https://github.com/oumi-ai/oumi/issues/1605
         if not self._sky_client:
             self._sky_client = SkyClient()
         return self._sky_client
@@ -42,7 +42,7 @@ class SkyCloud(BaseCloud):
 
     def _get_clusters_by_class(self, cloud_class: type[T]) -> list[BaseCluster]:
         """Gets the appropriate clusters of type T."""
-        # Delay sky import: https://github.com/tanzil7890/orbit-ai/issues/1605
+        # Delay sky import: https://github.com/oumi-ai/oumi/issues/1605
         import sky
 
         return [
@@ -112,7 +112,7 @@ class SkyCloud(BaseCloud):
 
     def list_clusters(self) -> list[BaseCluster]:
         """Lists the active clusters on this cloud."""
-        # Delay sky import: https://github.com/tanzil7890/orbit-ai/issues/1605
+        # Delay sky import: https://github.com/oumi-ai/oumi/issues/1605
         import sky
 
         if self._cloud_name == SkyClient.SupportedClouds.GCP.value:

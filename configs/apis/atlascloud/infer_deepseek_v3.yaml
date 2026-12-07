@@ -10,7 +10,7 @@
 #
 # See Also:
 #   - AtlasCloud docs: https://www.atlascloud.ai/docs/models/llm
-#   - Resurgo infer docs: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Resurgo infer docs: https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html
 
 model:
   model_name: "deepseek-ai/DeepSeek-V3-0324"

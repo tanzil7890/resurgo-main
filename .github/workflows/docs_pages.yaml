@@ -1,7 +1,7 @@
 name: "Docs (GitHub Pages)"
 
 # Builds the Sphinx docs and publishes them to GitHub Pages at
-# https://tanzil7890.github.io/orbit-ai/ (the URL the codebase links to).
+# https://tanzil7890.github.io/resurgo-main/ (the URL the codebase links to).
 # One-time setup: repository Settings -> Pages -> Source: "GitHub Actions".
 
 on:

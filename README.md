@@ -1,16 +1,16 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/tanzil7890/orbit-ai/raw/main/docs/_static/logo/header_readme_dark.svg">
-  <img alt="Resurgo Logo" src="https://github.com/tanzil7890/orbit-ai/raw/main/docs/_static/logo/header_readme.svg" width="420">
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/tanzil7890/resurgo-main/raw/main/docs/_static/logo/header_readme_dark.svg">
+  <img alt="Resurgo Logo" src="https://github.com/tanzil7890/resurgo-main/raw/main/docs/_static/logo/header_readme.svg" width="420">
 </picture>
 
-[![Documentation](https://img.shields.io/badge/Documentation-resurgo-blue.svg)](https://tanzil7890.github.io/orbit-ai/index.html)
+[![Documentation](https://img.shields.io/badge/Documentation-resurgo-blue.svg)](https://tanzil7890.github.io/resurgo-main/index.html)
 [![PyPI version](https://badge.fury.io/py/resurgo.svg)](https://badge.fury.io/py/resurgo)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Tests](https://github.com/tanzil7890/orbit-ai/actions/workflows/pretest.yaml/badge.svg?branch=main)](https://github.com/tanzil7890/orbit-ai/actions/workflows/pretest.yaml)
-[![GitHub Repo stars](https://img.shields.io/github/stars/tanzil7890/orbit-ai)](https://github.com/tanzil7890/orbit-ai/stargazers)
+[![Tests](https://github.com/tanzil7890/resurgo-main/actions/workflows/pretest.yaml/badge.svg?branch=main)](https://github.com/tanzil7890/resurgo-main/actions/workflows/pretest.yaml)
+[![GitHub Repo stars](https://img.shields.io/github/stars/tanzil7890/resurgo-main)](https://github.com/tanzil7890/resurgo-main/stargazers)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
-[![About](https://img.shields.io/badge/About-resurgo-blue.svg)](https://github.com/tanzil7890/orbit-ai)
+[![About](https://img.shields.io/badge/About-resurgo-blue.svg)](https://github.com/tanzil7890/resurgo-main)
 
 ### Everything you need to build state-of-the-art foundation models, end-to-end
 
@@ -31,21 +31,21 @@ With Resurgo, you can:
 
 All with one consistent API, production-grade reliability, and all the flexibility you need for research.
 
-Learn more in the [documentation](https://tanzil7890.github.io/orbit-ai/), or jump right in with the [quickstart guide](https://tanzil7890.github.io/orbit-ai/get_started/quickstart.html).
+Learn more in the [documentation](https://tanzil7890.github.io/resurgo-main/), or jump right in with the [quickstart guide](https://tanzil7890.github.io/resurgo-main/get_started/quickstart.html).
 
 ## 🚀 Getting Started
 
 | **Notebook** | **Try in Colab** | **Goal** |
 |----------|--------------|-------------|
-| **🎯 Getting Started: A Tour** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - A Tour.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Quick tour of core features: training, evaluation, inference, and job management |
-| **🔧 Model Finetuning Guide** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Finetuning Tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | End-to-end guide to LoRA tuning with data prep, training, and evaluation |
-| **📚 Model Distillation** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Distill a Large Model.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Guide to distilling large models into smaller, efficient ones |
-| **📋 Model Evaluation** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Evaluation with Resurgo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Comprehensive model evaluation using Resurgo's evaluation framework |
-| **☁️ Remote Training** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Running Jobs Remotely.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Launch and monitor training jobs on cloud (AWS, Azure, GCP, Lambda, etc.) platforms |
-| **📈 LLM-as-a-Judge** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Simple Judge.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Filter and curate training data with built-in judges |
-| **🎯 GRPO Reinforcement Learning** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - OpenEnv GRPO with trl.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Train a model with GRPO in an OpenEnv reinforcement learning environment |
-| **🖼️ Vision Language Models** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Vision Language Models.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Fine-tune and run inference with vision-language models |
-| **⚡️ vLLM Inference** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo - Using vLLM Engine for Inference.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Run fast local inference with the vLLM engine |
+| **🎯 Getting Started: A Tour** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - A Tour.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Quick tour of core features: training, evaluation, inference, and job management |
+| **🔧 Model Finetuning Guide** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Finetuning Tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | End-to-end guide to LoRA tuning with data prep, training, and evaluation |
+| **📚 Model Distillation** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Distill a Large Model.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Guide to distilling large models into smaller, efficient ones |
+| **📋 Model Evaluation** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Evaluation with Resurgo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Comprehensive model evaluation using Resurgo's evaluation framework |
+| **☁️ Remote Training** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Running Jobs Remotely.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Launch and monitor training jobs on cloud (AWS, Azure, GCP, Lambda, etc.) platforms |
+| **📈 LLM-as-a-Judge** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Simple Judge.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Filter and curate training data with built-in judges |
+| **🎯 GRPO Reinforcement Learning** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - OpenEnv GRPO with trl.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Train a model with GRPO in an OpenEnv reinforcement learning environment |
+| **🖼️ Vision Language Models** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Vision Language Models.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Fine-tune and run inference with vision-language models |
+| **⚡️ vLLM Inference** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Using vLLM Engine for Inference.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Run fast local inference with the vLLM engine |
 
 ## 🔧 Usage
 
@@ -64,7 +64,7 @@ uv pip install resurgo
 uv pip install 'resurgo[gpu]'
 
 # Latest development version
-uv pip install git+https://github.com/tanzil7890/orbit-ai.git
+uv pip install git+https://github.com/tanzil7890/resurgo-main.git
 ```
 
 Don't have uv? [Install it](https://docs.astral.sh/uv/getting-started/installation/) or use `pip` instead.
@@ -76,13 +76,13 @@ Don't have uv? [Install it](https://docs.astral.sh/uv/getting-started/installati
 
 ```bash
 # Pull the latest image
-docker pull ghcr.io/tanzil7890/orbit-ai:latest
+docker pull ghcr.io/tanzil7890/resurgo-main:latest
 
 # Run resurgo commands
-docker run --gpus all -it ghcr.io/tanzil7890/orbit-ai:latest resurgo --help
+docker run --gpus all -it ghcr.io/tanzil7890/resurgo-main:latest resurgo --help
 
 # Train with a mounted config
-docker run --gpus all -v $(pwd):/workspace -it ghcr.io/tanzil7890/orbit-ai:latest \
+docker run --gpus all -v $(pwd):/workspace -it ghcr.io/tanzil7890/resurgo-main:latest \
     resurgo train --config /workspace/my_config.yaml
 ```
 
@@ -94,12 +94,12 @@ docker run --gpus all -v $(pwd):/workspace -it ghcr.io/tanzil7890/orbit-ai:lates
 Try Resurgo without setting up a Python environment. This installs Resurgo in an isolated environment:
 
 ```bash
-curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash
+curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash
 ```
 
 </details>
 
-For more advanced installation options, see the [installation guide](https://tanzil7890.github.io/orbit-ai/get_started/installation.html).
+For more advanced installation options, see the [installation guide](https://tanzil7890.github.io/resurgo-main/get_started/installation.html).
 
 ### Resurgo CLI
 
@@ -116,7 +116,7 @@ resurgo evaluate -c configs/recipes/smollm/evaluation/135m/quickstart_eval.yaml
 resurgo infer -c configs/recipes/smollm/inference/135m_infer.yaml --interactive
 ```
 
-For more advanced options, see the [training](https://tanzil7890.github.io/orbit-ai/user_guides/train/train.html), [evaluation](https://tanzil7890.github.io/orbit-ai/user_guides/evaluate/evaluate.html), [inference](https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html), and [llm-as-a-judge](https://tanzil7890.github.io/orbit-ai/user_guides/judge/judge.html) guides.
+For more advanced options, see the [training](https://tanzil7890.github.io/resurgo-main/user_guides/train/train.html), [evaluation](https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html), [inference](https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html), and [llm-as-a-judge](https://tanzil7890.github.io/resurgo-main/user_guides/judge/judge.html) guides.
 
 ### Running Jobs Remotely
 
@@ -155,7 +155,7 @@ Here are some of the key features that make Resurgo stand out:
 
 Explore the growing collection of ready-to-use configurations for state-of-the-art models and training workflows:
 
-**Note:** These configurations are not an exhaustive list of what's supported, simply examples to get you started. You can find a more exhaustive list of supported [models](https://tanzil7890.github.io/orbit-ai/resources/models/supported_models.html), and datasets ([supervised fine-tuning](https://tanzil7890.github.io/orbit-ai/resources/datasets/sft_datasets.html), [pre-training](https://tanzil7890.github.io/orbit-ai/resources/datasets/pretraining_datasets.html), [preference tuning](https://tanzil7890.github.io/orbit-ai/resources/datasets/preference_datasets.html), and [vision-language finetuning](https://tanzil7890.github.io/orbit-ai/resources/datasets/vl_sft_datasets.html)) in the resurgo documentation.
+**Note:** These configurations are not an exhaustive list of what's supported, simply examples to get you started. You can find a more exhaustive list of supported [models](https://tanzil7890.github.io/resurgo-main/resources/models/supported_models.html), and datasets ([supervised fine-tuning](https://tanzil7890.github.io/resurgo-main/resources/datasets/sft_datasets.html), [pre-training](https://tanzil7890.github.io/resurgo-main/resources/datasets/pretraining_datasets.html), [preference tuning](https://tanzil7890.github.io/resurgo-main/resources/datasets/preference_datasets.html), and [vision-language finetuning](https://tanzil7890.github.io/resurgo-main/resources/datasets/vl_sft_datasets.html)) in the resurgo documentation.
 
 ### Qwen Family
 
@@ -353,17 +353,17 @@ Models prefixed with a checkmark (✅) have been thoroughly tested and validated
 
 ## 📖 Documentation
 
-To learn more about all the platform's capabilities, see the [Resurgo documentation](https://tanzil7890.github.io/orbit-ai/).
+To learn more about all the platform's capabilities, see the [Resurgo documentation](https://tanzil7890.github.io/resurgo-main/).
 
 ## 🤝 Join the Community
 
 Resurgo is a community-first effort. Whether you are a developer, a researcher, or a non-technical user, all contributions are very welcome!
 
-- To contribute to the `resurgo` repository, please check the [`CONTRIBUTING.md`](https://github.com/tanzil7890/orbit-ai/blob/main/CONTRIBUTING.md) for guidance on how to contribute to send your first Pull Request.
+- To contribute to the `resurgo` repository, please check the [`CONTRIBUTING.md`](https://github.com/tanzil7890/resurgo-main/blob/main/CONTRIBUTING.md) for guidance on how to contribute to send your first Pull Request.
 
 ## 🙏 Acknowledgements
 
-Resurgo makes use of [several libraries](https://tanzil7890.github.io/orbit-ai/about/acknowledgements.html) and tools from the open-source community. We would like to acknowledge and deeply thank the contributors of these projects! ✨ 🌟 💫
+Resurgo makes use of [several libraries](https://tanzil7890.github.io/resurgo-main/about/acknowledgements.html) and tools from the open-source community. We would like to acknowledge and deeply thank the contributors of these projects! ✨ 🌟 💫
 
 ## 📝 Citation
 
@@ -374,7 +374,7 @@ If you find Resurgo useful in your research, please consider citing it:
   author = {Resurgo Contributors},
   title = {Resurgo: an Open, End-to-end Platform for Building Large Foundation Models},
   year = {2026},
-  url = {https://github.com/tanzil7890/orbit-ai}
+  url = {https://github.com/tanzil7890/resurgo-main}
 }
 ```
 

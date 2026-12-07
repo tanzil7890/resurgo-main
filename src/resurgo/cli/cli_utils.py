@@ -36,7 +36,7 @@ CONTEXT_ALLOW_EXTRA_ARGS = {"allow_extra_args": True, "ignore_unknown_options": 
 CONFIG_FLAGS = ["--config", "-c"]
 NUM_EXAMPLE_CONFIGS = 3
 RESURGO_FETCH_DIR = "~/.resurgo/fetch"
-RESURGO_GITHUB_RAW = "https://raw.githubusercontent.com/tanzil7890/orbit-ai/main"
+RESURGO_GITHUB_RAW = "https://raw.githubusercontent.com/tanzil7890/resurgo-main/main"
 _RESURGO_PREFIX = "resurgo://"
 
 CONSOLE = Console()
@@ -346,7 +346,7 @@ def create_github_issue_url(exception: Exception, traceback_str: str) -> str:
     """
     # 2000 is the max length of a URL to ensure it works with any browser
     MAX_URL_LENGTH = 2000
-    base_url = "https://github.com/tanzil7890/orbit-ai/issues/new?"
+    base_url = "https://github.com/tanzil7890/resurgo-main/issues/new?"
 
     python_version = (
         f"{sys.version_info.major}.{sys.version_info.minor}.{sys.version_info.micro}"

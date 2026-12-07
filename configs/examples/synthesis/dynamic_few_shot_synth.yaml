@@ -17,7 +17,7 @@
 #   - Works with input_examples, input_data, and input_documents
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/synth.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/synth.html
 #   - Config class: resurgo.core.configs.SynthesisConfig
 
 strategy: GENERAL

@@ -81,8 +81,8 @@ DEFAULT_SEARCH_LIMIT = 20
 # Config sync settings
 CONFIGS_SYNC_MARKER = ".last_sync"
 CONFIGS_VERSION_MARKER = ".version"
-GITHUB_API_URL = "https://api.github.com/repos/tanzil7890/orbit-ai"
-GITHUB_RAW_URL = "https://raw.githubusercontent.com/tanzil7890/orbit-ai"
+GITHUB_API_URL = "https://api.github.com/repos/tanzil7890/resurgo-main"
+GITHUB_RAW_URL = "https://raw.githubusercontent.com/tanzil7890/resurgo-main"
 
 # The resurgo release version that the bundled configs/ directory corresponds to.
 # Derived from the installed package so it stays in sync automatically.

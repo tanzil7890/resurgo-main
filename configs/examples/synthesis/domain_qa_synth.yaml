@@ -7,17 +7,17 @@
 #   - example: `export ANTHROPIC_API_KEY=your_api_key`
 #   - Alternatively, change the model in the inference_config section to your desired model
 #   - See the inference_config section for more details
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/configuration.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/infer/configuration.html
 #
 # Usage:
 #   resurgo synth -c resurgo://configs/examples/synthesis/domain_qa_synth.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/synth.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/synth.html
 #   - Config class: resurgo.core.configs.SynthesisConfig
 #   - Params class: resurgo.core.configs.params.synthesis_params.GeneralSynthesisParams
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/synthesis_config.py
-#   - Params source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/params/synthesis_params.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/synthesis_config.py
+#   - Params source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/params/synthesis_params.py
 #   - Other synthesis configs: configs/**/*synth.yaml
 
 strategy: GENERAL

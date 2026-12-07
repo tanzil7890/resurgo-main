@@ -51,4 +51,4 @@ pip install autoawq
 pip install bitsandbytes
 ```
 
-For more details, see the [Quantization Guide](https://tanzil7890.github.io/orbit-ai/user_guides/quantization.html).
+For more details, see the [Quantization Guide](https://tanzil7890.github.io/resurgo-main/user_guides/quantization.html).

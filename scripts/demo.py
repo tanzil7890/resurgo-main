@@ -367,13 +367,13 @@ def run_demo():
     # Show training resources
     console.print("Useful resources for training:")
     console.print(
-        "- Training Guide: [blue underline]https://tanzil7890.github.io/orbit-ai/user_guides/train/train.html[/blue underline]"
+        "- Training Guide: [blue underline]https://tanzil7890.github.io/resurgo-main/user_guides/train/train.html[/blue underline]"
     )
     console.print(
-        "- Configuration Reference: [blue underline]https://tanzil7890.github.io/orbit-ai/user_guides/train/configuration.html[/blue underline]"
+        "- Configuration Reference: [blue underline]https://tanzil7890.github.io/resurgo-main/user_guides/train/configuration.html[/blue underline]"
     )
     console.print(
-        "- Example Configs: [blue underline]https://github.com/tanzil7890/orbit-ai/tree/main/configs/recipes[/blue underline]"
+        "- Example Configs: [blue underline]https://github.com/tanzil7890/resurgo-main/tree/main/configs/recipes[/blue underline]"
     )
 
     # Training type selection
@@ -421,13 +421,13 @@ def run_demo():
     section_header("6. Model Evaluation")
     console.print("Useful resources for evaluation:")
     console.print(
-        "- Evaluation Guide: [blue underline]https://tanzil7890.github.io/orbit-ai/user_guides/evaluate/evaluate.html[/blue underline]"
+        "- Evaluation Guide: [blue underline]https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html[/blue underline]"
     )
     console.print(
-        "- Available Tasks: [blue underline]https://tanzil7890.github.io/orbit-ai/user_guides/evaluate/evaluate.html#available-tasks[/blue underline]"
+        "- Available Tasks: [blue underline]https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html#available-tasks[/blue underline]"
     )
     console.print(
-        "- Example Configs: [blue underline]https://github.com/tanzil7890/orbit-ai/tree/main/configs/recipes[/blue underline]\n"
+        "- Example Configs: [blue underline]https://github.com/tanzil7890/resurgo-main/tree/main/configs/recipes[/blue underline]\n"
     )
 
     # Display evaluation options
@@ -700,14 +700,14 @@ def run_demo():
 
     console.print("For more information:")
     console.print(
-        "- Documentation: [blue underline]https://tanzil7890.github.io/orbit-ai/[/blue underline]"
+        "- Documentation: [blue underline]https://tanzil7890.github.io/resurgo-main/[/blue underline]"
     )
     console.print(
         "- GitHub Repository: "
-        "[blue underline]https://github.com/tanzil7890/orbit-ai[/blue underline]"
+        "[blue underline]https://github.com/tanzil7890/resurgo-main[/blue underline]"
     )
     console.print(
-        "- Community: [blue underline]https://github.com/tanzil7890/orbit-ai/issues[/blue underline]"
+        "- Community: [blue underline]https://github.com/tanzil7890/resurgo-main/issues[/blue underline]"
     )
 
     console.print("\n[green bold]Demo complete![/green bold]\n")

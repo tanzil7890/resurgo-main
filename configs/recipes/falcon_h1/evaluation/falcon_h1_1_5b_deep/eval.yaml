@@ -7,9 +7,9 @@
 #   resurgo evaluate -c resurgo://configs/recipes/falcon_h1/evaluation/falcon_h1_1_5b_deep/eval.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/evaluate/evaluate.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html
 #   - Config class: resurgo.core.configs.EvaluationConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/evaluation_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/evaluation_config.py
 #   - Other eval configs: configs/**/evaluation/
 
 model:
@@ -25,7 +25,7 @@ generation:
 
 # HuggingFace Leaderboard V1
 tasks:
-  # For all available tasks, see https://tanzil7890.github.io/orbit-ai/user_guides/evaluate/evaluate.html
+  # For all available tasks, see https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html
   - evaluation_backend: lm_harness
     task_name: mmlu
     eval_kwargs:

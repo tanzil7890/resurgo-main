@@ -140,7 +140,7 @@ def synth(
     if not results:
         cli_utils.CONSOLE.print(
             "No results found, please check your configuration and try again."
-            "Report this issue at https://github.com/tanzil7890/orbit-ai/issues"
+            "Report this issue at https://github.com/tanzil7890/resurgo-main/issues"
         )
         return
 

@@ -80,7 +80,7 @@ setup:
 			echo "Happy fine-tuning!"; \
 		else \
 			echo "Error: Failed to import resurgo package. Please check your installation."; \
-			echo "Please open an issue at https://github.com/tanzil7890/orbit-ai/issues if the problem persists."; \
+			echo "Please open an issue at https://github.com/tanzil7890/resurgo-main/issues if the problem persists."; \
 			exit 1; \
 		fi'
 

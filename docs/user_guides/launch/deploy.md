@@ -2,7 +2,7 @@
 
 In this tutorial we'll take a working {py:class}`~resurgo.core.configs.JobConfig` and deploy it remotely on a cluster of your choice.
 
-This guide dovetails nicely with our [Finetuning Tutorial](https://github.com/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb) where you create your own TrainingConfig and run it locally. Give it a try if you haven't already!
+This guide dovetails nicely with our [Finetuning Tutorial](https://github.com/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb) where you create your own TrainingConfig and run it locally. Give it a try if you haven't already!
 
 
 ## Launching Your Job
@@ -171,7 +171,7 @@ run: |
 
 ## Deploying a Training Config
 
-In our [Finetuning Tutorial](https://github.com/tanzil7890/orbit-ai/blob/main/notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb), we created and saved a TrainingConfig. We then invoked training by running
+In our [Finetuning Tutorial](https://github.com/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb), we created and saved a TrainingConfig. We then invoked training by running
 ```shell
 resurgo train -c "$tutorial_dir/train.yaml"
 ```

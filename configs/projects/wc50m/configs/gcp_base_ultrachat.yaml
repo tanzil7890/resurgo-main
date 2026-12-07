@@ -1,5 +1,5 @@
 # Class: resurgo.core.configs.JobConfig
-# https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+# https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/job_config.py
 # GCP Config for WC50M reproduction of UltraChat baseline.
 
 name: llama8b-ultrachat-sft

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Resurgo Installation Script
 # Usage:
-#   curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash
-#   curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- --gpu
-#   curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- --python 3.12
+#   curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash
+#   curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- --gpu
+#   curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- --python 3.12
 
 set -euo pipefail
 
@@ -84,8 +84,8 @@ while [ $# -gt 0 ]; do
 Resurgo Installation Script
 
 Usage:
-  curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash
-  curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- [OPTIONS]
+  curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash
+  curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- [OPTIONS]
 
 Options:
   --gpu             Install with GPU support (default if GPU detected)
@@ -99,17 +99,17 @@ Options:
 
 Examples:
   # Basic installation (uv manages the environment)
-  curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash
+  curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash
 
   # With GPU support
-  curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- --gpu
+  curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- --gpu
 
   # With specific Python version
-  curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- --python 3.12
+  curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- --python 3.12
 
   # Install in current virtual environment
   source .venv/bin/activate
-  curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- --current-env
+  curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- --current-env
 EOF
             exit 0
             ;;
@@ -227,10 +227,10 @@ if [ "$CURRENT_ENV" = true ]; then
         echo ""
         echo "Either activate a virtual environment first:"
         echo "    source .venv/bin/activate  # or: conda activate myenv"
-        echo "    curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash -s -- --current-env"
+        echo "    curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash -s -- --current-env"
         echo ""
         echo "Or install as a uv tool (recommended):"
-        echo "    curl -LsSf https://raw.githubusercontent.com/tanzil7890/orbit-ai/main/install.sh | bash"
+        echo "    curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash"
         exit 1
     fi
 
@@ -269,8 +269,8 @@ if "${INSTALL_CMD[@]}"; then
         echo "    uv tool upgrade resurgo"
     fi
     echo ""
-    echo "Documentation: https://tanzil7890.github.io/orbit-ai/"
-    echo "Issues:        https://github.com/tanzil7890/orbit-ai/issues"
+    echo "Documentation: https://tanzil7890.github.io/resurgo-main/"
+    echo "Issues:        https://github.com/tanzil7890/resurgo-main/issues"
 else
     echo ""
     error "Installation failed."
@@ -286,6 +286,6 @@ else
     echo "    pip install '$PACKAGE'"
     echo ""
     echo "If you encounter issues, please report them at:"
-    echo "    https://github.com/tanzil7890/orbit-ai/issues"
+    echo "    https://github.com/tanzil7890/resurgo-main/issues"
     exit 1
 fi

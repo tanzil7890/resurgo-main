@@ -1,5 +1,5 @@
 # Class: resurgo.core.configs.TrainingConfig
-# https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/training_config.py
+# https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/training_config.py
 # SFT Config for WC50M reproduction of UltraChat baseline.
 
 model:

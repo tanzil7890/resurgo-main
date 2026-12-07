@@ -17,9 +17,9 @@
 #     --image "tests/testdata/images/the_great_wave_off_kanagawa.jpg"
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html
 #   - Config class: resurgo.core.configs.InferenceConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/inference_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/inference_config.py
 #   - Other inference configs: configs/**/inference/
 
 model:

@@ -14,17 +14,17 @@ At a high level, the Resurgo Launcher is composed of 3 tiers of objects: `Clouds
 #### Clouds
 A Cloud class must implement the {class}`~resurgo.core.launcher.BaseCloud` abstract class. The Launcher will only create one instance of each Cloud, so it's important that a single Cloud object is capable of turning up and down multiple clusters.
 
-You can find several implementations of Clouds [here](https://github.com/tanzil7890/orbit-ai/tree/main/src/resurgo/launcher/clouds).
+You can find several implementations of Clouds [here](https://github.com/tanzil7890/resurgo-main/tree/main/src/resurgo/launcher/clouds).
 
 #### Clusters
 A Cluster class must implement the {class}`~resurgo.core.launcher.BaseCluster` abstract class. A cluster represents a single instance of hardware. For custom clusters (such as having access to a super computer that can only run one job at a time), it may be the case that you only need one cluster to represent your hardware setup.
 
-You can find several implementations of Clusters [here](https://github.com/tanzil7890/orbit-ai/tree/main/src/resurgo/launcher/clusters).
+You can find several implementations of Clusters [here](https://github.com/tanzil7890/resurgo-main/tree/main/src/resurgo/launcher/clusters).
 
 #### Clients
 Clients are a completely optional but highly encouraged class. Clients should encapsulate all logic that calls remote APIs related to your cloud. While this logic could be encapsulated with your Cluster and Cloud classes, having a dedicated class for this purpose greatly simplifies your Cloud and Cluster logic.
 
-You can find several implementations of Clients [here](https://github.com/tanzil7890/orbit-ai/tree/main/src/resurgo/launcher/clients).
+You can find several implementations of Clients [here](https://github.com/tanzil7890/resurgo-main/tree/main/src/resurgo/launcher/clients).
 
 ## Creating a CustomClient Class
 Let's get started by creating a client for our new cloud, `CustomCloud`. Let's create a simple client that randomly sets the state of the job on submission. It also supports canceling jobs, and turning down clusters:
@@ -244,7 +244,7 @@ class CustomCloud(BaseCloud):
 Now all that's left to do is register your CustomCloud!
 
 ## Registering Your CustomCloud
-By implementing the BaseCloud class, you are now ready to register your cloud with Resurgo OSS. First, let's take a look at the clouds that are already registered:
+By implementing the BaseCloud class, you are now ready to register your cloud with Resurgo. First, let's take a look at the clouds that are already registered:
 
 ``` {code-block} python
 import resurgo.launcher as launcher
@@ -279,7 +279,7 @@ Great, our CustomCloud is there!
 First, you need to create a `requirements.txt` file.
 
 This is a simple text file where each line contains the absolute filepath to any python
-that interface with the Resurgo OSS registry. In this guide, that means any files we wrote that
+that interface with the Resurgo registry. In this guide, that means any files we wrote that
 contain a `@register_cloud_builder` decorator.
 
 Let's say you created your CustomCloud class in a file saved at
@@ -292,7 +292,7 @@ Your `requirements.txt` file should look like:
 
 Now that you've created your `requirements.txt` file, you simply need to set the
 `RESURGO_EXTRA_DEPS_FILE` environment variable with the path of your `requirements.txt`
-file and the Resurgo OSS CLI will automatically pick up your changes!
+file and the Resurgo CLI will automatically pick up your changes!
 
 ``` {code-block} shell
 export RESURGO_EXTRA_DEPS_FILE=/another/path/requirements.txt

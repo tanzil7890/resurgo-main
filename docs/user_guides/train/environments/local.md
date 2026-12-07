@@ -1,6 +1,6 @@
 # Local Training
 
-This guide covers how to train models on your local machine or server using Resurgo OSS's command-line interface. Whether you're working on a laptop or a multi-GPU server, this guide will help you get started with local training.
+This guide covers how to train models on your local machine or server using Resurgo's command-line interface. Whether you're working on a laptop or a multi-GPU server, this guide will help you get started with local training.
 
 For cloud-based training options, see {doc}`/user_guides/launch/launch`.
 
@@ -38,7 +38,7 @@ For a complete reference of configuration options, see {doc}`/user_guides/train/
 
 ## Training with GPUs
 
-Resurgo OSS supports both single and multi-GPU training setups.
+Resurgo supports both single and multi-GPU training setups.
 
 ### Single GPU Training
 
@@ -101,7 +101,7 @@ tensorboard --logdir resurgo_output_dir
 
 ### Weights & Biases
 
-You can also track experiments with W&B for collaborative projects. Make sure to [set up](https://tanzil7890.github.io/orbit-ai/development/dev_setup.html#optional-set-up-weights-and-biases)
+You can also track experiments with W&B for collaborative projects. Make sure to [set up](https://tanzil7890.github.io/resurgo-main/development/dev_setup.html#optional-set-up-weights-and-biases)
 W&B on your local machine first.
 
 ```yaml

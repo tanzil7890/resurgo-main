@@ -195,14 +195,14 @@ def build_resurgo_model(
         raise NotImplementedError(
             "QLoRA fine-tuning is not yet supported for custom Resurgo models. "
             "If you need QLoRA support, please use a HuggingFace model instead "
-            "or open a feature request at https://github.com/tanzil7890/orbit-ai."
+            "or open a feature request at https://github.com/tanzil7890/resurgo-main."
         )
 
     if model_params.adapter_model is not None:
         raise NotImplementedError(
             "Loading PEFT adapters is not yet supported for custom Resurgo models. "
             "If you need to use PEFT adapters, please use a HuggingFace model instead "
-            "or open a feature request at https://github.com/tanzil7890/orbit-ai."
+            "or open a feature request at https://github.com/tanzil7890/resurgo-main."
         )
 
     dtype = model_params.torch_dtype
@@ -391,7 +391,7 @@ def _get_transformers_model_class(config, *, text_only: bool = False):
             logger.warning(
                 f"Model type {config.model_type} not tested. "
                 f"Using {auto_model_class} as the model class. "
-                "If you encounter errors, please open an issue at https://github.com/tanzil7890/orbit-ai."
+                "If you encounter errors, please open an issue at https://github.com/tanzil7890/resurgo-main."
             )
     else:
         auto_model_class = transformers.AutoModelForCausalLM

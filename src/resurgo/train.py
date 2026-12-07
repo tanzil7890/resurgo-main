@@ -239,7 +239,7 @@ def _log_feedback_request():
     """Logs a feedback request for the platform."""
     logger.info(
         "\n\n» We're always looking for feedback. "
-        "What's one thing we can improve? https://github.com/tanzil7890/orbit-ai/issues"
+        "What's one thing we can improve? https://github.com/tanzil7890/resurgo-main/issues"
     )
 
 

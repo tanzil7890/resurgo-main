@@ -1,18 +1,18 @@
-# Deploying Resurgo OSS on Kubernetes
+# Deploying Resurgo on Kubernetes
 
-This guide covers deploying Resurgo OSS on Kubernetes (k8s) clusters. For automated cluster provisioning and job management using the Resurgo launcher, see the {doc}`launch` guide instead.
+This guide covers deploying Resurgo on Kubernetes (k8s) clusters. For automated cluster provisioning and job management using the Resurgo launcher, see the {doc}`launch` guide instead.
 
-Please follow this guide to deploy Resurgo OSS onto an existing k8s cluster with GPU nodes. For examples per cloud providers on setting up a k8s cluster, you may follow [platform specific examples](#platform-examples).
+Please follow this guide to deploy Resurgo onto an existing k8s cluster with GPU nodes. For examples per cloud providers on setting up a k8s cluster, you may follow [platform specific examples](#platform-examples).
 
 ## Prerequisites
 
 - A running k8s cluster with GPU nodes
 - `kubectl` configured to access your cluster
 - For GPU workloads: [NVIDIA Device Plugin](https://github.com/NVIDIA/k8s-device-plugin) installed
-- Cluster must have internet access to pull Resurgo OSS container images from [ghcr.io/tanzil7890/orbit-ai](https://github.com/tanzil7890/orbit-ai/pkgs/container/orbit-ai)
+- Cluster must have internet access to pull Resurgo container images from [ghcr.io/tanzil7890/resurgo-main](https://github.com/tanzil7890/resurgo-main/pkgs/container/resurgo-main)
 
 ```{note}
-Most cloud k8s clusters (EKS, GKE, AKS) use amd64/x86_64 architecture. Verify your node architecture with `kubectl get nodes -o wide` and select the appropriate image from the [container registry](https://github.com/tanzil7890/orbit-ai/pkgs/container/orbit-ai) to use below.
+Most cloud k8s clusters (EKS, GKE, AKS) use amd64/x86_64 architecture. Verify your node architecture with `kubectl get nodes -o wide` and select the appropriate image from the [container registry](https://github.com/tanzil7890/resurgo-main/pkgs/container/resurgo-main) to use below.
 ```
 
 ## Quick Start
@@ -23,7 +23,7 @@ Most cloud k8s clusters (EKS, GKE, AKS) use amd64/x86_64 architecture. Verify yo
 kubectl create namespace resurgo
 ```
 
-### 2. Deploy Resurgo OSS
+### 2. Deploy Resurgo
 
 Create `resurgo-deployment.yaml`:
 
@@ -46,8 +46,8 @@ spec:
       containers:
       - name: resurgo
         # Use the linux/amd64 image for most cloud providers
-        # Get latest images from: https://github.com/tanzil7890/orbit-ai/pkgs/container/orbit-ai
-        image: ghcr.io/tanzil7890/orbit-ai:latest
+        # Get latest images from: https://github.com/tanzil7890/resurgo-main/pkgs/container/resurgo-main
+        image: ghcr.io/tanzil7890/resurgo-main:latest
         command: ["sleep", "infinity"]
         # Adjust gpu, memory, and storage based on the model you want to run.
         # Below is configuration for single GPU per pod.
@@ -75,9 +75,9 @@ Apply the deployment:
 kubectl apply -f resurgo-deployment.yaml
 ```
 
-Deployment can take about 15 minutes for the cluster to pull and load the Resurgo OSS container image.
+Deployment can take about 15 minutes for the cluster to pull and load the Resurgo container image.
 
-### 3. Access Resurgo OSS
+### 3. Access Resurgo
 
 ```bash
 # Get pod name
@@ -87,7 +87,7 @@ POD_NAME=$(kubectl get pods -n resurgo -l app=resurgo -o jsonpath='{.items[0].me
 kubectl exec -it $POD_NAME -n resurgo -- /bin/bash
 ```
 
-Inside the pod, run Resurgo OSS commands:
+Inside the pod, run Resurgo commands:
 
 ```bash
 resurgo train -c /path/to/config.yaml
@@ -181,7 +181,7 @@ eksctl create cluster -f gpu-cluster.yaml
 # Create namespace
 kubectl create namespace resurgo
 
-# Apply Resurgo OSS deployment
+# Apply Resurgo deployment
 kubectl apply -f resurgo-deployment.yaml
 
 # Access pod
@@ -230,7 +230,7 @@ gcloud container clusters get-credentials $CLUSTER_NAME --zone=$ZONE
 kubectl apply -f https://raw.githubusercontent.com/GoogleCloudPlatform/container-engine-accelerators/master/nvidia-driver-installer/cos/daemonset-preloaded.yaml
 ```
 
-### Deploy Resurgo OSS
+### Deploy Resurgo
 
 Create `resurgo-deployment.yaml` (adjust nodeSelector):
 
@@ -252,7 +252,7 @@ spec:
     spec:
       containers:
       - name: resurgo
-        image: ghcr.io/tanzil7890/orbit-ai:latest
+        image: ghcr.io/tanzil7890/resurgo-main:latest
         command: ["sleep", "infinity"]
         resources:
           requests:

@@ -1,6 +1,6 @@
 # Chat Formats
 
-Resurgo OSS supports multiple popular input formats for representing conversations and messages for AI applications. For example, you can use the `Resurgo Conversation` format, which is an extension of OpenAI's JSON format, or the `Alpaca Instruction` format, which is a simplified format that is easier to work with for single-turn instruction models.
+Resurgo supports multiple popular input formats for representing conversations and messages for AI applications. For example, you can use the `Resurgo Conversation` format, which is an extension of OpenAI's JSON format, or the `Alpaca Instruction` format, which is a simplified format that is easier to work with for single-turn instruction models.
 
 The chat data representation is designed to be:
 - **Type-Safe**: Built on pydantic models for strong type checking and validation
@@ -11,7 +11,7 @@ The chat data representation is designed to be:
 In this guide, we will look at examples of each supported format, and how to use each format in resurgo. This is essential for using your own chat data with resurgo `train`, `infer`, and `judge` commands.
 
 ## Using Your Own Chat Data
-In general, to use your own data with Resurgo OSS, you need to convert it into a format that can be loaded by one of the existing {py:mod}`resurgo.datasets`  classes.
+In general, to use your own data with Resurgo, you need to convert it into a format that can be loaded by one of the existing {py:mod}`resurgo.datasets`  classes.
 
 For chat datasets in particular, which are used for {doc}`Supervised Fine-tuning </resources/datasets/sft_datasets>`, {doc}`Preference Tuning </resources/datasets/preference_datasets>`, {doc}`Vision-Language SFT </resources/datasets/vl_sft_datasets>` training, and for all {doc}`inference tasks </user_guides/infer/infer>`, we recommend using {py:class}`~resurgo.datasets.sft.sft_jsonlines.TextSftJsonLinesDataset` (registered as `text_sft`) for text-only conversations, or {py:class}`~resurgo.datasets.vision_language.vision_jsonlines.VLJsonlinesDataset` (registered as `vl_sft`) for multimodal conversations.
 
@@ -36,7 +36,7 @@ The conversation format is used internally by all the SFT, Preference Tuning, an
 ```
 
 This format is:
-- Used by internally by Resurgo OSS for most tasks. We recommend using it by default for your chat data.
+- Used by internally by Resurgo for most tasks. We recommend using it by default for your chat data.
 - Supports multi-turn conversations with system messages
 - Can handle multimodal content (text + images)
 - Allows for additional metadata
@@ -120,7 +120,7 @@ conversation = Conversation(
 
 ## Examples
 
-Let's looks at some examples of how these formats look in practice. You can further directly inspect small _sample_ datasets in these formats available [here](https://github.com/tanzil7890/orbit-ai/tree/main/data/dataset_examples).
+Let's looks at some examples of how these formats look in practice. You can further directly inspect small _sample_ datasets in these formats available [here](https://github.com/tanzil7890/resurgo-main/tree/main/data/dataset_examples).
 
 ### Multi-turn with System Message
 
@@ -199,7 +199,7 @@ Let's looks at some examples of how these formats look in practice. You can furt
 
 ## Core Data Structures
 
-Resurgo OSS uses structured data formats implemented with pydantic models for robust type checking and validation:
+Resurgo uses structured data formats implemented with pydantic models for robust type checking and validation:
 
 ### Message Format
 
@@ -381,7 +381,7 @@ restored = Conversation.from_json(json_data)
 
 ## Data Validation
 
-Resurgo OSS uses pydantic models to automatically validate:
+Resurgo uses pydantic models to automatically validate:
 
 - Message role values
 - Content type consistency

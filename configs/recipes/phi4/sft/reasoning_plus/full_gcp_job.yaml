@@ -1,16 +1,16 @@
 # Job config to full fine-tune Phi-4-reasoning-plus (14B params).
 #
 # Requirements:
-#   - Set up SkyPilot GCP: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html#setup
+#   - Set up SkyPilot GCP: https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html#setup
 #   - Log into WandB (`wandb login`) or disable `enable_wandb`
 #
 # Usage:
 #   resurgo launch up -c resurgo://configs/recipes/phi4/sft/reasoning_plus/full_gcp_job.yaml --cluster phi-4-reasoning-plus-fft
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html
 #   - Config class: resurgo.core.configs.JobConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/job_config.py
 #   - Other job configs: configs/**/*job.yaml
 
 name: phi-4-reasoning-plus-fft
@@ -27,7 +27,7 @@ file_mounts:
   ~/.netrc: ~/.netrc # WandB credentials
 
 # NOTE: Uncomment the following lines to mount a cloud bucket to your VM.
-# For more details, see https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html.
+# For more details, see https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html.
 # storage_mounts:
 #   /gcs_dir:
 #     source: gs://<your-bucket>

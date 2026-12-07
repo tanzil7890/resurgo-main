@@ -4,7 +4,7 @@
 
 ### Style Guide
 
-Resurgo OSS follows Google's [Python Style Guide](https://google.github.io/styleguide/pyguide.html)
+Resurgo follows Google's [Python Style Guide](https://google.github.io/styleguide/pyguide.html)
 for how to format and structure code.
 
 Opt for using descriptive-style verbs (ex. "Builds") over imperative-style (ex. "Build")
@@ -14,7 +14,7 @@ for more details.
 
 ### Pre-Commit Hooks
 
-Resurgo OSS uses [Pre Commit](https://pre-commit.com/) to enforce style checks. To configure,
+Resurgo uses [Pre Commit](https://pre-commit.com/) to enforce style checks. To configure,
 run either `make setup`, or:
 
 ```shell
@@ -31,7 +31,7 @@ pre-commit run --all-files  # or, run all hooks on all files
 
 ### Code Formatting
 
-Resurgo OSS uses the [ruff](https://github.com/astral-sh/ruff) formatter for code formatting.
+Resurgo uses the [ruff](https://github.com/astral-sh/ruff) formatter for code formatting.
 These checks run through pre-commit (see section 1.2). These checks can also be
 run manually via:
 
@@ -39,12 +39,12 @@ run manually via:
 pre-commit run ruff --all-files
 ```
 
-The configuration is stored in [pyproject.toml](https://github.com/tanzil7890/orbit-ai/blob/main/pyproject.toml) and
-[.pre-commit-config.yaml](https://github.com/tanzil7890/orbit-ai/blob/main/.pre-commit-config.yaml).
+The configuration is stored in [pyproject.toml](https://github.com/tanzil7890/resurgo-main/blob/main/pyproject.toml) and
+[.pre-commit-config.yaml](https://github.com/tanzil7890/resurgo-main/blob/main/.pre-commit-config.yaml).
 
 ## Type Annotations and Static Type Checking
 
-Resurgo OSS aims to annotate all functions with type annotations (introduced in
+Resurgo aims to annotate all functions with type annotations (introduced in
 [PEP 526](https://www.python.org/dev/peps/pep-0526/)).
 
 To validate type annotations using [PyRight](https://github.com/microsoft/pyright), run one of these commands:
@@ -56,7 +56,7 @@ pre-commit run pyright --all-files
 
 ## Imports and `__init__.py`
 
-All imports in Resurgo OSS should be absolute.
+All imports in Resurgo should be absolute.
 
 ## Documentation
 

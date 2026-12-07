@@ -21,7 +21,7 @@ the environment variable DO_NOT_TRACK=1.
 Use `TelemetryManager.capture_operation()` to track operations with
 automatic timing, success/failure, and exception capture.
 
-For more information, see: https://tanzil7890.github.io/orbit-ai/about/telemetry.html
+For more information, see: https://tanzil7890.github.io/resurgo-main/about/telemetry.html
 """
 
 from resurgo.telemetry.manager import TelemetryManager

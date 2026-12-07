@@ -1,10 +1,10 @@
 # Using Docker
 
-Resurgo OSS provides pre-built Docker images that include all necessary dependencies for training, evaluation, and inference. Using Docker eliminates installation complexity and ensures consistent environments across different systems.
+Resurgo provides pre-built Docker images that include all necessary dependencies for training, evaluation, and inference. Using Docker eliminates installation complexity and ensures consistent environments across different systems.
 
 ## Available Images
 
-Resurgo OSS Docker images are published to the GitHub Container Registry at: [ghcr.io/tanzil7890/orbit-ai](https://ghcr.io/tanzil7890/orbit-ai)
+Resurgo Docker images are published to the GitHub Container Registry at: [ghcr.io/tanzil7890/resurgo-main](https://ghcr.io/tanzil7890/resurgo-main)
 
 ### Image Tags
 
@@ -16,7 +16,7 @@ Resurgo OSS Docker images are published to the GitHub Container Registry at: [gh
 
 ### Platform Support
 
-Resurgo OSS Docker images support multiple architectures:
+Resurgo Docker images support multiple architectures:
 
 | Platform | Architecture | GPU Support | PyTorch Version | Image Size |
 |----------|--------------|-------------|-----------------|------------|
@@ -33,8 +33,8 @@ Resurgo OSS Docker images support multiple architectures:
 **Mac Silicon Users**: If you need GPU-compatible images for development or testing, use the `--platform linux/amd64` flag when pulling or running images:
 
 ```bash
-docker pull --platform linux/amd64 ghcr.io/tanzil7890/orbit-ai:latest
-docker run --platform linux/amd64 -it --rm ghcr.io/tanzil7890/orbit-ai:latest bash
+docker pull --platform linux/amd64 ghcr.io/tanzil7890/resurgo-main:latest
+docker run --platform linux/amd64 -it --rm ghcr.io/tanzil7890/resurgo-main:latest bash
 ```
 ````
 
@@ -43,24 +43,24 @@ docker run --platform linux/amd64 -it --rm ghcr.io/tanzil7890/orbit-ai:latest ba
 ### Pull the Image
 
 ```bash
-docker pull ghcr.io/tanzil7890/orbit-ai:latest
+docker pull ghcr.io/tanzil7890/resurgo-main:latest
 ```
 
 ### Verify Installation
 
 ```bash
-docker run --rm ghcr.io/tanzil7890/orbit-ai:latest resurgo --help
+docker run --rm ghcr.io/tanzil7890/resurgo-main:latest resurgo --help
 ```
 
 ### Interactive Shell
 
-Launch an interactive container to explore Resurgo OSS:
+Launch an interactive container to explore Resurgo:
 
 ```bash
-docker run -it --rm ghcr.io/tanzil7890/orbit-ai:latest bash
+docker run -it --rm ghcr.io/tanzil7890/resurgo-main:latest bash
 ```
 
-Once inside, you can run any Resurgo OSS command:
+Once inside, you can run any Resurgo command:
 
 ```bash
 resurgo env  # Check environment info
@@ -70,7 +70,7 @@ resurgo --help  # View available commands
 ### Using NVIDIA GPUs
 
 ```bash
-docker run --gpus all -it --rm ghcr.io/tanzil7890/orbit-ai:latest bash
+docker run --gpus all -it --rm ghcr.io/tanzil7890/resurgo-main:latest bash
 ```
 
 The `--gpus all` flag makes all available GPUs accessible to the container.
@@ -93,7 +93,7 @@ docker run -it --rm \
   -v $(pwd)/data:/resurgo_workdir/data \
   -v $(pwd)/outputs:/resurgo_workdir/outputs \
   -v ~/.cache/huggingface:/home/resurgo/.cache/huggingface \
-  ghcr.io/tanzil7890/orbit-ai:latest bash
+  ghcr.io/tanzil7890/resurgo-main:latest bash
 ```
 
 This command:
@@ -107,11 +107,11 @@ This command:
 
 If you need custom dependencies or configurations, you can build your own image:
 
-1. Clone the Resurgo OSS repository:
+1. Clone the Resurgo repository:
 
    ```bash
-   git clone https://github.com/tanzil7890/orbit-ai.git
-   cd orbit-ai
+   git clone https://github.com/tanzil7890/resurgo-main.git
+   cd resurgo-main
    ```
 
 2. Modify the `Dockerfile` as needed
@@ -130,7 +130,7 @@ If you need custom dependencies or configurations, you can build your own image:
 
 ## Environment Variables
 
-You can pass environment variables to configure Resurgo OSS behavior:
+You can pass environment variables to configure Resurgo behavior:
 
 ```bash
 docker run -it --rm \
@@ -138,7 +138,7 @@ docker run -it --rm \
   -e WANDB_API_KEY=your_wandb_key \
   -e HF_TOKEN=your_hf_token \
   -e RESURGO_LOG_LEVEL=DEBUG \
-  ghcr.io/tanzil7890/orbit-ai:latest bash
+  ghcr.io/tanzil7890/resurgo-main:latest bash
 ```
 
 ## Next Steps
@@ -152,4 +152,4 @@ docker run -it --rm \
 
 - [Docker Documentation](https://docs.docker.com/)
 - [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html)
-- [Resurgo OSS GitHub Container Registry](https://github.com/tanzil7890/orbit-ai/pkgs/container/orbit-ai)
+- [Resurgo GitHub Container Registry](https://github.com/tanzil7890/resurgo-main/pkgs/container/resurgo-main)

@@ -10,7 +10,7 @@
 #
 # See Also:
 #   - HF GPT-OSS recipes: https://cookbook.openai.com/articles/gpt-oss/fine-tune-transformers
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/train/train.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/train/train.html
 
 model:
   model_name: "openai/gpt-oss-20b"

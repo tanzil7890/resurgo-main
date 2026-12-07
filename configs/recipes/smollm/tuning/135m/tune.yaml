@@ -4,9 +4,9 @@
 #   resurgo tune -c configs/recipes/smollm/tuning/135m/tune.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/tune/tune.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/tune/tune.html
 #   - Config class: resurgo.core.configs.TuningConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/tuning_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/tuning_config.py
 
 model:
   model_name: "HuggingFaceTB/SmolLM2-135M-Instruct"

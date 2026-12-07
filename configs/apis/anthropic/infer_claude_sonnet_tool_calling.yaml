@@ -19,7 +19,7 @@
 # ``metadata.finish_reason`` will be set to ``tool_calls``.
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/infer/infer.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html
 #   - Config class: resurgo.core.configs.InferenceConfig
 #   - Other inference configs: configs/**/inference/
 

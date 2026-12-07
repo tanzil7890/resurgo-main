@@ -1,6 +1,6 @@
 # Telemetry
 
-Resurgo OSS does not send usage analytics by default. No analytics project key ships with the package, so nothing is collected unless whoever runs Resurgo explicitly configures one.
+Resurgo does not send usage analytics by default. No analytics project key ships with the package, so nothing is collected unless whoever runs Resurgo explicitly configures one.
 
 ## Enabling Telemetry
 
@@ -13,7 +13,7 @@ export RESURGO_POSTHOG_HOST=https://us.i.posthog.com  # optional, this is the de
 
 ## What Is Collected When Enabled
 
-Only anonymous, aggregate information about how Resurgo OSS is used:
+Only anonymous, aggregate information about how Resurgo is used:
 
 - **Usage patterns**: Which commands are run, success/failure rates, performance metrics, training type, etc
 - **Environment**: Hardware specs, OS, package versions

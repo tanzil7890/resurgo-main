@@ -2,7 +2,7 @@
 
 ## 📋 Prerequisites
 
-Let's start by installing Resurgo OSS. You can easily install the latest stable version of Resurgo OSS with the following commands:
+Let's start by installing Resurgo. You can easily install the latest stable version of Resurgo with the following commands:
 
 ```bash
 pip install resurgo
@@ -11,19 +11,19 @@ pip install resurgo
 pip install resurgo[gpu]
 ```
 
-If you need help setting up your environment (python, pip, git, etc), you can find detailed instructions in the {doc}`/development/dev_setup` guide. The {doc}`installation guide </get_started/installation>` offers more details on how to install Resurgo OSS for your specific environment and use case.
+If you need help setting up your environment (python, pip, git, etc), you can find detailed instructions in the {doc}`/development/dev_setup` guide. The {doc}`installation guide </get_started/installation>` offers more details on how to install Resurgo for your specific environment and use case.
 
 ## 👋 Introduction
 
-Now that we have Resurgo OSS installed, let's get started with the basics! We're going to use the `resurgo` command-line interface (CLI) to train, evaluate, and run inference with a model.
+Now that we have Resurgo installed, let's get started with the basics! We're going to use the `resurgo` command-line interface (CLI) to train, evaluate, and run inference with a model.
 
 We'll use a small model (`SmolLM-135M`) so that the examples can run fast on both CPU and GPU. `SmolLM` is a family of state-of-the-art small models with 135M, 360M, and 1.7B parameters, trained on a new high-quality dataset. You can learn more about about them in [this blog post](https://huggingface.co/blog/smollm).
 
 For a full list of recipes, including larger models like Llama 3.2, you can explore the {doc}`recipes page </resources/recipes>`.
 
-## 💻 Resurgo OSS CLI
+## 💻 Resurgo CLI
 
-The general structure of Resurgo OSS CLI commands is:
+The general structure of Resurgo CLI commands is:
 
 ```bash
 resurgo <command> [options]
@@ -68,7 +68,7 @@ You can quickly start training a model using any of existing {doc}`recipes </res
 resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml
 ```
 
-Any Resurgo OSS command which takes a config path as an argument (`train`, `evaluate`, `infer`, etc.) can override parameters from the command line. See {doc}`/cli/commands` for more details. For example:
+Any Resurgo command which takes a config path as an argument (`train`, `evaluate`, `infer`, etc.) can override parameters from the command line. See {doc}`/cli/commands` for more details. For example:
 
 ```bash
 resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml \
@@ -168,7 +168,7 @@ To learn more about running inference locally or remotely (including OpenAI, Goo
 
 ## ☁️ Launching Jobs in the Cloud
 
-So far we have been using Resurgo OSS locally. But one of the most exciting and unique Resurgo OSS features, compared to similar frameworks, is its integrated ability to launch jobs directly *to the cloud* (GCP, AWS, Azure, etc).
+So far we have been using Resurgo locally. But one of the most exciting and unique Resurgo features, compared to similar frameworks, is its integrated ability to launch jobs directly *to the cloud* (GCP, AWS, Azure, etc).
 
 This section of the quickstart is going to be a little different than the others, so please read this next bit carefully before you proceed.
 
@@ -176,8 +176,8 @@ This section of the quickstart is going to be a little different than the others
 
 ````{dropdown} Configuring GCP Account
 
-* In particular, Resurgo OSS uses [Skypilot](https://docs.skypilot.co/en/latest/docs/index.html), and the recommended way to use SkyPilot and GCP is with a [GCP service account](https://cloud.google.com/iam/docs/service-account-overview)
-* You will need to install Resurgo OSS with GCP support: `pip install resurgo[gcp]`. Please note that we recommend setting up a different environment for each cloud provider you wish to use.
+* In particular, Resurgo uses [Skypilot](https://docs.skypilot.co/en/latest/docs/index.html), and the recommended way to use SkyPilot and GCP is with a [GCP service account](https://cloud.google.com/iam/docs/service-account-overview)
+* You will need to install Resurgo with GCP support: `pip install resurgo[gcp]`. Please note that we recommend setting up a different environment for each cloud provider you wish to use.
 * Depending on your precise use case, you may also need to install a few other packages from Google
 
 ```bash
@@ -199,9 +199,9 @@ You can now run `sky check` to confirm GCP is enabled.
 If you get stuck, please refer to our {doc}`running jobs remotely </user_guides/launch/launch>` section, as well as the documentation for GCP and SkyPilot linked above, for more information.
 ````
 
-### Launching your first cloud job with Resurgo OSS
+### Launching your first cloud job with Resurgo
 
-Once the one-time setup is out of the way, launching a new cloud job with Resurgo OSS is very simple.
+Once the one-time setup is out of the way, launching a new cloud job with Resurgo is very simple.
 
 ````{dropdown} configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml
 ```{literalinclude} ../../configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml
@@ -225,9 +225,9 @@ To launch an evaluation job:
 resurgo launch up -c configs/recipes/smollm/evaluation/135m/quickstart_gcp_job.yaml
 ```
 
-After you run one of the above commands, you should see some console output from Resurgo OSS which describes how your job is being provisioned and how the cloud installation is proceeding. In particular, your cluster will be assigned a semi-random name such as `sky-7fdd-ab183`, which you should take note of.
+After you run one of the above commands, you should see some console output from Resurgo which describes how your job is being provisioned and how the cloud installation is proceeding. In particular, your cluster will be assigned a semi-random name such as `sky-7fdd-ab183`, which you should take note of.
 
-After 15 minutes or so, Resurgo OSS should tell you that the run is complete.
+After 15 minutes or so, Resurgo should tell you that the run is complete.
 
 If you want to see the logs from your cloud run, you can pull them down to your local machine --
 
@@ -245,10 +245,10 @@ This command will **destroy your cluster**, including all data on those remote m
 
 ### 🧭 What's next?
 
-Although this example used GCP, Resurgo OSS natively supports a wide range of cloud providers. To explore the Cloud providers that we support, visit {doc}`running jobs remotely </user_guides/launch/launch>`.
+Although this example used GCP, Resurgo natively supports a wide range of cloud providers. To explore the Cloud providers that we support, visit {doc}`running jobs remotely </user_guides/launch/launch>`.
 
 ## 🔗 Community
 
-⭐ If you like Resurgo OSS and you would like to support it, please give it a star on [GitHub](https://github.com/tanzil7890/orbit-ai).
+⭐ If you like Resurgo and you would like to support it, please give it a star on [GitHub](https://github.com/tanzil7890/resurgo-main).
 
 👋 If you are interested in contributing, please read the [Contributor’s Guide](/development/contributing).

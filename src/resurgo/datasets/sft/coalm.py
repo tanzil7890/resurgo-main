@@ -28,7 +28,7 @@ class CoALMDataset(AlpacaDataset):
 
     Dataset Sources:
         - Paper: https://arxiv.org/abs/2502.08820
-        - Repository: https://github.com/tanzil7890/orbit-ai/tree/main/configs/projects/calm
+        - Repository: https://github.com/tanzil7890/resurgo-main/tree/main/configs/projects/coalm
         - Dataset: https://huggingface.co/datasets/uiuc-convai/CoALM-IT
 
     Examples:

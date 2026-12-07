@@ -7,7 +7,7 @@ import typer
 
 app = typer.Typer()
 
-GITHUB_BASE_URL = "https://github.com/tanzil7890/orbit-ai/blob/main"
+GITHUB_BASE_URL = "https://github.com/tanzil7890/resurgo-main/blob/main"
 
 
 @app.command()

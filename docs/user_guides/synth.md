@@ -801,4 +801,4 @@ Generate domain-specific training data by conditioning on domain attributes.
 
 **Validation errors**: Ensure all attribute IDs are unique and required fields are not empty.
 
-For more help, see the [FAQ](../faq/troubleshooting.md) or report issues at https://github.com/tanzil7890/orbit-ai/issues.
+For more help, see the [FAQ](../faq/troubleshooting.md) or report issues at https://github.com/tanzil7890/resurgo-main/issues.

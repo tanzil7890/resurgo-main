@@ -9,9 +9,9 @@
 #   resurgo evaluate -c configs/projects/aya/evaluation/eval.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/evaluate/evaluate.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html
 #   - Config class: resurgo.core.configs.EvaluationConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/evaluation_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/evaluation_config.py
 #   - Other eval configs: configs/**/evaluation/
 
 model:

@@ -10,11 +10,11 @@ Configs for Microsoft's Phi4 model family. See the [blog post](https://azure.mic
 
 ## Quickstart
 
-1. Follow our [quickstart](https://tanzil7890.github.io/orbit-ai/get_started/quickstart.html) for installation.
-2. (Optional) if you wish to kick off jobs on a remote cluster, follow our [job launcher setup guide](https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html#setup).
+1. Follow our [quickstart](https://tanzil7890.github.io/resurgo-main/get_started/quickstart.html) for installation.
+2. (Optional) if you wish to kick off jobs on a remote cluster, follow our [job launcher setup guide](https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html#setup).
 3. Run your desired resurgo command (examples below)!
    - Note that installing the Resurgo repository is **not required** to run the commands. We fetch the latest Resurgo config remotely from GitHub thanks to the `resurgo://` prefix.
-4. (Optional) If you with to do deeper experimentation, follow our [instructions](https://tanzil7890.github.io/orbit-ai/development/dev_setup.html) to clone the Resurgo repository locally.
+4. (Optional) If you with to do deeper experimentation, follow our [instructions](https://tanzil7890.github.io/resurgo-main/development/dev_setup.html) to clone the Resurgo repository locally.
    - Make sure to delete the `resurgo://` prefix when running Resurgo commands, to disable fetching the latest configs from GitHub!
 
 ## Example Commands

@@ -23,7 +23,7 @@
 #     resurgo synth -c configs/examples/synthesis/ehr_database_agent/ehr_database_synth.yaml
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/synth.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/synth.html
 #   - Executors: configs/examples/synthesis/ehr_database_agent/executors.py
 
 strategy: GENERAL

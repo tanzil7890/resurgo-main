@@ -35,7 +35,7 @@ from resurgo.utils.version_utils import get_resurgo_version
 OPT_OUT_MESSAGE = (
     "Anonymous analytics are enabled to help improve Resurgo. "
     "Set DO_NOT_TRACK=1 to disable. "
-    "See https://tanzil7890.github.io/orbit-ai/about/telemetry.html for details."
+    "See https://tanzil7890.github.io/resurgo-main/about/telemetry.html for details."
 )
 
 # Telemetry is only sent when a PostHog project key is configured. No key ships

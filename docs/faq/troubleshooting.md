@@ -2,15 +2,15 @@
 
 ## Getting Help
 
-Running into a problem? [Open an issue](https://github.com/tanzil7890/orbit-ai/issues) and we're happy to help!
+Running into a problem? [Open an issue](https://github.com/tanzil7890/resurgo-main/issues) and we're happy to help!
 
-Still can't find a solution? Let us know by filing a new [GitHub Issue](https://github.com/tanzil7890/orbit-ai/issues).
+Still can't find a solution? Let us know by filing a new [GitHub Issue](https://github.com/tanzil7890/resurgo-main/issues).
 
 ## Common Issues
 
 ### Installing on Windows
 
-If you'd like to use Resurgo OSS on Windows, we strongly suggest using
+If you'd like to use Resurgo on Windows, we strongly suggest using
 [Windows Subsystem for Linux (WSL)](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 Installing natively on Windows outside of a WSL environment can lead to installation errors such as:
@@ -43,7 +43,7 @@ UnicodeDecodeError: 'charmap' codec can't decode byte 0x81 in position 932: char
 
 ### Installing on macOS
 
-Resurgo OSS only supports Apple Silicon Macs, not Intel Macs. This is because PyTorch dropped support for the latter. Installing on Intel Macs can lead to errors like:
+Resurgo only supports Apple Silicon Macs, not Intel Macs. This is because PyTorch dropped support for the latter. Installing on Intel Macs can lead to errors like:
 
 ```text
 Using Python 3.11.11 environment at: /Users/moonshine/miniconda3/envs/resurgo
@@ -73,7 +73,7 @@ Using Python 3.11.11 environment at: /Users/moonshine/miniconda3/envs/resurgo
 
      ```shell
      conda activate resurgo
-     code .  # inside the Resurgo OSS directory
+     code .  # inside the Resurgo directory
      ```
 
 ### Out of Memory (OOM)
@@ -94,7 +94,7 @@ It's common to see failures with errors like:
 ValueError: File mount source '~/.netrc' does not exist locally. To fix: check if it exists, and correct the path.
 ```
 
-These errors indicate that your JobConfig contains a reference to a file that does not exist on your local machine. You can remove the offending line from your yaml file's {py:attr}`~resurgo.core.configs.JobConfig.file_mounts` to resolve the error if it's unneeded. Otherwise, here's how to resolve the error for specific files often mounted by Resurgo OSS jobs:
+These errors indicate that your JobConfig contains a reference to a file that does not exist on your local machine. You can remove the offending line from your yaml file's {py:attr}`~resurgo.core.configs.JobConfig.file_mounts` to resolve the error if it's unneeded. Otherwise, here's how to resolve the error for specific files often mounted by Resurgo jobs:
 
 - `~/.netrc`: This file contains your Weights and Biases (WandB) credentials, which are needed to log your run's metrics to WandB.
   - To fix, follow {ref}`these instructions <optional-set-up-weights-and-biases>`

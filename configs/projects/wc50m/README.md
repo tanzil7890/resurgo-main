@@ -8,4 +8,4 @@ Training was done using the training code in this repository; following the pape
 
 ## Model
 
-The checkpoint for the fully trained model, as well as the evaluation results and details about the training run, can be found on [HuggingFace](https://huggingface.co/penfever/resurgo-l8b-ultrachat).
+The checkpoint for the fully trained model, as well as the evaluation results and details about the training run, can be found on [HuggingFace](https://huggingface.co/penfever/oumi-l8b-ultrachat).

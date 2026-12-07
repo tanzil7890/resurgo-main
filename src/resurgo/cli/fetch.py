@@ -20,7 +20,7 @@ import typer
 from resurgo.cli.cli_utils import _RESURGO_PREFIX, resolve_and_fetch_config
 from resurgo.utils.logging import logger
 
-RESURGO_GITHUB_RAW = "https://raw.githubusercontent.com/tanzil7890/orbit-ai/main"
+RESURGO_GITHUB_RAW = "https://raw.githubusercontent.com/tanzil7890/resurgo-main/main"
 
 
 def fetch(

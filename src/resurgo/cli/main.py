@@ -401,7 +401,7 @@ def run():
             )
         else:
             CONSOLE.print(
-                "https://github.com/tanzil7890/orbit-ai/issues/new?template=bug-report.yaml"
+                "https://github.com/tanzil7890/resurgo-main/issues/new?template=bug-report.yaml"
             )
 
         sys.exit(1)

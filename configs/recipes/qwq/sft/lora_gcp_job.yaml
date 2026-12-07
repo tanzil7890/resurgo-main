@@ -1,16 +1,16 @@
 # Job config to LoRA tune QwQ (based on Qwen2.5 32B).
 #
 # Requirements:
-#   - Set up SkyPilot GCP: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html#setup
+#   - Set up SkyPilot GCP: https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html#setup
 #   - Log into WandB (`wandb login`) or disable `enable_wandb`
 #
 # Usage:
 #   resurgo launch up -c configs/recipes/qwq/sft/lora_gcp_job.yaml --cluster qwq-lora
 #
 # See Also:
-#   - Documentation: https://tanzil7890.github.io/orbit-ai/user_guides/launch/launch.html
+#   - Documentation: https://tanzil7890.github.io/resurgo-main/user_guides/launch/launch.html
 #   - Config class: resurgo.core.configs.JobConfig
-#   - Config source: https://github.com/tanzil7890/orbit-ai/blob/main/src/resurgo/core/configs/job_config.py
+#   - Config source: https://github.com/tanzil7890/resurgo-main/blob/main/src/resurgo/core/configs/job_config.py
 #   - Other job configs: configs/**/*job.yaml
 
 name: qwq-lora

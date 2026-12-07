@@ -1,25 +1,25 @@
-# Customizing Resurgo OSS
+# Customizing Resurgo
 
 Often times when using a new framework, you may find that something you'd like to use is
 missing. We always welcome [contributions](/development/contributing), but we also understand that sometimes it's
 simpler to prototype changes locally. Whether you want to quickly experiment with new
 features, test out different implementation approaches, or iterate rapidly on your ideas
-without impacting the main codebase, Resurgo OSS provides a simple way to support
+without impacting the main codebase, Resurgo provides a simple way to support
 local customizations without any additional installations.
 
-## The Resurgo OSS Registry
+## The Resurgo Registry
 
 We support customization via the {py:class}`resurgo.core.registry.Registry`.
 
 You can easily register classes that are then loaded as if they're a native part of the
-Resurgo OSS framework.
+Resurgo framework.
 
 See the diagram below for how we load your custom code:
 
 ```{mermaid}
 %%{init: {'theme': 'base', 'themeVariables': { 'background': '#f5f5f5'}}}%%
 graph LR
-    %% Resurgo OSS Framework
+    %% Resurgo Framework
     FR[Resurgo] --> |Read RESURGO_EXTRA_DEPS_FILE| RQ[requirements.txt]
 
     %% Load Custom Files
@@ -58,7 +58,7 @@ Don't forget to decorate your class with
 
 ### Custom Datasets
 
-Custom datasets are a great way to handle unique dataset formats that Resurgo OSS may not yet
+Custom datasets are a great way to handle unique dataset formats that Resurgo may not yet
 support.
 
 See the following snippets for examples of custom datasets:
@@ -90,7 +90,7 @@ Don't forget to decorate your class with `@register_cloud_builder(...)`!
 
 For quick reference, you can register custom judge configs
 
-You can find [examples of custom judge configs here](https://github.com/tanzil7890/orbit-ai/tree/main/configs/projects/judges).
+You can find [examples of custom judge configs here](https://github.com/tanzil7890/resurgo-main/tree/main/configs/projects/judges).
 
 ```{note}
 Don't forget to decorate your function with `@register_judge(...)`!
@@ -99,8 +99,8 @@ Don't forget to decorate your function with `@register_judge(...)`!
 
 ## Enable Your Classes for the CLI
 
-If you're using Resurgo OSS as a python library, your custom classes will work out of the box!
-However, to use your custom classes from the Resurgo OSS CLI, you need to tell Resurgo OSS which files
+If you're using Resurgo as a python library, your custom classes will work out of the box!
+However, to use your custom classes from the Resurgo CLI, you need to tell Resurgo which files
 to load when initializing our Registry.
 
 To do this, you must first create a `requirements.txt` file. This file has a simple
@@ -124,7 +124,7 @@ export RESURGO_EXTRA_DEPS_FILE=/another/path/requirements.txt
 
 ## See Also
 
-- {py:class}`resurgo.core.models.BaseModel` - Base class for all Resurgo OSS models
+- {py:class}`resurgo.core.models.BaseModel` - Base class for all Resurgo models
 - {py:class}`resurgo.core.registry.Registry` - Model registration system
 - {py:class}`resurgo.core.configs.params.model_params.ModelParams` - Base parameters class for models
 - {gh}`➿ Training CNN on Custom Dataset <notebooks/Resurgo - Training CNN on Custom Dataset.ipynb>` - Sample Jupyter notebook using {py:class}`resurgo.models.CNNClassifier` and [Custom Numpy Dataset](sample-custom-numpy-dataset).
