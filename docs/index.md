@@ -1,20 +1,20 @@
 <div class="resurgo-hero-stats">
   <h1 class="resurgo-hero-title">Resurgo</h1>
-  <p class="resurgo-hero-tagline">Everything you need to build state-of-the-art foundation models, end-to-end.</p>
+  <p class="resurgo-hero-tagline">Prove an AI can do the work before it does the work. Then keep it learning without forgetting.</p>
   <div class="resurgo-stats-bar">
     <a href="about/license.html" class="resurgo-stat">
-      <span class="resurgo-stat-value">100%</span>
-      <span class="resurgo-stat-label">Open Source</span>
+      <span class="resurgo-stat-value">Apache 2.0</span>
+      <span class="resurgo-stat-label">License</span>
     </a>
     <span class="resurgo-stat-divider"></span>
     <a href="resources/recipes.html" class="resurgo-stat">
-      <span class="resurgo-stat-value">200+</span>
+      <span class="resurgo-stat-value">350+</span>
       <span class="resurgo-stat-label">Recipes</span>
     </a>
     <span class="resurgo-stat-divider"></span>
-    <a href="resources/models/models.html" class="resurgo-stat">
-      <span class="resurgo-stat-value">100+</span>
-      <span class="resurgo-stat-label">Models</span>
+    <a href="user_guides/infer/inference_engines.html" class="resurgo-stat">
+      <span class="resurgo-stat-value">20</span>
+      <span class="resurgo-stat-label">Inference engines</span>
     </a>
   </div>
   <a href="get_started/quickstart.html" class="resurgo-hero-cta">Get Started →</a>
@@ -22,19 +22,16 @@
 
 ## What is Resurgo?
 
-Resurgo is an open-source platform designed for ML engineers and researchers who want to train, fine-tune, evaluate, and deploy foundation models. Whether you're fine-tuning a small language model on a single GPU or training a 405B parameter model across a cluster, Resurgo provides a unified interface that scales with your needs.
+Before a team hands work to an AI, it needs to know one thing: can the AI do this job as well as the people who do it today? Resurgo answers that with evidence, and then helps you build a model that passes.
 
-**Who is Resurgo for?**
+Resurgo has two parts:
 
-- **ML Engineers** building production AI systems who need reliable training pipelines and deployment options
-- **Researchers** experimenting with new training methods, architectures, or datasets
-- **Teams** who want a consistent workflow from local development to cloud-scale training
+- **Backtesting** (experimental). Resurgo turns work your team has already finished, such as claims, tickets or reviews, into a frozen exam. Each task holds what the person saw, what they decided and, where it is known, what happened afterwards. Candidate models answer the same tasks, and graders compare their answers with the human decisions and the real outcomes. The exam is split by time, checked for leaks, and has a sealed split that is scored only for the final verdict. See {doc}`user_guides/backtest`.
+- **The model platform.** Everything needed to make a model pass that exam: fine-tuning (SFT, LoRA, QLoRA, DPO, GRPO), tool-using agents trained with reinforcement learning, data synthesis, LLM judges, evaluation, inference on 20 engines and APIs, and jobs launched on your own machine or any major cloud. Every workflow is a YAML config that runs the same on a laptop and on a cluster.
 
-**What problems does Resurgo solve?**
+Next on the roadmap is a continual-learning loop: a model that keeps learning from new work without forgetting what it already knows.
 
-- **Fragmented tooling**: Instead of stitching together different libraries for training, evaluation, and deployment, Resurgo provides one cohesive platform
-- **Scaling complexity**: The same configuration works locally and on cloud infrastructure (AWS, GCP, Azure, Lambda Labs)
-- **Reproducibility**: YAML-based configs make experiments easy to track, share, and reproduce
+**Why "Resurgo"?** The mathematician Jacob Bernoulli asked for a logarithmic spiral on his tombstone, with the words *Eadem mutata resurgo*: "Though changed, I rise again the same." A logarithmic spiral grows without changing its shape. That is the goal for the models built here: learn new work and keep old skills. The logo is that spiral, drawn as a nautilus shell; the newest chamber, in orange, is the task being learned.
 
 ```{toctree}
 :maxdepth: 2
@@ -122,29 +119,47 @@ about/telemetry
 
 ## Quick Start
 
-**Prerequisites:** Python 3.10+, pip. GPU recommended for larger models (CPU works for small models like SmolLM-135M).
+**Prerequisites:** Python 3.10 to 3.14 and [uv](https://docs.astral.sh/uv/getting-started/installation/) (or pip). A GPU is recommended for larger models; small models such as SmolLM-135M run on a CPU.
 
-Install Resurgo and start training in minutes:
+Resurgo is not published on PyPI yet, so install it from the repository:
 
 ```bash
-# Install with GPU support (or use `pip install resurgo` for CPU-only)
-pip install resurgo[gpu]
+git clone https://github.com/tanzil7890/resurgo-main.git
+cd resurgo-main
+uv pip install -e .          # add [gpu] on a machine with an NVIDIA GPU
 
-# Train a model
+# Train a small model
 resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml
 
-# Run inference
+# Chat with it
 resurgo infer -c configs/recipes/smollm/inference/135m_infer.yaml --interactive
 ```
 
-For detailed setup instructions including virtual environments and cloud setup, see the {doc}`installation guide <get_started/installation>`.
+To try backtesting on the synthetic insurance-claims example:
+
+```bash
+export RESURGO_ENABLE_EXPERIMENTAL_FEATURES=1
+export RESURGO_PSEUDONYM_KEY="$(openssl rand -hex 32)"
+resurgo backtest records import -c configs/examples/backtest_claims/work_spec.yaml
+resurgo backtest records profile -c configs/examples/backtest_claims/work_spec.yaml
+resurgo backtest exam build -c configs/examples/backtest_claims/work_spec.yaml --exam-id claims-2025
+```
+
+For virtual environments, extras and cloud setup, see the {doc}`installation guide <get_started/installation>`.
 
 ## What will you build?
 
-Resurgo provides a unified interface across the entire model development lifecycle. The workflows below cover training, evaluation, inference, data synthesis, hyperparameter tuning, and cloud deployment—all driven by YAML configs that work identically on your laptop or a multi-node cluster.
+The workflows below cover backtesting, training, evaluation, inference, data synthesis, hyperparameter tuning and cloud jobs. All of them are driven by YAML configs that work the same on your laptop or a multi-node cluster.
 
 ::::{grid} 1 2 3 3
 :gutter: 2
+
+:::{grid-item-card} Backtest an AI on past work
+:link: user_guides/backtest
+:link-type: doc
+
+Turn finished cases into a frozen exam and grade candidate models against the human decisions and the real outcomes.
+:::
 
 :::{grid-item-card} Fine-tune a model on my data
 :link: user_guides/train/train
@@ -192,7 +207,7 @@ Launch jobs on AWS, GCP, Azure, or Lambda Labs with a single command.
 
 ## Hands-on Notebooks
 
-Explore the most common Resurgo workflows hands-on. These notebooks run in Google Colab with pre-configured environments—just click and start experimenting. Try "A Tour" for a high-level overview, or dive straight into a specific topic.
+Explore the most common Resurgo workflows hands-on. These notebooks open in Google Colab; while the repository is private, Colab asks you to authorize GitHub access first. Try "A Tour" for a high-level overview, or dive straight into a specific topic.
 
 ::::{grid} 1 2 3 3
 :gutter: 2
@@ -242,13 +257,13 @@ Filter and curate training data with built-in judges
 
 ::::
 
-## Community & Support
+## Support and contributing
 
-Resurgo is a community-first effort. Whether you are a developer, a researcher, or a non-technical user, all contributions are very welcome!
+- Check the {doc}`FAQ <faq/troubleshooting>` for common questions and troubleshooting.
+- Open an issue on [GitHub](https://github.com/tanzil7890/resurgo-main/issues) for bug reports or feature requests.
+- Read [`CONTRIBUTING.md`](https://github.com/tanzil7890/resurgo-main/blob/main/CONTRIBUTING.md) before sending a change.
 
-- Check the {doc}`FAQ <faq/troubleshooting>` for common questions and troubleshooting
-- Open an issue on [GitHub](https://github.com/tanzil7890/resurgo-main/issues) for bug reports or feature requests
-- Read [`CONTRIBUTING.md`](https://github.com/tanzil7890/resurgo-main/blob/main/CONTRIBUTING.md) to send your first Pull Request
+Resurgo began as a fork of [Oumi](https://github.com/oumi-ai/oumi) and is licensed under Apache 2.0. See {doc}`about/acknowledgements`.
 
 ```{raw} html
 <script>

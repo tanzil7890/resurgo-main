@@ -2,12 +2,12 @@
 
 ## Citing Resurgo
 
-If you find Resurgo useful in your research, please consider citing it using the following entry:
+If you use Resurgo in your research, please cite it:
 
 ```bibtex
 @software{resurgo2026,
-  author = {Resurgo Contributors},
-  title = {Resurgo: an Open, End-to-end Platform for Building Large Foundation Models},
+  author = {{Resurgo contributors}},
+  title = {Resurgo: Backtesting AI Workers on Past Work, and a Platform for Training Them},
   year = {2026},
   url = {https://github.com/tanzil7890/resurgo-main}
 }

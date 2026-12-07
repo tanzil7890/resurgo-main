@@ -2,7 +2,7 @@
 
 This page lists all the language models that can be used with Resurgo. Thanks to the integration with the [🤗 Transformers](https://github.com/huggingface/transformers) library, you can easily use any of these models for training, evaluation, or inference.
 
-Models prefixed with a checkmark (✅) have been thoroughly tested and validated by the Resurgo community, with ready-to-use recipes available in the {gh}`configs <configs/recipes>` directory.
+Models marked with a checkmark (✅) have ready-to-use recipes in the {gh}`configs <configs/recipes>` directory.
 
 ## 📚 Model Categories
 

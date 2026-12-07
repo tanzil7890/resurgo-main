@@ -1,161 +1,162 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/tanzil7890/resurgo-main/raw/main/docs/_static/logo/header_readme_dark.svg">
-  <img alt="Resurgo Logo" src="https://github.com/tanzil7890/resurgo-main/raw/main/docs/_static/logo/header_readme.svg" width="420">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/_static/logo/header_readme_dark.svg">
+    <img alt="Resurgo" src="docs/_static/logo/header_readme.svg" width="420">
+  </picture>
+</p>
 
-[![Documentation](https://img.shields.io/badge/Documentation-resurgo-blue.svg)](https://tanzil7890.github.io/resurgo-main/index.html)
-[![PyPI version](https://badge.fury.io/py/resurgo.svg)](https://badge.fury.io/py/resurgo)
-[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Tests](https://github.com/tanzil7890/resurgo-main/actions/workflows/pretest.yaml/badge.svg?branch=main)](https://github.com/tanzil7890/resurgo-main/actions/workflows/pretest.yaml)
-[![GitHub Repo stars](https://img.shields.io/github/stars/tanzil7890/resurgo-main)](https://github.com/tanzil7890/resurgo-main/stargazers)
-[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
-[![About](https://img.shields.io/badge/About-resurgo-blue.svg)](https://github.com/tanzil7890/resurgo-main)
+<p align="center">
+  <b>Prove an AI can do the work before it does the work.<br>Then keep it learning without forgetting.</b>
+</p>
 
-### Everything you need to build state-of-the-art foundation models, end-to-end
+<p align="center">
+  <a href="LICENSE"><img alt="License: Apache 2.0" src="https://img.shields.io/badge/license-Apache%202.0-101828.svg"></a>
+  <img alt="Python 3.10 to 3.14" src="https://img.shields.io/badge/python-3.10%20%E2%80%93%203.14-101828.svg">
+  <img alt="Status: beta" src="https://img.shields.io/badge/status-beta-FF5A1F.svg">
+  <a href="https://github.com/astral-sh/ruff"><img alt="Ruff" src="https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json"></a>
+  <a href="https://github.com/pre-commit/pre-commit"><img alt="pre-commit" src="https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit"></a>
+</p>
 
-## 🔎 About
+<p align="center">
+  <a href="#-what-is-resurgo">What it is</a> ·
+  <a href="#-install">Install</a> ·
+  <a href="#-quick-start">Quick start</a> ·
+  <a href="docs/user_guides/backtest.md">Backtesting guide</a> ·
+  <a href="docs/index.md">Documentation</a> ·
+  <a href="#-roadmap">Roadmap</a>
+</p>
 
-Resurgo is a fully open-source platform that streamlines the entire lifecycle of foundation models - from data preparation and training to evaluation and deployment. Whether you're developing on a laptop, launching large scale experiments on a cluster, or deploying models in production, Resurgo provides the tools and workflows you need.
+## 🐚 What is Resurgo?
 
-With Resurgo, you can:
+Before a team hands work to an AI, it needs to know one thing: **can the AI do this job as well as the people who do it today?** Resurgo answers that with evidence, and then helps you build a model that passes.
 
-- 🚀 Train and fine-tune models from 10M to 400B+ parameters using state-of-the-art techniques (SFT, LoRA, QLoRA, DPO, GRPO, and more)
-- 🛠️ Train agentic, tool-using models: tool-calling SFT, executable tool environments (database, HTTP endpoint, lookup, simulated), and reinforcement learning over those environments with verl GRPO
-- 🤖 Work with both text and multimodal models (Llama, Gemma, Qwen, DeepSeek, GLM, Phi, and others)
+Resurgo has two parts.
+
+**1. Backtesting (experimental).** Resurgo turns work your team has already finished, such as insurance claims, support tickets or code reviews, into a frozen exam. Each task holds what the person saw, what they decided and, where it is known, what happened afterwards. Candidate models answer the same tasks, and graders compare their answers with the human decisions and the real outcomes. The exam is built so the score can be trusted:
+
+- the model only sees what the person could see when they decided; later information is dropped;
+- the exam is split by time, so models are tested on cases newer than anything they learned from;
+- a sealed split is scored only for the final verdict, and every use of it is logged;
+- duplicates of training cases and prompts that leak the answer are removed;
+- identities are replaced by keyed pseudonyms, and e-mail addresses, card numbers and keys are redacted;
+- exam files are read-only and hashed, so a changed exam fails to load.
+
+**2. The model platform.** Everything needed to make a model pass that exam, in one consistent set of YAML configs and CLI commands:
+
+- 🚀 Fine-tune models from 10M to 400B+ parameters: SFT, LoRA, QLoRA, DPO, GRPO and more
+- 🛠️ Train tool-using agents: tool-calling SFT, executable tool environments (database, HTTP endpoint, lookup, simulated) and reinforcement learning over them with verl GRPO
+- 🤖 Work with text and multimodal models (Llama, Gemma, Qwen, DeepSeek, GLM, Phi, OLMo and others)
 - 🔄 Synthesize and curate training data, including multi-turn tool-use conversations, with LLM judges
-- ⚡️ Serve models efficiently with popular inference engines (vLLM, SGLang), or deploy to dedicated endpoints with `resurgo deploy`
-- 📊 Evaluate models across standard benchmarks and with multi-criteria rubric judges
-- 🌎 Run anywhere - from laptops to clusters to clouds (AWS, Azure, GCP, Lambda, Modal, Slurm, and more)
-- 🔌 Integrate with both open models and commercial APIs (OpenAI, Anthropic, Vertex AI, Together, Fireworks, Parasail, ...), and drive Resurgo from Claude or Cursor with the `resurgo-mcp` MCP server
+- 📊 Evaluate on standard benchmarks and with multi-criteria rubric judges
+- ⚡️ Run inference on 20 engines and APIs: vLLM, SGLang, llama.cpp, OpenAI, Anthropic, Gemini, Bedrock, Together, Fireworks and more
+- 🌎 Launch the same job on your laptop, a Slurm or Kubernetes cluster, or AWS, Azure, GCP, Lambda, RunPod and Modal
+- 🔌 Deploy models to dedicated endpoints with `resurgo deploy`, and drive Resurgo from Claude or Cursor with the `resurgo-mcp` MCP server
 
-All with one consistent API, production-grade reliability, and all the flexibility you need for research.
+### Why "Resurgo"?
 
-Learn more in the [documentation](https://tanzil7890.github.io/resurgo-main/), or jump right in with the [quickstart guide](https://tanzil7890.github.io/resurgo-main/get_started/quickstart.html).
+The mathematician Jacob Bernoulli asked for a logarithmic spiral on his tombstone, with the words *Eadem mutata resurgo*: "Though changed, I rise again the same." A logarithmic spiral grows without changing its shape. That is the goal for the models built here: learn new work and keep old skills.
 
-## 🚀 Getting Started
+The logo is that spiral, drawn as a nautilus shell. Each chamber is an exact scaled copy of the one before; the dark chambers are what the model already knows, and the newest chamber, in orange, is the task it is learning now.
 
-| **Notebook** | **Try in Colab** | **Goal** |
-|----------|--------------|-------------|
-| **🎯 Getting Started: A Tour** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - A Tour.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Quick tour of core features: training, evaluation, inference, and job management |
-| **🔧 Model Finetuning Guide** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Finetuning Tutorial.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | End-to-end guide to LoRA tuning with data prep, training, and evaluation |
-| **📚 Model Distillation** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Distill a Large Model.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Guide to distilling large models into smaller, efficient ones |
-| **📋 Model Evaluation** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Evaluation with Resurgo.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Comprehensive model evaluation using Resurgo's evaluation framework |
-| **☁️ Remote Training** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Running Jobs Remotely.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Launch and monitor training jobs on cloud (AWS, Azure, GCP, Lambda, etc.) platforms |
-| **📈 LLM-as-a-Judge** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Simple Judge.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Filter and curate training data with built-in judges |
-| **🎯 GRPO Reinforcement Learning** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - OpenEnv GRPO with trl.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Train a model with GRPO in an OpenEnv reinforcement learning environment |
-| **🖼️ Vision Language Models** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Vision Language Models.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Fine-tune and run inference with vision-language models |
-| **⚡️ vLLM Inference** | <a target="_blank" href="https://colab.research.google.com/github/tanzil7890/resurgo-main/blob/main/notebooks/Resurgo - Using vLLM Engine for Inference.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a> | Run fast local inference with the vLLM engine |
+## 🧭 Roadmap
 
-## 🔧 Usage
+| Area | Status |
+|---|---|
+| Model platform: train, evaluate, infer, judge, synthesize, tune, launch, deploy, MCP | ✅ Available (beta) |
+| Backtesting: import and profile work records | ✅ Available (experimental) |
+| Backtesting: build and inspect exams | ✅ Available (experimental) |
+| Backtesting: graders (exact match, field match, reward function, judge, composite) and grader calibration | ✅ Available (experimental) |
+| Backtesting: run candidates on an exam, and the backtest report | 🔜 Next |
+| Backtesting: human baseline, tasks with tools, train-to-pass, forward test | 🗺️ Planned |
+| Continual learning: learn from new work without forgetting | 🗺️ Planned |
 
-### Installation
+The plans are in [BACKTEST_GUIDE.md](BACKTEST_GUIDE.md), [CONTINUAL_LEARNING_GUIDE.md](CONTINUAL_LEARNING_GUIDE.md) and [TWO_SPEED_LEARNING_GUIDE.md](TWO_SPEED_LEARNING_GUIDE.md).
 
-Choose the installation method that works best for you:
+## 📦 Install
 
-<details open>
-<summary><b>Using pip (Recommended)</b></summary>
+Resurgo is not published on PyPI yet. Install it from this repository (Python 3.10 to 3.14):
 
 ```bash
-# Basic installation
-uv pip install resurgo
-
-# With GPU support
-uv pip install 'resurgo[gpu]'
-
-# Latest development version
-uv pip install git+https://github.com/tanzil7890/resurgo-main.git
+git clone https://github.com/tanzil7890/resurgo-main.git
+cd resurgo-main
+uv pip install -e .            # CPU, or Apple Silicon
+uv pip install -e ".[gpu]"     # with an NVIDIA or AMD GPU
 ```
 
-Don't have uv? [Install it](https://docs.astral.sh/uv/getting-started/installation/) or use `pip` instead.
+Don't have uv? [Install it](https://docs.astral.sh/uv/getting-started/installation/) or use `pip`. To install without cloning, run `uv pip install git+https://github.com/tanzil7890/resurgo-main.git`. The repository is private for now, so both need read access to it. More options are in the [installation guide](docs/get_started/installation.md).
 
-</details>
+## 🚀 Quick start
 
-<details>
-<summary><b>Using Docker</b></summary>
+### Train, evaluate and chat with a model
 
-```bash
-# Pull the latest image
-docker pull ghcr.io/tanzil7890/resurgo-main:latest
-
-# Run resurgo commands
-docker run --gpus all -it ghcr.io/tanzil7890/resurgo-main:latest resurgo --help
-
-# Train with a mounted config
-docker run --gpus all -v $(pwd):/workspace -it ghcr.io/tanzil7890/resurgo-main:latest \
-    resurgo train --config /workspace/my_config.yaml
-```
-
-</details>
-
-<details>
-<summary><b>Quick Install Script (Experimental)</b></summary>
-
-Try Resurgo without setting up a Python environment. This installs Resurgo in an isolated environment:
-
-```bash
-curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash
-```
-
-</details>
-
-For more advanced installation options, see the [installation guide](https://tanzil7890.github.io/resurgo-main/get_started/installation.html).
-
-### Resurgo CLI
-
-You can quickly use the `resurgo` command to train, evaluate, and infer models using one of the existing [recipes](/configs/recipes):
+Every command takes a YAML config; [configs/recipes](configs/recipes) has ready-to-use ones.
 
 ```shell
-# Training
+# Fine-tune SmolLM-135M (runs on a laptop)
 resurgo train -c configs/recipes/smollm/sft/135m/quickstart_train.yaml
 
-# Evaluation
+# Evaluate it
 resurgo evaluate -c configs/recipes/smollm/evaluation/135m/quickstart_eval.yaml
 
-# Inference
+# Chat with it
 resurgo infer -c configs/recipes/smollm/inference/135m_infer.yaml --interactive
 ```
 
-For more advanced options, see the [training](https://tanzil7890.github.io/resurgo-main/user_guides/train/train.html), [evaluation](https://tanzil7890.github.io/resurgo-main/user_guides/evaluate/evaluate.html), [inference](https://tanzil7890.github.io/resurgo-main/user_guides/infer/infer.html), and [llm-as-a-judge](https://tanzil7890.github.io/resurgo-main/user_guides/judge/judge.html) guides.
+See the guides for [training](docs/user_guides/train/train.md), [evaluation](docs/user_guides/evaluate/evaluate.md), [inference](docs/user_guides/infer/infer.md) and [LLM judges](docs/user_guides/judge/judge.md).
 
-### Running Jobs Remotely
+### Backtest on past work (experimental)
 
-You can run jobs remotely on cloud platforms (AWS, Azure, GCP, Lambda, etc.) using the `resurgo launch` command:
+The repository includes a synthetic insurance-claims example: [a work spec](configs/examples/backtest_claims/work_spec.yaml), [the claims procedure](configs/examples/backtest_claims/claims_procedure.md) and [36 finished claims](data/dataset_examples/work_records_example.csv) with three planted data problems.
 
 ```shell
-# GCP
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml
+export RESURGO_ENABLE_EXPERIMENTAL_FEATURES=1
+export RESURGO_PSEUDONYM_KEY="$(openssl rand -hex 32)"   # keep it the same for every import
 
-# AWS
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud aws
+# Import the records: timestamps to UTC, identities pseudonymized, sensitive text redacted
+resurgo backtest records import -c configs/examples/backtest_claims/work_spec.yaml
 
-# Azure
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud azure
+# Check data quality; this finds the three planted problems
+resurgo backtest records profile -c configs/examples/backtest_claims/work_spec.yaml
 
-# Lambda
-resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud lambda
+# Build a frozen exam and look at it
+resurgo backtest exam build -c configs/examples/backtest_claims/work_spec.yaml --exam-id claims-2025
+resurgo backtest exam show  -c configs/examples/backtest_claims/work_spec.yaml --exam-id claims-2025
 ```
 
-**Note:** Resurgo is in <ins>beta</ins> and under active development. The core features are stable, but some advanced features might change as the platform improves.
+Records and exams are written under `output/workspace/`, which git ignores. The [backtesting guide](docs/user_guides/backtest.md) explains work specs, exams and graders.
 
-## 💻 Why use Resurgo?
+### Run jobs on a cloud
 
-If you need a comprehensive platform for training, evaluating, or deploying models, Resurgo is a great choice.
+`resurgo launch` starts the same job on a cloud or cluster:
 
-Here are some of the key features that make Resurgo stand out:
+```shell
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml                          # GCP
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud aws     # AWS
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud azure   # Azure
+resurgo launch up -c configs/recipes/smollm/sft/135m/quickstart_gcp_job.yaml --resources.cloud lambda  # Lambda
+```
 
-- 🔧 **Zero Boilerplate**: Get started in minutes with ready-to-use recipes for popular models and workflows. No need to write training loops or data pipelines.
-- 🏢 **Enterprise-Grade**: Built and validated by teams training models at scale
-- 🎯 **Research Ready**: Perfect for ML research with easily reproducible experiments, and flexible interfaces for customizing each component.
-- 🌐 **Broad Model Support**: Works with most popular model architectures - from tiny models to the largest ones, text-only to multimodal.
-- 🚀 **SOTA Performance**: Native support for distributed training techniques (FSDP, DeepSpeed, DDP) and optimized inference engines (vLLM, SGLang).
-- 🤝 **Community First**: 100% open source with an active community. No vendor lock-in, no strings attached.
+The job configs install Resurgo on the remote machine with `pip install resurgo`, which needs the PyPI release. Until then, run `export RESURGO_FORCE_EDITABLE_INSTALL=true` before `resurgo launch up`: the job then installs your local clone, which `working_dir: .` copies to the machine. See the [launch guide](docs/user_guides/launch/launch.md).
 
-## 📚 Examples &  Recipes
+## 📓 Notebooks
 
-Explore the growing collection of ready-to-use configurations for state-of-the-art models and training workflows:
+| Notebook | What it covers |
+|---|---|
+| [A Tour](notebooks/Resurgo%20-%20A%20Tour.ipynb) | Training, evaluation, inference and job management in one pass |
+| [Finetuning Tutorial](notebooks/Resurgo%20-%20Finetuning%20Tutorial.ipynb) | LoRA tuning end to end: data, training and evaluation |
+| [Distill a Large Model](notebooks/Resurgo%20-%20Distill%20a%20Large%20Model.ipynb) | Distilling a large model into a smaller one |
+| [Evaluation with Resurgo](notebooks/Resurgo%20-%20Evaluation%20with%20Resurgo.ipynb) | Evaluating models with the evaluation framework |
+| [Running Jobs Remotely](notebooks/Resurgo%20-%20Running%20Jobs%20Remotely.ipynb) | Launching and monitoring jobs on AWS, Azure, GCP, Lambda and others |
+| [Simple Judge](notebooks/Resurgo%20-%20Simple%20Judge.ipynb) | Filtering and curating training data with built-in judges |
+| [OpenEnv GRPO with trl](notebooks/Resurgo%20-%20OpenEnv%20GRPO%20with%20trl.ipynb) | GRPO in an OpenEnv reinforcement-learning environment |
+| [Vision Language Models](notebooks/Resurgo%20-%20Vision%20Language%20Models.ipynb) | Fine-tuning and inference with vision-language models |
+| [Using vLLM Engine for Inference](notebooks/Resurgo%20-%20Using%20vLLM%20Engine%20for%20Inference.ipynb) | Fast local inference with vLLM |
 
-**Note:** These configurations are not an exhaustive list of what's supported, simply examples to get you started. You can find a more exhaustive list of supported [models](https://tanzil7890.github.io/resurgo-main/resources/models/supported_models.html), and datasets ([supervised fine-tuning](https://tanzil7890.github.io/resurgo-main/resources/datasets/sft_datasets.html), [pre-training](https://tanzil7890.github.io/resurgo-main/resources/datasets/pretraining_datasets.html), [preference tuning](https://tanzil7890.github.io/resurgo-main/resources/datasets/preference_datasets.html), and [vision-language finetuning](https://tanzil7890.github.io/resurgo-main/resources/datasets/vl_sft_datasets.html)) in the resurgo documentation.
+All 18 notebooks are in [notebooks/](notebooks). They also open in Google Colab once you authorize Colab to read this private repository.
+
+## 📚 Examples & Recipes
+
+Ready-to-use configurations for popular models and training workflows. They are starting points, not a complete list of what works: see the supported [models](docs/resources/models/supported_models.md) and datasets for [supervised fine-tuning](docs/resources/datasets/sft_datasets.md), [pre-training](docs/resources/datasets/pretraining_datasets.md), [preference tuning](docs/resources/datasets/preference_datasets.md) and [vision-language fine-tuning](docs/resources/datasets/vl_sft_datasets.md).
 
 ### Qwen Family
 
@@ -262,9 +263,9 @@ Explore the growing collection of ready-to-use configurations for state-of-the-a
 
 ### 🔍 Even more options
 
-This section lists all the language models that can be used with Resurgo. Thanks to the integration with the [🤗 Transformers](https://github.com/huggingface/transformers) library, you can easily use any of these models for training, evaluation, or inference.
+Resurgo builds on [🤗 Transformers](https://github.com/huggingface/transformers), so the language models below, and most others on the Hugging Face Hub, can be used for training, evaluation or inference.
 
-Models prefixed with a checkmark (✅) have been thoroughly tested and validated by the Resurgo community, with ready-to-use recipes available in the [configs/recipes](configs/recipes) directory.
+Models marked with a checkmark (✅) have ready-to-use recipes in the [configs/recipes](configs/recipes) directory.
 
 <details>
 <summary>📋 Click to see more supported models</summary>
@@ -353,26 +354,32 @@ Models prefixed with a checkmark (✅) have been thoroughly tested and validated
 
 ## 📖 Documentation
 
-To learn more about all the platform's capabilities, see the [Resurgo documentation](https://tanzil7890.github.io/resurgo-main/).
+The documentation lives in [docs/](docs) and is built with Sphinx:
 
-## 🤝 Join the Community
+```shell
+uv pip install -e ".[docs]"
+sphinx-build -M html docs docs/_build
+python -m http.server 8000 --directory docs/_build/html   # then open http://localhost:8000
+```
 
-Resurgo is a community-first effort. Whether you are a developer, a researcher, or a non-technical user, all contributions are very welcome!
+Good places to start: [quickstart](docs/get_started/quickstart.md), [core concepts](docs/get_started/core_concepts.md), [backtesting](docs/user_guides/backtest.md) and the [CLI reference](docs/cli/commands.md). Links in the docs and the CLI point to `tanzil7890.github.io/resurgo-main`, where the site is published once GitHub Pages is turned on for this repository.
 
-- To contribute to the `resurgo` repository, please check the [`CONTRIBUTING.md`](https://github.com/tanzil7890/resurgo-main/blob/main/CONTRIBUTING.md) for guidance on how to contribute to send your first Pull Request.
+## 🤝 Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change, and [AGENTS.md](AGENTS.md) if you work with a coding agent. Bugs and feature requests go to [GitHub issues](https://github.com/tanzil7890/resurgo-main/issues).
 
 ## 🙏 Acknowledgements
 
-Resurgo makes use of [several libraries](https://tanzil7890.github.io/resurgo-main/about/acknowledgements.html) and tools from the open-source community. We would like to acknowledge and deeply thank the contributors of these projects! ✨ 🌟 💫
+Resurgo began as a fork of [Oumi](https://github.com/oumi-ai/oumi), an open platform for building foundation models, and builds on its training, evaluation and inference stack. Files that came from Oumi keep their original copyright headers; [NOTICE](NOTICE) lists what changed. Resurgo also relies on [many other open-source libraries](docs/about/acknowledgements.md). Thank you to everyone who builds them.
 
 ## 📝 Citation
 
-If you find Resurgo useful in your research, please consider citing it:
+If you use Resurgo in your research, please cite it:
 
 ```bibtex
 @software{resurgo2026,
-  author = {Resurgo Contributors},
-  title = {Resurgo: an Open, End-to-end Platform for Building Large Foundation Models},
+  author = {{Resurgo contributors}},
+  title = {Resurgo: Backtesting AI Workers on Past Work, and a Platform for Training Them},
   year = {2026},
   url = {https://github.com/tanzil7890/resurgo-main}
 }
@@ -380,6 +387,6 @@ If you find Resurgo useful in your research, please consider citing it:
 
 ## 📜 License
 
-This project is licensed under the Apache License 2.0. See the [LICENSE](LICENSE) file for details.
+Resurgo is licensed under the Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
 [^1]: Open models are defined as models with fully open weights, training code, and data, and a permissive license. See [Open Source Definitions](https://opensource.org/ai) for more information.

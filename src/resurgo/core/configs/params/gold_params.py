@@ -31,7 +31,7 @@ class GoldParams(BaseParams):
     different tokenizers (e.g., Llama → Qwen).
 
     Based on "Unlocking On-Policy Distillation for Any Model Family"
-    (https://arxiv.org/abs/2501.xxxxx).
+    (https://huggingface.co/spaces/HuggingFaceH4/on-policy-distillation).
 
     Warning:
         GOLDTrainer is experimental and may be changed or removed in future versions.

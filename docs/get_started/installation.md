@@ -8,20 +8,20 @@ This guide will help you install Resurgo and its dependencies.
 
 Before installing Resurgo, ensure you have the following:
 
-- Python 3.9 or later
-- pip (Python package installer)
-- Git (if cloning the repository; required for steps 2 and 3)
+- Python 3.10 to 3.14
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) or pip
+- Git
 - 10-20GB of disk space
 
 We recommend using a virtual environment to install Resurgo. You can find instructions for setting up a Conda environment in the {doc}`/development/dev_setup` guide.
 
+```{note}
+Resurgo is not published on PyPI yet. Install it from the GitHub repository with one of the methods below. The repository is private for now, so you need read access to it; `git` and `uv` use your usual GitHub credentials (SSH key or credential helper).
+```
+
 ## Installation Methods
 
-You can install Resurgo using one of the following methods:
-
-### 1. Install from PyPI (Recommended)
-
-To prevent dependency conflicts, let's start by creating a virtual environment. We'll use `venv` below, but you are welcome to use the environment manager of your choice ([conda](/development/dev_setup), [uvx](https://docs.astral.sh/uv/concepts/tools/), etc):
+To prevent dependency conflicts, start by creating a virtual environment. We use `venv` below, but you are welcome to use the environment manager of your choice ([conda](/development/dev_setup), [uv](https://docs.astral.sh/uv/), etc):
 
 ::::{tab-set}
 :::{tab-item} Linux / MacOS
@@ -43,19 +43,39 @@ python -m venv .env
 :::
 ::::
 
-Once that's done, you're ready to install Resurgo!
-
-To install the latest stable version of Resurgo, run:
-
-```bash
-uv pip install resurgo
-```
-
 Don't have uv? [Install it](https://docs.astral.sh/uv/getting-started/installation/) or use `pip` instead of `uv pip` in the commands below.
 
-### 2. Install from Source
+### 1. Clone and Install (Recommended)
 
-For the latest development version, you can install Resurgo directly from the GitHub repository:
+Cloning gives you the package, the ready-to-use recipes in `configs/`, the example data and the notebooks:
+
+::::{tab-set}
+:::{tab-item} SSH
+
+```{code-block} shell
+git clone git@github.com:tanzil7890/resurgo-main.git
+cd resurgo-main
+uv pip install -e .
+```
+
+:::
+
+:::{tab-item} HTTPS
+
+```{code-block} shell
+git clone https://github.com/tanzil7890/resurgo-main.git
+cd resurgo-main
+uv pip install -e .
+```
+
+:::
+::::
+
+The `-e` flag installs the project in "editable" mode: changes to the source code take effect without reinstalling. To contribute, install the development extras with `uv pip install -e ".[dev]"` and follow the [dev setup guide](../development/dev_setup.md).
+
+### 2. Install Directly from GitHub
+
+To install the package without keeping a copy of the repository:
 
 ::::{tab-set}
 :::{tab-item} SSH
@@ -75,76 +95,41 @@ uv pip install git+https://github.com/tanzil7890/resurgo-main.git
 :::
 ::::
 
-### 3. Clone and Install
-
-If you want to contribute to Resurgo or need the full source code, you can clone the repository and install it:
-
-::::{tab-set}
-:::{tab-item} SSH
-
-```{code-block} shell
-git clone git@github.com:tanzil7890/resurgo-main.git
-cd resurgo-main
-uv pip install -e ".[dev]"
-```
-
-:::
-
-:::{tab-item} HTTPS
-
-```{code-block} shell
-git clone https://github.com/tanzil7890/resurgo-main.git
-cd resurgo-main
-uv pip install -e ".[dev]"
-```
-
-:::
-::::
-
-For more information on setting up your dev environment for contributing to Resurgo , please
-see our [dev setup guide](../development/dev_setup.md).
-
-The `-e` flag installs the project in "editable" mode. This means that changes made to the source code will be immediately reflected in the installed package without needing to reinstall it. This is particularly helpful when you're actively developing features and want to test your changes quickly. It creates a link to the project's source code instead of copying the files, allowing you to modify the code and see the effects immediately in your Python environment.
-
-### 4. Quick Install Script (Experimental)
-
-Try Resurgo without setting up a Python environment. This installs Resurgo in an isolated environment:
-
-```bash
-curl -LsSf https://raw.githubusercontent.com/tanzil7890/resurgo-main/main/install.sh | bash
-```
+Recipes are fetched on demand with `resurgo fetch`, or referenced as `resurgo://configs/...`, which needs access to the repository.
 
 ## Optional Dependencies
 
-Resurgo has several optional features that require additional dependencies:
+Resurgo has several optional features that require additional dependencies. From a clone, add them in brackets after the path:
 
 - For GPU support:
 
   ```bash
-  uv pip install "resurgo[gpu]"  # Only if you have an Nvidia or AMD GPU
+  uv pip install -e ".[gpu]"  # Only if you have an NVIDIA or AMD GPU
   ```
 
 - For development and testing:
 
   ```bash
-  uv pip install "resurgo[dev]"
+  uv pip install -e ".[dev]"
   ```
 
 - For specific cloud providers:
 
   ```bash
-  uv pip install "resurgo[aws]"     # For Amazon Web Services
-  uv pip install "resurgo[azure]"   # For Microsoft Azure
-  uv pip install "resurgo[gcp]"     # For Google Cloud Platform
-  uv pip install "resurgo[lambda]"  # For Lambda Cloud
-  uv pip install "resurgo[runpod]"  # For RunPod
+  uv pip install -e ".[aws]"     # For Amazon Web Services
+  uv pip install -e ".[azure]"   # For Microsoft Azure
+  uv pip install -e ".[gcp]"     # For Google Cloud Platform
+  uv pip install -e ".[lambda]"  # For Lambda Cloud
+  uv pip install -e ".[runpod]"  # For RunPod
   ```
 
-  You can install multiple cloud dependencies by combining them, e.g.:
+  You can combine several extras, e.g. `uv pip install -e ".[gpu,aws,gcp]"`.
 
-  ```bash
-  uv pip install "resurgo[aws,azure,gcp]"
-  ```
+When installing directly from GitHub, name the extras before the URL:
+
+```bash
+uv pip install "resurgo[gpu] @ git+https://github.com/tanzil7890/resurgo-main.git"
+```
 
 ## Verifying the Installation
 
@@ -158,17 +143,7 @@ This should print the help message for Resurgo.
 
 ### Using Docker
 
-You can also use the resurgo docker images:
-
-```bash
-# Pull the latest image
-docker pull ghcr.io/tanzil7890/resurgo-main:latest
-
-# Run resurgo
-docker run --gpus all -it --rm ghcr.io/tanzil7890/resurgo-main:latest resurgo --help
-```
-
-For comprehensive Docker usage, including volume mounting, training, evaluation, and inference examples, see the {doc}`Docker guide </user_guides/train/environments/docker>`.
+No Resurgo container image is published yet. The repository's `Dockerfile` and the `release_docker.yaml` workflow will publish images to `ghcr.io/tanzil7890/resurgo-main` once Resurgo is released on PyPI. Until then, install from source as described above. The {doc}`Docker guide </user_guides/train/environments/docker>` describes how the images will be used.
 
 ## Troubleshooting
 

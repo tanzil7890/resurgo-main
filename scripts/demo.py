@@ -176,9 +176,7 @@ def show_logo():
  | | \ \ | |____  ____) || |__| || | \ \ | |__| || |__| |
  |_|  \_\|______||_____/  \____/ |_|  \_\ \_____| \____/"""
 
-    tagline = (
-        "Everything you need to build state-of-the-art foundation models, end-to-end."
-    )
+    tagline = "Prove an AI can do the work, then keep it learning without forgetting."
 
     console.print(
         Panel(

@@ -1,6 +1,8 @@
 # Acknowledgments
 
-Resurgo makes use of several libraries and tools from the open-source community. 🚀
+Resurgo began as a fork of [Oumi](https://github.com/oumi-ai/oumi), an open platform for building foundation models, and builds on its training, evaluation and inference stack. Files that came from Oumi keep their original copyright headers, and the `NOTICE` file in the repository lists what changed.
+
+Resurgo also makes use of several libraries and tools from the open-source community. 🚀
 
 We would like to acknowledge these projects:
 

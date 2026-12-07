@@ -408,7 +408,7 @@ Each phase lists its goal, what it depends on, the files it adds, the existing f
 
 5. **P0.5 Fix the two loose ends.** In [CONTRIBUTING.md](CONTRIBUTING.md) the "Copyright & License Headers" section now shows an empty code block; restore the header text. In [docs/index.md](docs/index.md) remove or satisfy the `development/agentic_synthesis_environments` toctree entry.
 
-6. **P0.6 Review README claims.** [README.md](README.md) carries statements inherited from the upstream project: the PyPI badge, the Docker image at `ghcr.io`, the documentation site, and "Enterprise-Grade: Built and validated by teams training models at scale". Keep each one only if it is true for Resurgo today.
+6. ✅ **P0.6 Review README claims.** [README.md](README.md) carried statements inherited from the upstream project: the PyPI badge, the Docker image at `ghcr.io`, the documentation site, and "Enterprise-Grade: Built and validated by teams training models at scale". Done: the README now keeps only what is true for Resurgo today, and says what is not available yet.
 
 7. **P0.7 Match the CI environment.** CI installs `.[ci_cpu]`. Try the same locally:
 
@@ -897,7 +897,7 @@ Two rules keep these extension points honest. Stage code depends on the abstract
 
 **D3. Default initialization policy.** Phase 10 defaults to retraining the adapter from the base model on every run. Continuing from the previous adapter is cheaper. Revisit once there are measurements from five or more runs.
 
-**D4. Project and repository naming.** The package is `resurgo` and the repository URL in the README, docs and `cli_utils.py` is `orbit-ai`. Decide on one before the first release that includes the loop.
+**D4. Project and repository naming.** Decided: the package is `resurgo` and the repository is `tanzil7890/resurgo-main`; the README, docs, notebooks, configs and `cli_utils.py` all use it. Still open: publishing on PyPI as `resurgo`.
 
 ### 9.2 Risks
 

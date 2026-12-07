@@ -1,6 +1,6 @@
 # GOLD Trainer Examples
 
-This directory contains example configurations for training with the GOLD (Generalized Online Logit Distillation) trainer.
+This directory contains example configurations for training with the GOLD (General On-Policy Logit Distillation) trainer.
 
 ## Overview
 
@@ -12,6 +12,6 @@ GOLD extends GKD (Generalized Knowledge Distillation) to support:
 
 ## References
 
-- GOLD Paper: [Unlocking On-Policy Distillation for Any Model Family](https://arxiv.org/abs/2501.xxxxx)
+- GOLD blog post (Hugging Face, October 2025): [Unlocking On-Policy Distillation for Any Model Family](https://huggingface.co/spaces/HuggingFaceH4/on-policy-distillation)
 - TRL Documentation: https://huggingface.co/docs/trl
 - vLLM Documentation: https://docs.vllm.ai/

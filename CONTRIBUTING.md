@@ -1,6 +1,6 @@
 # Contributing
 
-Resurgo welcomes any contributions that help make it better for the community. This is a community-first effort. If we all work together, we can ensure a better, more inclusive, safer, and open future for frontier AI. Whether you are an individual contributor or an organization, we invite you to be part of this bold mission to bring frontier AI back in the open. The future of AI is open source, and we can build that together.
+Resurgo welcomes contributions. Resurgo helps teams prove that an AI can do a piece of work as well as the people who do it today, by backtesting it on work they have already finished, and then train a model that passes. It is built on an open model platform for training, evaluation and inference.
 
 Possible contributions include:
 
@@ -103,4 +103,4 @@ Open an issue at <https://github.com/tanzil7890/resurgo-main/issues> if you woul
 
 ## Recognition
 
-Join the Resurgo community to be part of defining a better future for open frontier AI. We will recognize top contributors periodically and feature all of them in Resurgo's wall of fame.
+Every merged contribution is credited in the git history. Thank you for helping build Resurgo.

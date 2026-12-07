@@ -487,7 +487,7 @@ Each phase lists its goal, dependencies, files added, existing files touched, or
 - Step 5: `vllm`, `llama-cpp-python` and `verl` were not installed (large native builds on macOS). Tests that need them skip.
 - Step 6 found two failures that existed before any feature work, and both were fixed in their own commit: a long import line in `scripts/examples/batch_inference/bulk_infer.py`, and a pyright error in `src/resurgo/telemetry/manager.py` (now guarded; behavior unchanged). After the fix, `pre-commit run --all-files` passes.
 - Run the unit tests with the `pytest` command, as CI does. `python -m pytest` from `tests/unit` puts that directory on `sys.path`, where the test package `mcp` hides the real `mcp` library, and the MCP tests then fail to import.
-- Not done from the other guide's Phase 0: P0.6, checking that README claims (PyPI badge, Docker image, documentation site, "Enterprise-Grade") are true for Resurgo. That needs the owner's knowledge.
+- P0.6 from the other guide (README claims) was done later, in the branding pass: the README no longer shows a PyPI badge, a Docker image, a test badge or inherited claims such as "Enterprise-Grade", and it says that Resurgo installs from source until it is on PyPI.
 
 ### Phase 1: Work records
 
@@ -973,7 +973,7 @@ Two rules keep these honest. Stage code reads and writes through `utils/workspac
 
 **D3. Product name.** "Backtest" is the working name for the command and the package. Decide the public name before the first release.
 
-**D4. Repository and license.** Phase 0 restores the license files. The repository URL in the README and the code still says `orbit-ai`. Decide both before publishing.
+**D4. Repository and license.** Decided. Phase 0 restored the license files, and every repository URL in the README, docs, notebooks, configs and code now points at `tanzil7890/resurgo-main`. Links to numbered upstream issues point at `oumi-ai/oumi`. Still open: publishing the package on PyPI as `resurgo`, which the job configs, `install.sh` and the `Dockerfile` assume.
 
 ### 10.2 Risks
 

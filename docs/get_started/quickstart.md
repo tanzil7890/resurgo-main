@@ -2,14 +2,18 @@
 
 ## 📋 Prerequisites
 
-Let's start by installing Resurgo. You can easily install the latest stable version of Resurgo with the following commands:
+Let's start by installing Resurgo. It is not published on PyPI yet, so install it from the repository:
 
 ```bash
-pip install resurgo
+git clone https://github.com/tanzil7890/resurgo-main.git
+cd resurgo-main
+pip install -e .
 
 # Optional: If you have an Nvidia or AMD GPU, you can install the GPU dependencies
-pip install resurgo[gpu]
+pip install -e ".[gpu]"
 ```
+
+The commands below run from the root of the clone, where the `configs/` directory is.
 
 If you need help setting up your environment (python, pip, git, etc), you can find detailed instructions in the {doc}`/development/dev_setup` guide. The {doc}`installation guide </get_started/installation>` offers more details on how to install Resurgo for your specific environment and use case.
 
